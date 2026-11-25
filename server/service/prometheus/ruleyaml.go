@@ -117,13 +117,13 @@ func rollBackPromAlertRuleYaml() error {
 var SetDelayTicker bool
 
 func reloadPrometheus() error {
-	cmd := "systemctl stop prometheus && systemctl start prometheus"
-	_, _, stderr, err := utils.RunCommand(cmd)
+	cmdLine := "systemctl stop prometheus && systemctl start prometheus"
+	_, _, stderrBuf, err := utils.RunCommand(cmdLine)
 	if err != nil {
 		return err
 	}
-	if len(stderr) != 0 {
-		return errors.New("重启prometheus失败:" + stderr)
+	if len(stderrBuf) != 0 {
+		return errors.New("重启prometheus失败:" + stderrBuf)
 	}
 	SetDelayTicker = true
 	return nil
