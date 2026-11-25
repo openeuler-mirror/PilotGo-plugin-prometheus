@@ -13,10 +13,10 @@ import (
 
 const savedYml = "./.prometheus-yml.data"
 
-func checkPrometheusYmlConsistency(httpaddr string) (bool, error) {
+func checkPrometheusYmlConsistency(httpListenAddr string) (bool, error) {
 
 	if !utils.IsFileExist(savedYml) {
-		err := resetPrometheusYml(httpaddr)
+		err := resetPrometheusYml(httpListenAddr)
 		if err != nil {
 			return false, err
 		}
