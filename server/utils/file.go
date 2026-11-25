@@ -24,8 +24,8 @@ import (
 //
 // 返回值：
 // bool - 如果文件存在返回true，否则返回false
-func IsFileExist(filePath string) bool {
-	_, err := os.Stat(filePath)
+func IsFileExist(absPath string) bool {
+	_, err := os.Stat(absPath)
 	return err == nil
 }
 
