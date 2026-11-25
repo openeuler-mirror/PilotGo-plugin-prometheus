@@ -107,23 +107,23 @@ func UpdateRule(item *model.Rule) error {
 	}
 	return nil
 }
-func SearchRules(search string, query *response.PaginationQ) ([]*model.Rule, int, error) {
-	var rules []*model.Rule
-	var total int64
+func SearchRules(searchArgs string, queryStr *response.PaginationQ) ([]*model.Rule, int, error) {
+	var ruleList []*model.Rule
+	var totalCount int64
 	var err error
 
-	if len(search) != 0 {
-		rules, total, err = dao.SearchRules(search, query)
+	if len(searchArgs) != 0 {
+		ruleList, totalCount, err = dao.SearchRules(searchArgs, queryStr)
 		if err != nil {
 			return []*model.Rule{}, 0, err
 		}
 	} else {
-		rules, total, err = dao.QueryRulesPage(query)
+		ruleList, totalCount, err = dao.QueryRulesPage(queryStr)
 		if err != nil {
 			return []*model.Rule{}, 0, err
 		}
 	}
-	return rules, int(total), nil
+	return ruleList, int(totalCount), nil
 }
 func GetRuleLevel() []string {
 	var levels = []string{"紧急", "严重", "中等严重", "警告"}
