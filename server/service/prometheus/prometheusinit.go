@@ -21,7 +21,7 @@ const (
 	PrometheusYml     = "/etc/prometheus/prometheus.yml"
 )
 
-func Init(httpaddr string) error {
+func Init(httpListenAddr string) error {
 	checkPrometheusVersion := `/usr/bin/prometheus --version | grep -oP '(2+\.\d+)\.\d+' | awk -F '.' '{print $2}'`
 	_, stdout, _, _ := utils.RunCommand(checkPrometheusVersion)
 	version, _ := strconv.Atoi(strings.Trim(stdout, "\n"))
@@ -29,9 +29,9 @@ func Init(httpaddr string) error {
 		return errors.New(`please install prometheus greater than 2.28`)
 	}
 
-	ok, err := checkPrometheusYmlConsistency(httpaddr)
+	ok, err := checkPrometheusYmlConsistency(httpListenAddr)
 	if ok && err == nil {
-		err = initPrometheusYml(httpaddr)
+		err = initPrometheusYml(httpListenAddr)
 		if err != nil {
 			return err
 		}
