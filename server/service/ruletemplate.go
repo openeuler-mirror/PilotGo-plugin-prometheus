@@ -121,10 +121,10 @@ func addRuleDataJoinToYaml(alertItem *model.Rule, labelKey string) (*model.Alert
 	if err != nil {
 		return &model.AlertRuleYaml{}, err
 	}
-	var alertRules []model.AlertRule
+	var ruleList []model.AlertRule
 	for _, ruleInfo := range rules {
 		tmpl := alertTemplate(ruleInfo.MonitorMetrics, ruleInfo.AlarmThreshold, ruleInfo.AlertLabel)
-		alertRule := &model.AlertRule{
+		ruleItem := &model.AlertRule{
 			AlertName:  ruleInfo.AlertName,
 			Expression: tmpl.Expression,
 			Forsearch:  ruleInfo.Forsearch + "s",
@@ -143,12 +143,12 @@ func addRuleDataJoinToYaml(alertItem *model.Rule, labelKey string) (*model.Alert
 				Description: tmpl.Description,
 			},
 		}
-		alertRules = append(alertRules, *alertRule)
+		ruleList = append(ruleList, *ruleItem)
 	}
 
 	// 添加的规则
 	tmpl := alertTemplate(alertItem.MonitorMetrics, alertItem.AlarmThreshold, labelKey)
-	alertRule := &model.AlertRule{
+	ruleItem := &model.AlertRule{
 		AlertName:  alertItem.AlertName,
 		Expression: tmpl.Expression,
 		Forsearch:  alertItem.Forsearch + "s",
@@ -167,11 +167,11 @@ func addRuleDataJoinToYaml(alertItem *model.Rule, labelKey string) (*model.Alert
 			Description: tmpl.Description,
 		},
 	}
-	alertRules = append(alertRules, *alertRule)
+	ruleList = append(ruleList, *ruleItem)
 
 	alerts := &model.AlertRules{
 		RuleName:   "监控规则",
-		AlertRules: alertRules,
+		AlertRules: ruleList,
 	}
 	Yml := &model.AlertRuleYaml{
 		Groups: []model.AlertRules{*alerts},
