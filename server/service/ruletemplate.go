@@ -169,12 +169,12 @@ func addRuleDataJoinToYaml(alertItem *model.Rule, labelKey string) (*model.Alert
 	}
 	ruleList = append(ruleList, *ruleItem)
 
-	alerts := &model.AlertRules{
+	alertList := &model.AlertRules{
 		RuleName:   "监控规则",
 		AlertRules: ruleList,
 	}
 	Yml := &model.AlertRuleYaml{
-		Groups: []model.AlertRules{*alerts},
+		Groups: []model.AlertRules{*alertList},
 	}
 	return Yml, nil
 }
