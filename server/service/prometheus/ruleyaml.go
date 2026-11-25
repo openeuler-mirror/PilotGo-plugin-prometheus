@@ -103,13 +103,13 @@ func backupPromAlertRuleYaml() error {
 	return nil
 }
 func rollBackPromAlertRuleYaml() error {
-	cmd := "cp /etc/prometheus/rules.yaml.bak /etc/prometheus/rules.yaml"
-	_, _, stderr, err := utils.RunCommand(cmd)
+	cmdLine := "cp /etc/prometheus/rules.yaml.bak /etc/prometheus/rules.yaml"
+	_, _, stderrBuf, err := utils.RunCommand(cmdLine)
 	if err != nil {
 		return err
 	}
-	if len(stderr) != 0 {
-		return errors.New("恢复规则配置文件有误:" + stderr)
+	if len(stderrBuf) != 0 {
+		return errors.New("恢复规则配置文件有误:" + stderrBuf)
 	}
 	return nil
 }
