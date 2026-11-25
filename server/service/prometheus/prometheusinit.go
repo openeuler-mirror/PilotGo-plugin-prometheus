@@ -23,8 +23,8 @@ const (
 
 func Init(httpListenAddr string) error {
 	checkPrometheusVersion := `/usr/bin/prometheus --version | grep -oP '(2+\.\d+)\.\d+' | awk -F '.' '{print $2}'`
-	_, stdout, _, _ := utils.RunCommand(checkPrometheusVersion)
-	version, _ := strconv.Atoi(strings.Trim(stdout, "\n"))
+	_, stdoutBuf, _, _ := utils.RunCommand(checkPrometheusVersion)
+	version, _ := strconv.Atoi(strings.Trim(stdoutBuf, "\n"))
 	if version <= 28 {
 		return errors.New(`please install prometheus greater than 2.28`)
 	}
