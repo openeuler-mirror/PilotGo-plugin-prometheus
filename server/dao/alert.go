@@ -33,16 +33,16 @@ func UpdateAlert(nameFilter, groupID, ipFilter string, alertItem *model.Alert) e
 }
 
 func QueryAlerts() ([]model.Alert, int, error) {
-	var alert []model.Alert
-	if err := db.MySQL.Order("id desc").Find(&alert).Error; err != nil {
+	var alertItem []model.Alert
+	if err := db.MySQL.Order("id desc").Find(&alertItem).Error; err != nil {
 		return nil, 0, nil
 	}
 
-	var total int64
-	if err := db.MySQL.Model(&alert).Count(&total).Error; err != nil {
+	var totalCount int64
+	if err := db.MySQL.Model(&alertItem).Count(&totalCount).Error; err != nil {
 		return nil, 0, err
 	}
-	return alert, int(total), nil
+	return alertItem, int(totalCount), nil
 }
 
 func SearchAlertsFiring(alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) ([]model.Alert, int64, error) {
