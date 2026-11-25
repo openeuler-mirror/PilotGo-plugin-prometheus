@@ -41,7 +41,7 @@ func RunCommand(curr *gin.Context) {
 	run_result := func(result []*common.CmdResult) {
 		for _, res := range result {
 			if err := service.ProcessResult(res, commandKind); err != nil {
-				logger.Error("处理结果失败：%v", err.Error())
+				logger.Error("处理结果失败：%v", err)
 			}
 		}
 	}
@@ -50,7 +50,7 @@ func RunCommand(curr *gin.Context) {
 	}
 	err := plugin.Client.RunCommandAsync(dd, commandStr, run_result)
 	if err != nil {
-		logger.Error("远程调用失败：%v", err.Error())
+		logger.Error("远程调用失败：%v", err)
 		response.Fail(curr, nil, err.Error())
 		return
 	}
