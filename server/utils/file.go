@@ -37,32 +37,32 @@ func IsFileExist(absPath string) bool {
 // 返回值：
 // string - 读取到的文件内容
 // error - 如果发生错误，则返回非nil的错误信息
-func FileReadString(filePath string) (string, error) {
-	f, err := os.Open(filePath)
+func FileReadString(absPath string) (string, error) {
+	fnVal, err := os.Open(absPath)
 	defer func(file *os.File) {
 		// ignore file close error
 		file.Close()
-	}(f)
+	}(fnVal)
 	if err != nil {
 		return "", err
 	}
 
-	var result []byte
-	readBuff := make([]byte, 1024*4)
+	var queryResult []byte
+	readBuffer := make([]byte, 1024*4)
 	for {
-		n, err := f.Read(readBuff)
+		num, err := fnVal.Read(readBuffer)
 		if err != nil {
 			if err == io.EOF {
-				if n != 0 {
-					result = append(result, readBuff[:n]...)
+				if num != 0 {
+					queryResult = append(queryResult, readBuffer[:num]...)
 				}
 				break
 			}
 			return "", err
 		}
-		result = append(result, readBuff[:n]...)
+		queryResult = append(queryResult, readBuffer[:num]...)
 	}
-	return string(result), nil
+	return string(queryResult), nil
 }
 
 // FileSaveString 将字符串 data 保存到指定文件路径 filePath 中，返回可能发生的错误
