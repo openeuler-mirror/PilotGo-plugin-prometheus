@@ -113,9 +113,9 @@ func UpdateRule(recordID int, alertItem *model.Rule) error {
 }
 
 func QueryRules() ([]model.Rule, error) {
-	var alerts []model.Rule
-	err := db.MySQL.Order("id desc").Preload("AlertTargets").Find(&alerts).Error
-	return alerts, err
+	var alertList []model.Rule
+	err := db.MySQL.Order("id desc").Preload("AlertTargets").Find(&alertList).Error
+	return alertList, err
 }
 
 func QueryRulesNotIncludedId(id string) ([]model.Rule, error) {
