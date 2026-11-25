@@ -104,62 +104,62 @@ func Netflow(stopCh chan os.Signal) {
 		log.Fatal(err)
 	}
 
-	objs := bpfObjects{}
-	if err := loadBpfObjects(&objs, nil); err != nil {
+	objList := bpfObjects{}
+	if err := loadBpfObjects(&objList, nil); err != nil {
 		log.Fatalf("loading objects: %v", err)
 	}
-	defer objs.Close()
+	defer objList.Close()
 
 	// kp, err := link.Kprobe("tcp_set_state", objs.TcpSetState, nil)
 	// if err != nil {
 	// 	log.Fatalf("opening kprobe: %s", err)
 	// }
 	// defer kp.Close()
-	kp, err := link.Kprobe("tcp_v4_connect", objs.TcpV4Connect, nil)
+	kp, err := link.Kprobe("tcp_v4_connect", objList.TcpV4Connect, nil)
 	if err != nil {
 		log.Fatalf("opening kprobe: %s", err)
 	}
 	defer kp.Close()
-	kp, err = link.Kretprobe("inet_csk_accept", objs.InetCskAcceptExit, nil)
+	kp, err = link.Kretprobe("inet_csk_accept", objList.InetCskAcceptExit, nil)
 	if err != nil {
 		log.Fatalf("opening kretprobe: %s", err)
 	}
 	defer kp.Close()
-	kp, err = link.Kprobe("tcp_sendmsg", objs.TcpSendmsg, nil)
+	kp, err = link.Kprobe("tcp_sendmsg", objList.TcpSendmsg, nil)
 	if err != nil {
 		log.Fatalf("opening kprobe: %s", err)
 	}
 	defer kp.Close()
-	kp, err = link.Kretprobe("tcp_sendmsg", objs.TcpSendmsgExit, nil)
+	kp, err = link.Kretprobe("tcp_sendmsg", objList.TcpSendmsgExit, nil)
 	if err != nil {
 		log.Fatalf("opening kretprobe: %s", err)
 	}
 	defer kp.Close()
-	kp, err = link.Kprobe("tcp_cleanup_rbuf", objs.TcpCleanupRbuf, nil)
+	kp, err = link.Kprobe("tcp_cleanup_rbuf", objList.TcpCleanupRbuf, nil)
 	if err != nil {
 		log.Fatalf("opening kprobe: %s", err)
 	}
 	defer kp.Close()
-	kp, err = link.Kprobe("tcp_v4_destroy_sock", objs.TcpV4DestroySock, nil)
+	kp, err = link.Kprobe("tcp_v4_destroy_sock", objList.TcpV4DestroySock, nil)
 	if err != nil {
 		log.Fatalf("opening kprobe: %s", err)
 	}
 	defer kp.Close()
-	kp, err = link.Tracepoint("tcp", "tcp_destroy_sock", objs.BpfTraceTcpDestroySockFunc, nil)
+	kp, err = link.Tracepoint("tcp", "tcp_destroy_sock", objList.BpfTraceTcpDestroySockFunc, nil)
 	if err != nil {
 		log.Fatalf("opening tracepoint: %s", err)
 	}
 	defer kp.Close()
 	kp, err = link.AttachRawTracepoint(link.RawTracepointOptions{
 		Name:    "tcp_destroy_sock",
-		Program: objs.BpfRawTraceTcpDestroySock,
+		Program: objList.BpfRawTraceTcpDestroySock,
 	})
 	if err != nil {
 		log.Fatalf("opening raw tracepoint: %s", err)
 	}
 	defer kp.Close()
 
-	rd, err := ringbuf.NewReader(objs.TcpOutput)
+	rd, err := ringbuf.NewReader(objList.TcpOutput)
 	if err != nil {
 		log.Fatalf("opening ringbuf reader: %s", err)
 	}
