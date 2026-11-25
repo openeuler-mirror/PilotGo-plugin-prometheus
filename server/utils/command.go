@@ -25,7 +25,7 @@ func RunCommand(str string) (int, string, string, error) {
 		return 0, "", "", err
 	}
 
-	exitCode := 0
+	exitCodeNum := 0
 	err = cmdLine.Start()
 	if err != nil {
 		return 0, "", "", err
@@ -35,22 +35,22 @@ func RunCommand(str string) (int, string, string, error) {
 	if err != nil {
 		return 0, "", "", err
 	}
-	stdout := string(b1)
+	stdoutBuf := string(b1)
 
 	b2, err := io.ReadAll(StderrPipe)
 	if err != nil {
 		return 0, "", "", err
 	}
-	stderr := string(b2)
+	stderrBuf := string(b2)
 
 	err = cmdLine.Wait()
 	if err != nil {
-		e, ok := err.(*exec.ExitError)
+		elem, ok := err.(*exec.ExitError)
 		if !ok {
 			return 0, "", "", err
 		}
-		exitCode = e.ExitCode()
+		exitCodeNum = elem.ExitCode()
 	}
 
-	return exitCode, stdout, stderr, nil
+	return exitCodeNum, stdoutBuf, stderrBuf, nil
 }
