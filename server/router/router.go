@@ -32,15 +32,15 @@ func StartHttpServer() {
 }
 func initRouter() *gin.Engine {
 	gin.SetMode(gin.ReleaseMode)
-	router := gin.New()
-	router.Use(logger.RequestLogger([]string{
+	routeEngine := gin.New()
+	routeEngine.Use(logger.RequestLogger([]string{
 		"/plugin/prometheus/api/target",
 	}))
-	router.Use(gin.Recovery())
+	routeEngine.Use(gin.Recovery())
 
-	registerStaticRouter(router)
-	registerAPIs(router)
-	return router
+	registerStaticRouter(routeEngine)
+	registerAPIs(routeEngine)
+	return routeEngine
 }
 
 func registerAPIs(router *gin.Engine) {
