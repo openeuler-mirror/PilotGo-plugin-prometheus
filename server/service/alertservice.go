@@ -214,20 +214,20 @@ func processAlerts(oldVal interface{}, new []model.AlertResponse) error {
 			}
 		}
 	}
-	for _, n := range newMap {
-		alertTime, err := utcTimeToAsia(n.ActiveAt)
+	for _, num := range newMap {
+		timeRange, err := utcTimeToAsia(num.ActiveAt)
 		if err != nil {
 			return err
 		}
 		err = dao.SaveAlertList(&model.Alert{
-			AlertName:   n.Labels.AlertName,
-			GroupId:     n.Labels.Group,
-			IP:          strings.Split(n.Labels.Instance, ":")[0],
-			AlertLevel:  n.Labels.Severity,
-			Summary:     n.Annotations.Summary,
-			Metric:      n.Labels.Metric,
-			Description: n.Annotations.Description,
-			AlertTime:   alertTime,
+			AlertName:   num.Labels.AlertName,
+			GroupId:     num.Labels.Group,
+			IP:          strings.Split(num.Labels.Instance, ":")[0],
+			AlertLevel:  num.Labels.Severity,
+			Summary:     num.Annotations.Summary,
+			Metric:      num.Labels.Metric,
+			Description: num.Annotations.Description,
+			AlertTime:   timeRange,
 		})
 		if err != nil {
 			logger.Error("保存失败：%v", err.Error())
