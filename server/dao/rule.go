@@ -118,10 +118,10 @@ func QueryRules() ([]model.Rule, error) {
 	return alertList, err
 }
 
-func QueryRulesNotIncludedId(id string) ([]model.Rule, error) {
-	var alerts []model.Rule
-	err := db.MySQL.Order("id desc").Where("id <> ?", id).Preload("AlertTargets").Find(&alerts).Error
-	return alerts, err
+func QueryRulesNotIncludedId(recordID string) ([]model.Rule, error) {
+	var alertList []model.Rule
+	err := db.MySQL.Order("id desc").Where("id <> ?", recordID).Preload("AlertTargets").Find(&alertList).Error
+	return alertList, err
 }
 func GetRuleLevel() ([]string, error) {
 	var levels []string
