@@ -217,54 +217,54 @@ func deleteRuleDataJoinToYaml(recordID string) (*model.AlertRuleYaml, error) {
 	}
 	return yamlText, nil
 }
-func updateRuleDataJoinToYaml(alert *model.Rule) (*model.AlertRuleYaml, error) {
+func updateRuleDataJoinToYaml(alertItem *model.Rule) (*model.AlertRuleYaml, error) {
 	rules, err := dao.QueryRules()
 	if err != nil {
 		return &model.AlertRuleYaml{}, err
 	}
 	var alertRules []model.AlertRule
-	for _, rule := range rules {
-		if rule.ID != alert.ID {
-			template := alertTemplate(rule.MonitorMetrics, rule.AlarmThreshold, rule.AlertLabel)
+	for _, ruleInfo := range rules {
+		if ruleInfo.ID != alertItem.ID {
+			tmpl := alertTemplate(ruleInfo.MonitorMetrics, ruleInfo.AlarmThreshold, ruleInfo.AlertLabel)
 			alertRule := &model.AlertRule{
-				AlertName:  rule.AlertName,
-				Expression: template.Expression,
-				Forsearch:  rule.Forsearch + "s",
+				AlertName:  ruleInfo.AlertName,
+				Expression: tmpl.Expression,
+				Forsearch:  ruleInfo.Forsearch + "s",
 				Labels: struct {
 					Severity string "yaml:\"severity\" json:\"severity\""
 					Metric   string "yaml:\"metric\" json:\"metric\""
 				}{
-					Severity: rule.Severity,
-					Metric:   rule.MonitorMetrics,
+					Severity: ruleInfo.Severity,
+					Metric:   ruleInfo.MonitorMetrics,
 				},
 				Annotations: struct {
 					Description string "yaml:\"description\" json:\"description\""
 					Summary     string "yaml:\"summary\" json:\"summary\""
 				}{
-					Summary:     template.Summary,
-					Description: template.Description,
+					Summary:     tmpl.Summary,
+					Description: tmpl.Description,
 				},
 			}
 			alertRules = append(alertRules, *alertRule)
 		} else {
-			template := alertTemplate(alert.MonitorMetrics, alert.AlarmThreshold, alert.AlertLabel)
+			tmpl := alertTemplate(alertItem.MonitorMetrics, alertItem.AlarmThreshold, alertItem.AlertLabel)
 			alertRule := &model.AlertRule{
-				AlertName:  alert.AlertName,
-				Expression: template.Expression,
-				Forsearch:  alert.Forsearch + "s",
+				AlertName:  alertItem.AlertName,
+				Expression: tmpl.Expression,
+				Forsearch:  alertItem.Forsearch + "s",
 				Labels: struct {
 					Severity string "yaml:\"severity\" json:\"severity\""
 					Metric   string "yaml:\"metric\" json:\"metric\""
 				}{
-					Severity: alert.Severity,
-					Metric:   alert.MonitorMetrics,
+					Severity: alertItem.Severity,
+					Metric:   alertItem.MonitorMetrics,
 				},
 				Annotations: struct {
 					Description string "yaml:\"description\" json:\"description\""
 					Summary     string "yaml:\"summary\" json:\"summary\""
 				}{
-					Summary:     template.Summary,
-					Description: template.Description,
+					Summary:     tmpl.Summary,
+					Description: tmpl.Description,
 				},
 			}
 			alertRules = append(alertRules, *alertRule)
