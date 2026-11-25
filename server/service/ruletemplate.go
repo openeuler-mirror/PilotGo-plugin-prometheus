@@ -173,10 +173,10 @@ func addRuleDataJoinToYaml(alertItem *model.Rule, labelKey string) (*model.Alert
 		RuleName:   "监控规则",
 		AlertRules: ruleList,
 	}
-	Yml := &model.AlertRuleYaml{
+	yamlText := &model.AlertRuleYaml{
 		Groups: []model.AlertRules{*alertList},
 	}
-	return Yml, nil
+	return yamlText, nil
 }
 
 func deleteRuleDataJoinToYaml(id string) (*model.AlertRuleYaml, error) {
