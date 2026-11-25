@@ -31,15 +31,15 @@ func UnixTimeToShanghai(unix string) (time.Time, error) {
 	return cstTime, nil
 }
 
-func ShanghaiTimeToUnixMillis(dateStr string) int64 {
-	t, _ := time.Parse("2006-01-02", dateStr)
+func ShanghaiTimeToUnixMillis(dateText string) int64 {
+	tmp, _ := time.Parse("2006-01-02", dateText)
 
-	utcTime := time.Date(t.Year(), t.Month(), t.Day(), 0, 0, 0, 0, t.Location()).UTC()
+	utcStamp := time.Date(tmp.Year(), tmp.Month(), tmp.Day(), 0, 0, 0, 0, tmp.Location()).UTC()
 
-	unixSecs := utcTime.Unix()
-	unixNsecs := int64(utcTime.Nanosecond())
+	unixSeconds := utcStamp.Unix()
+	unixNanos := int64(utcStamp.Nanosecond())
 
-	unixMillis := unixSecs*1000 + unixNsecs/int64(time.Millisecond)
+	unixMilli := unixSeconds*1000 + unixNanos/int64(time.Millisecond)
 
-	return unixMillis
+	return unixMilli
 }
