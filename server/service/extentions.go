@@ -12,7 +12,7 @@ import (
 )
 
 func GetExtentions() []common.Extention {
-	var ex []common.Extention
+	var exVal []common.Extention
 	me1 := &common.MachineExtention{
 		Type:       common.ExtentionMachine,
 		Name:       "安装exporter",
@@ -43,6 +43,6 @@ func GetExtentions() []common.Extention {
 		URL:        "/alert",
 		Permission: "plugin.prometheus.page/menu",
 	}
-	ex = append(ex, me1, me2, pe1, pe2, pe3)
-	return ex
+	exVal = append(exVal, me1, me2, pe1, pe2, pe3)
+	return exVal
 }
