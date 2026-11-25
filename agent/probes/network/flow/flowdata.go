@@ -15,11 +15,11 @@ import (
 	"openeuler.org/PilotGo/prometheus-plugin/agent/probes/network/global"
 )
 
-func TcpNetFlow(stop chan os.Signal) {
+func TcpNetFlow(stopCh chan os.Signal) {
 	ticker := time.NewTicker(time.Second * 1)
 	for {
 		select {
-		case <-stop:
+		case <-stopCh:
 			return
 		case <-ticker.C:
 			global.Global_ProcTcpManager.ProcTcpMetricsMap.Range(func(key, value any) bool {
