@@ -62,9 +62,9 @@ func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 		if _, ok := proc_tcp_metrics.TcpMetrics.Clients_addr_map.Load(client_addr); !ok {
 			// TODO: client port可能被其他进程占用
 			proc_tcp_metrics.TcpMetrics.Clients_addr_map.Range(func(key, itemValue any) bool {
-				addr := key.(string)
-				if !global.IsAddrValid(addr) {
-					proc_tcp_metrics.TcpMetrics.Clients_addr_map.Delete(addr)
+				listenAddr := key.(string)
+				if !global.IsAddrValid(listenAddr) {
+					proc_tcp_metrics.TcpMetrics.Clients_addr_map.Delete(listenAddr)
 				}
 				return true
 			})
@@ -78,9 +78,9 @@ func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 		proc_tcp_flow.TcpMetrics.S_port = tcpmetrics.S_port
 		if _, ok := proc_tcp_flow.TcpMetrics.Clients_addr_map.Load(client_addr); !ok {
 			proc_tcp_flow.TcpMetrics.Clients_addr_map.Range(func(key, itemValue any) bool {
-				addr := key.(string)
-				if !global.IsAddrValid(addr) {
-					proc_tcp_flow.TcpMetrics.Clients_addr_map.Delete(addr)
+				listenAddr := key.(string)
+				if !global.IsAddrValid(listenAddr) {
+					proc_tcp_flow.TcpMetrics.Clients_addr_map.Delete(listenAddr)
 				}
 				return true
 			})
