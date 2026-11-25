@@ -179,8 +179,8 @@ func addRuleDataJoinToYaml(alertItem *model.Rule, labelKey string) (*model.Alert
 	return yamlText, nil
 }
 
-func deleteRuleDataJoinToYaml(id string) (*model.AlertRuleYaml, error) {
-	rules, err := dao.QueryRulesNotIncludedId(id)
+func deleteRuleDataJoinToYaml(recordID string) (*model.AlertRuleYaml, error) {
+	rules, err := dao.QueryRulesNotIncludedId(recordID)
 	if err != nil {
 		return &model.AlertRuleYaml{}, err
 	}
