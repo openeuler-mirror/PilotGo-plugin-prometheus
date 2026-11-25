@@ -31,17 +31,17 @@ type MysqlManager struct {
 	db       *gorm.DB
 }
 
-func MysqldbInit(conf *config.MysqlDBInfo) error {
-	err := ensureDatabase(conf)
+func MysqldbInit(serverConf *config.MysqlDBInfo) error {
+	err := ensureDatabase(serverConf)
 	if err != nil {
 		return err
 	}
 	_, err = mysqlInit(
-		conf.HostName,
-		conf.UserName,
-		conf.Password,
-		conf.DataBase,
-		conf.Port)
+		serverConf.HostName,
+		serverConf.UserName,
+		serverConf.Password,
+		serverConf.DataBase,
+		serverConf.Port)
 	if err != nil {
 		return err
 	}
