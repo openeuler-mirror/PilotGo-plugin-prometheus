@@ -51,22 +51,22 @@ func QueryRange(curr *gin.Context) {
 	proxyAddr.ServeHTTP(curr.Writer, curr.Request)
 }
 
-func Targets(c *gin.Context) {
-	remote := c.GetString("targets")
-	if remote == "" {
+func Targets(curr *gin.Context) {
+	remoteAddr := curr.GetString("targets")
+	if remoteAddr == "" {
 		fmt.Println("get reverse dest failed!")
 		return
 	}
-	url, err := url.Parse(remote)
+	url, err := url.Parse(remoteAddr)
 	if err != nil {
 		return
 	}
 
-	proxy := httputil.NewSingleHostReverseProxy(url)
+	proxyAddr := httputil.NewSingleHostReverseProxy(url)
 
-	c.Request.Host = url.Host
-	c.Request.URL.Path = "api/v1/targets" //请求API
-	proxy.ServeHTTP(c.Writer, c.Request)
+	curr.Request.Host = url.Host
+	curr.Request.URL.Path = "api/v1/targets" //请求API
+	proxyAddr.ServeHTTP(curr.Writer, curr.Request)
 }
 
 func Alerts(c *gin.Context) {
