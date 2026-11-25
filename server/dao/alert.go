@@ -45,27 +45,27 @@ func QueryAlerts() ([]model.Alert, int, error) {
 	return alertItem, int(totalCount), nil
 }
 
-func SearchAlertsFiring(alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) ([]model.Alert, int64, error) {
-	var alert []model.Alert
-	dm := db.MySQL.Order("id desc").Where("alert_end_time = ''")
-	dm, err := queryFromDB(dm, alertName, ip, level, handleState, alertStart, alertEnd)
+func SearchAlertsFiring(nameFilter, ipFilter, levelFilter, stateFilter string, startRange, endRange model.AlertTime) ([]model.Alert, int64, error) {
+	var alertItem []model.Alert
+	dbQuery := db.MySQL.Order("id desc").Where("alert_end_time = ''")
+	dbQuery, err := queryFromDB(dbQuery, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
 		logger.Error("时间戳转换失败：%v", err.Error())
 	}
-	if err := dm.Find(&alert).Error; err != nil {
+	if err := dbQuery.Find(&alertItem).Error; err != nil {
 		return nil, 0, nil
 	}
 
-	var total int64
-	d := db.MySQL.Where("alert_end_time = ''")
-	d, err = queryFromDB(d, alertName, ip, level, handleState, alertStart, alertEnd)
+	var totalCount int64
+	dbInst := db.MySQL.Where("alert_end_time = ''")
+	dbInst, err = queryFromDB(dbInst, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
 		logger.Error("时间戳转换失败：%v", err.Error())
 	}
-	if err := d.Model(&alert).Count(&total).Error; err != nil {
+	if err := dbInst.Model(&alertItem).Count(&totalCount).Error; err != nil {
 		return nil, 0, err
 	}
-	return alert, total, nil
+	return alertItem, totalCount, nil
 }
 
 func SearchAlertsWaitProcess(alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) ([]model.Alert, int64, error) {
