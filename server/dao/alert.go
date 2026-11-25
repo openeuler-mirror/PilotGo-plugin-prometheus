@@ -196,7 +196,7 @@ func SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter string, startRa
 	dbQuery := db.MySQL.Order("id desc")
 	dbQuery, err := queryFromDB(dbQuery, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
-		logger.Error("时间戳转换失败：%v", err.Error())
+		logger.Error("时间戳转换失败：%v", err)
 	}
 	if err := dbQuery.Find(&alertItem).Error; err != nil {
 		return nil, 0, nil
@@ -206,7 +206,7 @@ func SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter string, startRa
 	dbInst := db.MySQL
 	dbInst, err = queryFromDB(dbInst, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
-		logger.Error("时间戳转换失败：%v", err.Error())
+		logger.Error("时间戳转换失败：%v", err)
 	}
 	if err := dbInst.Model(&alertItem).Count(&totalCount).Error; err != nil {
 		return nil, 0, err
