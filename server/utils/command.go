@@ -12,21 +12,21 @@ import (
 	"os/exec"
 )
 
-func RunCommand(s string) (int, string, string, error) {
-	cmd := exec.Command("/bin/bash", "-c", "export LANG=en_US.utf8 ; "+s)
+func RunCommand(str string) (int, string, string, error) {
+	cmdLine := exec.Command("/bin/bash", "-c", "export LANG=en_US.utf8 ; "+str)
 
-	StdoutPipe, err := cmd.StdoutPipe()
+	StdoutPipe, err := cmdLine.StdoutPipe()
 	if err != nil {
 		return 0, "", "", err
 	}
 
-	StderrPipe, err := cmd.StderrPipe()
+	StderrPipe, err := cmdLine.StderrPipe()
 	if err != nil {
 		return 0, "", "", err
 	}
 
 	exitCode := 0
-	err = cmd.Start()
+	err = cmdLine.Start()
 	if err != nil {
 		return 0, "", "", err
 	}
@@ -43,7 +43,7 @@ func RunCommand(s string) (int, string, string, error) {
 	}
 	stderr := string(b2)
 
-	err = cmd.Wait()
+	err = cmdLine.Wait()
 	if err != nil {
 		e, ok := err.(*exec.ExitError)
 		if !ok {
