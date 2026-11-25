@@ -99,7 +99,7 @@ func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 	return tcpmetrics
 }
 
-func Netflow(stop chan os.Signal) {
+func Netflow(stopCh chan os.Signal) {
 	if err := rlimit.RemoveMemlock(); err != nil {
 		log.Fatal(err)
 	}
@@ -165,7 +165,7 @@ func Netflow(stop chan os.Signal) {
 	}
 	defer rd.Close()
 	go func() {
-		<-stop
+		<-stopCh
 
 		if err := rd.Close(); err != nil {
 			log.Fatalf("closing ringbuf reader: %s", err)
