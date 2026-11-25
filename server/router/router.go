@@ -43,11 +43,11 @@ func initRouter() *gin.Engine {
 	return routeEngine
 }
 
-func registerAPIs(router *gin.Engine) {
+func registerAPIs(routeEngine *gin.Engine) {
 	logger.Info("router register")
 	// prometheus api代理
-	api := router.Group("/plugin/prometheus/api")
-	prometheus := api.Group("")
+	apiGroup := routeEngine.Group("/plugin/prometheus/api")
+	prometheus := apiGroup.Group("")
 	{
 		prometheus.GET("/query", func(c *gin.Context) {
 			c.Set("query", fmt.Sprintf("http://%s", config.Config().PrometheusServer.Addr))
@@ -69,20 +69,20 @@ func registerAPIs(router *gin.Engine) {
 	}
 
 	// prometheus配置文件http方式获取监控target
-	DBTarget := api.Group("")
+	DBTarget := apiGroup.Group("")
 	{
 		DBTarget.GET("target", httphandler.DBTargets)
 	}
 
 	//prometheus target crud
-	targetManager := api.Group("")
+	mgrInstance := apiGroup.Group("")
 	{
-		targetManager.POST("run", httphandler.RunCommand)
-		targetManager.GET("monitorlist", httphandler.MonitorTargets)
+		mgrInstance.POST("run", httphandler.RunCommand)
+		mgrInstance.GET("monitorlist", httphandler.MonitorTargets)
 	}
 
 	//prometheus alert rule manager
-	ruleManager := api.Group("")
+	ruleManager := apiGroup.Group("")
 	{
 		ruleManager.POST("ruleAdd", httphandler.AddRuleHandler)
 		ruleManager.GET("ruleQuery", httphandler.QueryRules)
@@ -92,10 +92,10 @@ func registerAPIs(router *gin.Engine) {
 	}
 
 	//prometheus alert  manager
-	alertManager := api.Group("")
+	mgrAlert := apiGroup.Group("")
 	{
-		alertManager.GET("alertQuery", httphandler.QuerySearchAlerts)
-		alertManager.POST("alertUpdateState", httphandler.UpdateHandleState)
+		mgrAlert.GET("alertQuery", httphandler.QuerySearchAlerts)
+		mgrAlert.POST("alertUpdateState", httphandler.UpdateHandleState)
 	}
 }
 
