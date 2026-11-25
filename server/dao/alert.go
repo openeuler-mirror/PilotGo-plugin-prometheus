@@ -24,11 +24,11 @@ func QueryCompleteAlerts() ([]model.Alert, error) {
 	err := db.MySQL.Where("alert_end_time = ''").Find(&alertList).Error
 	return alertList, err
 }
-func UpdateAlert(alertName, groupId, ip string, alert *model.Alert) error {
-	var a model.Alert
-	var maxID uint
-	db.MySQL.Model(&a).Where("alert_name = ? AND group_id = ? AND ip = ?", alertName, groupId, ip).Order("id desc").Limit(1).Pluck("id", &maxID)
-	err := db.MySQL.Model(&a).Where("id = ? AND alert_name = ? AND group_id = ? AND ip = ?", maxID, alertName, groupId, ip).Updates(alert).Error
+func UpdateAlert(nameFilter, groupID, ipFilter string, alertItem *model.Alert) error {
+	var item model.Alert
+	var latestID uint
+	db.MySQL.Model(&item).Where("alert_name = ? AND group_id = ? AND ip = ?", nameFilter, groupID, ipFilter).Order("id desc").Limit(1).Pluck("id", &latestID)
+	err := db.MySQL.Model(&item).Where("id = ? AND alert_name = ? AND group_id = ? AND ip = ?", latestID, nameFilter, groupID, ipFilter).Updates(alertItem).Error
 	return err
 }
 
