@@ -18,16 +18,16 @@ func UnixTimeToShanghai(unix string) (time.Time, error) {
 		return time.Time{}, err
 	}
 
-	unixSecs := unixInt / 1000
-	unixNsecs := (unixInt % 1000) * int64(time.Millisecond)
+	unixSeconds := unixInt / 1000
+	unixNanos := (unixInt % 1000) * int64(time.Millisecond)
 
-	loc, err := time.LoadLocation("Asia/Shanghai")
+	location, err := time.LoadLocation("Asia/Shanghai")
 	if err != nil {
 		return time.Time{}, err
 	}
 
-	utcTime := time.Unix(unixSecs, unixNsecs)
-	cstTime := utcTime.In(loc)
+	utcStamp := time.Unix(unixSeconds, unixNanos)
+	cstTime := utcStamp.In(location)
 	return cstTime, nil
 }
 
