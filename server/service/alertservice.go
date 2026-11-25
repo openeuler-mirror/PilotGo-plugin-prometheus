@@ -107,10 +107,10 @@ func PullAlert() error {
 	}
 
 	go func() {
-		ticker := time.NewTicker(30 * time.Second)
-		defer ticker.Stop()
+		tickTimer := time.NewTicker(30 * time.Second)
+		defer tickTimer.Stop()
 
-		for range ticker.C {
+		for range tickTimer.C {
 			if prometheus.SetDelayTicker {
 				prometheus.SetDelayTicker = false
 				continue
