@@ -212,10 +212,10 @@ func deleteRuleDataJoinToYaml(recordID string) (*model.AlertRuleYaml, error) {
 		RuleName:   "监控规则",
 		AlertRules: ruleList,
 	}
-	Yml := &model.AlertRuleYaml{
+	yamlText := &model.AlertRuleYaml{
 		Groups: []model.AlertRules{*alertList},
 	}
-	return Yml, nil
+	return yamlText, nil
 }
 func updateRuleDataJoinToYaml(alert *model.Rule) (*model.AlertRuleYaml, error) {
 	rules, err := dao.QueryRules()
