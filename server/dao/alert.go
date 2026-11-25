@@ -68,104 +68,104 @@ func SearchAlertsFiring(nameFilter, ipFilter, levelFilter, stateFilter string, s
 	return alertItem, totalCount, nil
 }
 
-func SearchAlertsWaitProcess(alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) ([]model.Alert, int64, error) {
-	var alert []model.Alert
+func SearchAlertsWaitProcess(nameFilter, ipFilter, levelFilter, stateFilter string, startRange, endRange model.AlertTime) ([]model.Alert, int64, error) {
+	var alertItem []model.Alert
 
-	dm := db.MySQL.Order("id desc").Where("alert_end_time != '' AND handle_state = '已确认'")
-	dm, err := queryFromDB(dm, alertName, ip, level, handleState, alertStart, alertEnd)
+	dbQuery := db.MySQL.Order("id desc").Where("alert_end_time != '' AND handle_state = '已确认'")
+	dbQuery, err := queryFromDB(dbQuery, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
 		logger.Error("时间戳转换失败：%v", err.Error())
 	}
 
 	subQuery := db.MySQL.Where("alert_end_time != '' AND handle_state = '待确认'")
-	if len(alertName) > 0 {
-		subQuery = subQuery.Where("alert_name LIKE ? ", "%"+alertName+"%")
+	if len(nameFilter) > 0 {
+		subQuery = subQuery.Where("alert_name LIKE ? ", "%"+nameFilter+"%")
 	}
-	if len(ip) > 0 {
-		subQuery = subQuery.Where("ip LIKE ? ", "%"+ip+"%")
+	if len(ipFilter) > 0 {
+		subQuery = subQuery.Where("ip LIKE ? ", "%"+ipFilter+"%")
 	}
-	if len(level) > 0 {
-		subQuery = subQuery.Where("alert_level = ? ", level)
+	if len(levelFilter) > 0 {
+		subQuery = subQuery.Where("alert_level = ? ", levelFilter)
 	}
-	if len(handleState) > 0 {
-		subQuery = subQuery.Where("handle_state = ? ", handleState)
+	if len(stateFilter) > 0 {
+		subQuery = subQuery.Where("handle_state = ? ", stateFilter)
 	}
 
-	if len(alertStart.Start) != 0 && len(alertStart.End) != 0 {
-		start, err := utils.UnixTimeToShanghai(alertStart.Start)
+	if len(startRange.Start) != 0 && len(startRange.End) != 0 {
+		startTime, err := utils.UnixTimeToShanghai(startRange.Start)
 		if err != nil {
 			return nil, 0, err
 		}
-		end, err := utils.UnixTimeToShanghai(alertStart.End)
+		endTime, err := utils.UnixTimeToShanghai(startRange.End)
 		if err != nil {
 			return nil, 0, err
 		}
-		subQuery = subQuery.Where("to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", start, end)
+		subQuery = subQuery.Where("to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", startTime, endTime)
 	}
-	if len(alertEnd.Start) != 0 && len(alertEnd.End) != 0 {
-		start, err := utils.UnixTimeToShanghai(alertEnd.Start)
+	if len(endRange.Start) != 0 && len(endRange.End) != 0 {
+		startTime, err := utils.UnixTimeToShanghai(endRange.Start)
 		if err != nil {
 			return nil, 0, err
 		}
-		end, err := utils.UnixTimeToShanghai(alertEnd.End)
+		endTime, err := utils.UnixTimeToShanghai(endRange.End)
 		if err != nil {
 			return nil, 0, err
 		}
-		subQuery = subQuery.Where("to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", start, end)
+		subQuery = subQuery.Where("to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", startTime, endTime)
 	}
-	dm = dm.Or(subQuery)
-	if err := dm.Find(&alert).Error; err != nil {
+	dbQuery = dbQuery.Or(subQuery)
+	if err := dbQuery.Find(&alertItem).Error; err != nil {
 		return nil, 0, nil
 	}
 
-	var total int64
-	d := db.MySQL.Where("alert_end_time != '' AND handle_state = '已确认'")
-	d, err = queryFromDB(d, alertName, ip, level, handleState, alertStart, alertEnd)
+	var totalCount int64
+	dbInst := db.MySQL.Where("alert_end_time != '' AND handle_state = '已确认'")
+	dbInst, err = queryFromDB(dbInst, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
 		logger.Error("时间戳转换失败：%v", err.Error())
 	}
 
 	sub := db.MySQL.Where("alert_end_time != '' AND handle_state = '待确认'")
-	if len(alertName) > 0 {
-		sub = sub.Where("alert_name LIKE ? ", "%"+alertName+"%")
+	if len(nameFilter) > 0 {
+		sub = sub.Where("alert_name LIKE ? ", "%"+nameFilter+"%")
 	}
-	if len(ip) > 0 {
-		sub = sub.Where("ip LIKE ? ", "%"+ip+"%")
+	if len(ipFilter) > 0 {
+		sub = sub.Where("ip LIKE ? ", "%"+ipFilter+"%")
 	}
-	if len(level) > 0 {
-		sub = sub.Where("alert_level = ? ", level)
+	if len(levelFilter) > 0 {
+		sub = sub.Where("alert_level = ? ", levelFilter)
 	}
-	if len(handleState) > 0 {
-		sub = sub.Where("handle_state = ? ", handleState)
+	if len(stateFilter) > 0 {
+		sub = sub.Where("handle_state = ? ", stateFilter)
 	}
-	if len(alertStart.Start) != 0 && len(alertStart.End) != 0 {
-		start, err := utils.UnixTimeToShanghai(alertStart.Start)
+	if len(startRange.Start) != 0 && len(startRange.End) != 0 {
+		startTime, err := utils.UnixTimeToShanghai(startRange.Start)
 		if err != nil {
 			return nil, 0, err
 		}
-		end, err := utils.UnixTimeToShanghai(alertStart.End)
+		endTime, err := utils.UnixTimeToShanghai(startRange.End)
 		if err != nil {
 			return nil, 0, err
 		}
-		sub = sub.Where("to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", start, end)
+		sub = sub.Where("to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", startTime, endTime)
 	}
-	if len(alertEnd.Start) != 0 && len(alertEnd.End) != 0 {
-		start, err := utils.UnixTimeToShanghai(alertEnd.Start)
+	if len(endRange.Start) != 0 && len(endRange.End) != 0 {
+		startTime, err := utils.UnixTimeToShanghai(endRange.Start)
 		if err != nil {
 			return nil, 0, err
 		}
-		end, err := utils.UnixTimeToShanghai(alertEnd.End)
+		endTime, err := utils.UnixTimeToShanghai(endRange.End)
 		if err != nil {
 			return nil, 0, err
 		}
-		sub = sub.Where("to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", start, end)
+		sub = sub.Where("to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", startTime, endTime)
 	}
-	d = d.Or(sub)
-	if err := d.Model(&alert).Count(&total).Error; err != nil {
+	dbInst = dbInst.Or(sub)
+	if err := dbInst.Model(&alertItem).Count(&totalCount).Error; err != nil {
 		return nil, 0, err
 	}
 
-	return alert, total, nil
+	return alertItem, totalCount, nil
 }
 
 func SearchAlertsCompleted(alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) ([]model.Alert, int64, error) {
