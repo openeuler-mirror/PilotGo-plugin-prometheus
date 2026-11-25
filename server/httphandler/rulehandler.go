@@ -61,22 +61,22 @@ func UpdateRule(curr *gin.Context) {
 	}
 	response.Success(curr, nil, "已更新告警配置")
 }
-func QueryRules(c *gin.Context) {
+func QueryRules(curr *gin.Context) {
 
-	query := &response.PaginationQ{}
-	err := c.ShouldBindQuery(query)
+	queryStr := &response.PaginationQ{}
+	err := curr.ShouldBindQuery(queryStr)
 	if err != nil {
-		response.Fail(c, nil, err.Error())
+		response.Fail(curr, nil, err.Error())
 		return
 	}
 
-	search := c.Query("search")
-	data, total, err := service.SearchRules(search, query)
+	searchArgs := curr.Query("search")
+	respData, totalCount, err := service.SearchRules(searchArgs, queryStr)
 	if err != nil {
-		response.Fail(c, nil, err.Error())
+		response.Fail(curr, nil, err.Error())
 		return
 	}
-	response.DataPagination(c, data, total, query)
+	response.DataPagination(curr, respData, totalCount, queryStr)
 }
 func GetMonitorMetricsAndAlertLevel(c *gin.Context) {
 	data := &struct {
