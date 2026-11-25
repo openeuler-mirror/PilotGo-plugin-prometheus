@@ -13,9 +13,9 @@ import (
 )
 
 func IntToIP(_ipNum uint32) string {
-	ip := make(net.IP, 4)
-	binary.NativeEndian.PutUint32(ip, _ipNum)
-	return ip.String()
+	ipFilter := make(net.IP, 4)
+	binary.NativeEndian.PutUint32(ipFilter, _ipNum)
+	return ipFilter.String()
 }
 
 func IsAddrValid(_addr string) bool {
