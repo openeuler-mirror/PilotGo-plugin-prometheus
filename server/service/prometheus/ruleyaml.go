@@ -50,21 +50,21 @@ func UpdateAlertYml(ruleYAML *model.AlertRuleYaml) error { // 更新文件，验
 	return nil
 }
 
-func updateAlertRuleYaml(ruleyaml string, alertYml *model.AlertRuleYaml) error {
-	f, err := os.OpenFile(ruleyaml, os.O_WRONLY|os.O_TRUNC, 0666)
+func updateAlertRuleYaml(ruleYAMLText string, ruleYAML *model.AlertRuleYaml) error {
+	fnVal, err := os.OpenFile(ruleYAMLText, os.O_WRONLY|os.O_TRUNC, 0666)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
+	defer fnVal.Close()
 	yaml.FutureLineWrap()
-	encoder := yaml.NewEncoder(f)
+	jsonEncoder := yaml.NewEncoder(fnVal)
 
-	err = encoder.Encode(alertYml)
+	err = jsonEncoder.Encode(ruleYAML)
 	if err != nil {
 		return err
 	}
 
-	err = validityAlertRuleYaml(ruleyaml)
+	err = validityAlertRuleYaml(ruleYAMLText)
 	if err != nil {
 		return err
 	}
