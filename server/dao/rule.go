@@ -62,24 +62,24 @@ func QueryRulesPage(queryStr *response.PaginationQ) ([]*model.Rule, int64, error
 	}
 	return alertItem, totalCount, nil
 }
-func SearchRules(search string, query *response.PaginationQ) ([]*model.Rule, int64, error) {
-	var alert []*model.Rule
-	if err := db.MySQL.Limit(query.PageSize).Offset((query.Page-1)*query.PageSize).Order("id desc").Where("severity = ? ", search).Preload("AlertTargets").Find(&alert).Error; err != nil {
-		return alert, 0, nil
+func SearchRules(searchArgs string, queryStr *response.PaginationQ) ([]*model.Rule, int64, error) {
+	var alertItem []*model.Rule
+	if err := db.MySQL.Limit(queryStr.PageSize).Offset((queryStr.Page-1)*queryStr.PageSize).Order("id desc").Where("severity = ? ", searchArgs).Preload("AlertTargets").Find(&alertItem).Error; err != nil {
+		return alertItem, 0, nil
 	}
 	// 确保 AlertTargets 是空数组而不是 null
-	for i := range alert {
-		if alert[i].AlertTargets == nil {
-			alert[i].AlertTargets = []model.RuleTarget{}
-			logger.Info("%v", alert[i].AlertTargets)
+	for idx := range alertItem {
+		if alertItem[idx].AlertTargets == nil {
+			alertItem[idx].AlertTargets = []model.RuleTarget{}
+			logger.Info("%v", alertItem[idx].AlertTargets)
 		}
 	}
 
-	var total int64
-	if err := db.MySQL.Where("severity = ?", search).Model(&alert).Count(&total).Error; err != nil {
-		return alert, 0, err
+	var totalCount int64
+	if err := db.MySQL.Where("severity = ?", searchArgs).Model(&alertItem).Count(&totalCount).Error; err != nil {
+		return alertItem, 0, err
 	}
-	return alert, total, nil
+	return alertItem, totalCount, nil
 }
 func DeleteRule(id string) error {
 	err := db.MySQL.Where("id = ?", id).Delete(&model.Rule{}).Error
