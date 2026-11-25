@@ -99,12 +99,12 @@ func registerAPIs(routeEngine *gin.Engine) {
 	}
 }
 
-func registerStaticRouter(router *gin.Engine) {
-	router.Static("/plugin/prometheus/assets", "../web/dist/assets")
-	router.StaticFile("/plugin/prometheus", "../web/dist/index.html")
+func registerStaticRouter(routeEngine *gin.Engine) {
+	routeEngine.Static("/plugin/prometheus/assets", "../web/dist/assets")
+	routeEngine.StaticFile("/plugin/prometheus", "../web/dist/index.html")
 
 	// 解决页面刷新404的问题
-	router.NoRoute(func(c *gin.Context) {
+	routeEngine.NoRoute(func(c *gin.Context) {
 		if !strings.HasPrefix(c.Request.RequestURI, "/plugin/prometheus/api") {
 			c.File("../web/dist/index.html")
 			return
