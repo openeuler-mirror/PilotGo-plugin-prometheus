@@ -55,18 +55,18 @@ func AddRule(alertItem *model.Rule) error {
 	return nil
 }
 
-func DeleteRuleList(id string) error {
-	yamlData, err := deleteRuleDataJoinToYaml(id)
+func DeleteRuleList(recordID string) error {
+	yamlContent, err := deleteRuleDataJoinToYaml(recordID)
 	if err != nil {
 		return err
 	}
 
-	err = prometheus.UpdateAlertYml(yamlData)
+	err = prometheus.UpdateAlertYml(yamlContent)
 	if err != nil {
 		return err
 	}
 
-	err = dao.DeleteRule(id)
+	err = dao.DeleteRule(recordID)
 	if err != nil {
 		return err
 	}
