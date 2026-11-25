@@ -27,12 +27,12 @@ func RunCommand(curr *gin.Context) {
 		return
 	}
 
-	var command string
+	var commandStr string
 	commandKind := curr.Query("type")
 	if commandKind == service.CommandInstall_Type {
-		command = service.CommandInstall_Cmd
+		commandStr = service.CommandInstall_Cmd
 	} else if commandKind == service.CommandRemove_Type {
-		command = service.CommandRemove_Cmd
+		commandStr = service.CommandRemove_Cmd
 	} else {
 		response.Fail(curr, nil, "请重新检查命令参数type")
 		return
@@ -48,7 +48,7 @@ func RunCommand(curr *gin.Context) {
 	dd := &common.Batch{
 		MachineUUIDs: dbInst.MachineUUIDs,
 	}
-	err := plugin.Client.RunCommandAsync(dd, command, run_result)
+	err := plugin.Client.RunCommandAsync(dd, commandStr, run_result)
 	if err != nil {
 		logger.Error("远程调用失败：%v", err.Error())
 		response.Fail(curr, nil, err.Error())
