@@ -18,31 +18,31 @@ import (
 	prometheus "openeuler.org/PilotGo/prometheus-plugin/server/service/prometheus"
 )
 
-func AddRule(alert *model.Rule) error {
+func AddRule(alertItem *model.Rule) error {
 	alertLabel := uuid.New().String()
 
-	err := prometheus.TestingUpdateRule(testDataJoinToYaml(alert, alertLabel)) //验证新增配置是否有误
+	err := prometheus.TestingUpdateRule(testDataJoinToYaml(alertItem, alertLabel)) //验证新增配置是否有误
 	if err != nil {
 		return err
 	}
 	// 更新yaml文件
-	yamlData, err := addRuleDataJoinToYaml(alert, alertLabel)
+	yamlContent, err := addRuleDataJoinToYaml(alertItem, alertLabel)
 	if err != nil {
 		return err
 	}
-	err = prometheus.UpdateAlertYml(yamlData)
+	err = prometheus.UpdateAlertYml(yamlContent)
 	if err != nil {
 		return err
 	}
 
 	err = dao.SaveRuleList(&model.Rule{
-		AlertName:      alert.AlertName,
-		CustomDesc:     alert.CustomDesc,
-		MonitorMetrics: alert.MonitorMetrics,
-		AlarmThreshold: alert.AlarmThreshold,
-		Forsearch:      alert.Forsearch,
-		Severity:       alert.Severity,
-		AlertTargets:   alert.AlertTargets,
+		AlertName:      alertItem.AlertName,
+		CustomDesc:     alertItem.CustomDesc,
+		MonitorMetrics: alertItem.MonitorMetrics,
+		AlarmThreshold: alertItem.AlarmThreshold,
+		Forsearch:      alertItem.Forsearch,
+		Severity:       alertItem.Severity,
+		AlertTargets:   alertItem.AlertTargets,
 		AlertLabel:     alertLabel,
 	})
 	if err != nil {
