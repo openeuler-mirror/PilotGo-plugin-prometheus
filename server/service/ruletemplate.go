@@ -29,54 +29,54 @@ type AlertInfo struct {
 	Summary     string //告警描述
 }
 
-func alertTemplate(metrics string, threshold string, label string) *AlertInfo {
-	switch metrics {
+func alertTemplate(metricList string, threshold string, labelKey string) *AlertInfo {
+	switch metricList {
 	case CPU:
 		return &AlertInfo{
-			Expression:  "100 - (avg by (instance,group)(irate(node_cpu_seconds_total{mode='idle',group='" + label + "'}[5m])) * 100) > " + threshold,
+			Expression:  "100 - (avg by (instance,group)(irate(node_cpu_seconds_total{mode='idle',group='" + labelKey + "'}[5m])) * 100) > " + threshold,
 			Description: "CPU使用大于" + threshold + "%，当前使用率{{ $value }}%. ",
 			Summary:     "CPU使用率过高,请尽快处理!",
 		}
 
 	case Memory:
 		return &AlertInfo{
-			Expression:  "(node_memory_MemFree_bytes{group='" + label + "''}+node_memory_Cached_bytes{group='" + label + "'}+node_memory_Buffers_bytes{group='" + label + "'}) / node_memory_MemTotal_bytes{group='" + label + "'} * 100 > " + threshold,
+			Expression:  "(node_memory_MemFree_bytes{group='" + labelKey + "''}+node_memory_Cached_bytes{group='" + labelKey + "'}+node_memory_Buffers_bytes{group='" + labelKey + "'}) / node_memory_MemTotal_bytes{group='" + labelKey + "'} * 100 > " + threshold,
 			Summary:     "内存使用率过高，请尽快处理!",
 			Description: "内存使用率超过" + threshold + "%,当前使用率{{ $value }}%.",
 		}
 	case NetWorkReceive:
 		return &AlertInfo{
-			Expression:  "((sum(rate (node_network_receive_bytes_total{device!~'tap.*|veth.*|br.*|docker.*|virbr*|lo*',group='" + label + "'}[5m])) by (instance,group,userName,departmentName)) / 100) > " + threshold,
+			Expression:  "((sum(rate (node_network_receive_bytes_total{device!~'tap.*|veth.*|br.*|docker.*|virbr*|lo*',group='" + labelKey + "'}[5m])) by (instance,group,userName,departmentName)) / 100) > " + threshold,
 			Summary:     "流入网络带宽过高，请尽快处理!",
 			Description: "流入网络带宽持续高于" + threshold + "KB. RX带宽使用量{{$value}} KB.",
 		}
 	case NetWorkTransmit:
 		return &AlertInfo{
-			Expression:  "((sum(rate (node_network_transmit_bytes_total{device!~'tap.*|veth.*|br.*|docker.*|virbr*|lo*',group='" + label + "'}[5m])) by (instance,group,userName,departmentName)) / 100) > " + threshold,
+			Expression:  "((sum(rate (node_network_transmit_bytes_total{device!~'tap.*|veth.*|br.*|docker.*|virbr*|lo*',group='" + labelKey + "'}[5m])) by (instance,group,userName,departmentName)) / 100) > " + threshold,
 			Summary:     "流出网络带宽过高，请尽快处理!",
 			Description: "流出网络带宽持续高于" + threshold + "KB. RX带宽使用量{{$value}} KB.",
 		}
 	case FileSystemStorage:
 		return &AlertInfo{
-			Expression:  "100-(node_filesystem_avail_bytes{mountpoint='/',group='" + label + "'}/node_filesystem_size_bytes{mountpoint='/',group='" + label + "'})*100 > " + threshold,
+			Expression:  "100-(node_filesystem_avail_bytes{mountpoint='/',group='" + labelKey + "'}/node_filesystem_size_bytes{mountpoint='/',group='" + labelKey + "'})*100 > " + threshold,
 			Summary:     "磁盘分区使用率过高，请尽快处理",
 			Description: "磁盘分区使用大于" + threshold + "%，当前使用率{{ $value }}%.",
 		}
 	case Delay:
 		return &AlertInfo{
-			Expression:  "up{group='" + label + "'} == 0",
+			Expression:  "up{group='" + labelKey + "'} == 0",
 			Summary:     "服务器宕机，请尽快处理!",
 			Description: "服务器宕机时间过长，当前状态{{ $value }}.",
 		}
 	case DiskIO:
 		return &AlertInfo{
-			Expression:  "avg(irate(node_disk_io_time_seconds_total{group='" + label + "'}[1m])) by(instance,job,group,userName,departmentName)* 100 > " + threshold,
+			Expression:  "avg(irate(node_disk_io_time_seconds_total{group='" + labelKey + "'}[1m])) by(instance,job,group,userName,departmentName)* 100 > " + threshold,
 			Summary:     "流入磁盘IO使用率过高,请尽快处理!",
 			Description: "流入磁盘IO大于" + threshold + "%,当前使用率{{ $value }}%.",
 		}
 	case TCPNum:
 		return &AlertInfo{
-			Expression:  "node_netstat_Tcp_CurrEstab {group='" + label + "'}> " + threshold,
+			Expression:  "node_netstat_Tcp_CurrEstab {group='" + labelKey + "'}> " + threshold,
 			Summary:     "TCP连接数过高!",
 			Description: "TCP连接数大于" + threshold + ",当前连接数为{{ $value }}.",
 		}
