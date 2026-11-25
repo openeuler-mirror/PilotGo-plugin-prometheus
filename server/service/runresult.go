@@ -27,7 +27,7 @@ const (
 	CommandRemove_Cmd  = "yum remove -y golang-github-prometheus-node_exporter && echo '卸载成功' || echo '卸载失败'"
 )
 
-func ProcessResult(res *common.CmdResult, command_type string) error {
+func ProcessResult(res *common.CmdResult, commandKind string) error {
 	result := &model.PrometheusTarget{
 		UUID:     res.MachineUUID,
 		TargetIP: res.MachineIP,
@@ -39,12 +39,12 @@ func ProcessResult(res *common.CmdResult, command_type string) error {
 		return err
 	}
 
-	if !ok && command_type == CommandInstall_Type && ResultOptStdout(res) {
+	if !ok && commandKind == CommandInstall_Type && ResultOptStdout(res) {
 		if err := dao.AddPrometheusTarget(result); err != nil {
 			return errors.New("保存结果失败：" + err.Error())
 		}
 	}
-	if ok && command_type == CommandRemove_Type && ResultOptStdout(res) {
+	if ok && commandKind == CommandRemove_Type && ResultOptStdout(res) {
 		if err := dao.DeletePrometheusTarget(result); err != nil {
 			return errors.New("删除prometheus target失败: " + err.Error())
 		}
