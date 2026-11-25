@@ -85,25 +85,25 @@ func alertTemplate(metricList string, threshold string, labelKey string) *AlertI
 	}
 }
 
-func testDataJoinToYaml(alert *model.Rule, label string) *model.AlertRuleYaml {
-	template := alertTemplate(alert.MonitorMetrics, alert.AlarmThreshold, label)
+func testDataJoinToYaml(alertItem *model.Rule, labelKey string) *model.AlertRuleYaml {
+	tmpl := alertTemplate(alertItem.MonitorMetrics, alertItem.AlarmThreshold, labelKey)
 	testRule := &model.AlertRule{
-		AlertName:  alert.AlertName,
-		Expression: template.Expression,
-		Forsearch:  alert.Forsearch + "s",
+		AlertName:  alertItem.AlertName,
+		Expression: tmpl.Expression,
+		Forsearch:  alertItem.Forsearch + "s",
 		Labels: struct {
 			Severity string "yaml:\"severity\" json:\"severity\""
 			Metric   string "yaml:\"metric\" json:\"metric\""
 		}{
-			Severity: alert.Severity,
-			Metric:   alert.MonitorMetrics,
+			Severity: alertItem.Severity,
+			Metric:   alertItem.MonitorMetrics,
 		},
 		Annotations: struct {
 			Description string "yaml:\"description\" json:\"description\""
 			Summary     string "yaml:\"summary\" json:\"summary\""
 		}{
-			Summary:     template.Summary,
-			Description: template.Description,
+			Summary:     tmpl.Summary,
+			Description: tmpl.Description,
 		},
 	}
 	testAlerts := &model.AlertRules{
