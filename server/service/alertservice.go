@@ -63,18 +63,18 @@ func SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter, alertStatus st
 	}
 }
 
-func UpdateHandleState(id int, state string) error {
-	if state == "已确认" {
-		err := dao.UpdateHandleState(id, &model.Alert{
+func UpdateHandleState(recordID int, handleStatus string) error {
+	if handleStatus == "已确认" {
+		err := dao.UpdateHandleState(recordID, &model.Alert{
 			ConfirmTime: time.Now().Format("2006-01-02 15:04:05"),
-			HandleState: state,
+			HandleState: handleStatus,
 		})
 		return err
 	}
-	if state == "已完成" {
-		err := dao.UpdateHandleState(id, &model.Alert{
+	if handleStatus == "已完成" {
+		err := dao.UpdateHandleState(recordID, &model.Alert{
 			CompleteTime: time.Now().Format("2006-01-02 15:04:05"),
-			HandleState:  state,
+			HandleState:  handleStatus,
 		})
 		return err
 	}
