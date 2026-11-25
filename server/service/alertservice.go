@@ -83,11 +83,11 @@ func UpdateHandleState(recordID int, handleStatus string) error {
 
 func GetAlertLevel() []string {
 	var levelList = []string{}
-	result, err := dao.GetAlertLevel()
+	queryResult, err := dao.GetAlertLevel()
 	if err != nil {
 		return levelList
 	}
-	return result
+	return queryResult
 }
 
 func PullAlert() error {
