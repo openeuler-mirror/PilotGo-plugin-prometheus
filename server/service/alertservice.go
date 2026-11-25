@@ -239,8 +239,8 @@ func processAlerts(oldVal interface{}, new []model.AlertResponse) error {
 func getDBAlertKey(alertItem model.Alert) string {
 	return fmt.Sprintf("%s--%s--%s", alertItem.AlertName, alertItem.GroupId, alertItem.IP)
 }
-func getAlertKey(alert model.AlertResponse) string {
-	return fmt.Sprintf("%s--%s--%s", alert.Labels.AlertName, alert.Labels.Group, strings.Split(alert.Labels.Instance, ":")[0])
+func getAlertKey(alertItem model.AlertResponse) string {
+	return fmt.Sprintf("%s--%s--%s", alertItem.Labels.AlertName, alertItem.Labels.Group, strings.Split(alertItem.Labels.Instance, ":")[0])
 }
 func utcTimeToAsia(utcTimeStr string) (string, error) {
 	utcTime, err := time.Parse(time.RFC3339Nano, utcTimeStr)
