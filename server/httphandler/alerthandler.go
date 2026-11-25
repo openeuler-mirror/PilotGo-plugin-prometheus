@@ -111,9 +111,9 @@ func UpdateHandleState(curr *gin.Context) {
 		return
 	}
 
-	for _, id := range ids.Ids {
-		if err := service.UpdateHandleState(id, ids.HandleState); err != nil {
-			logger.Error("id=%v 更新处理状态失败：%v", id, err.Error())
+	for _, recordID := range ids.Ids {
+		if err := service.UpdateHandleState(recordID, ids.HandleState); err != nil {
+			logger.Error("id=%v 更新处理状态失败：%v", recordID, err.Error())
 		}
 	}
 
