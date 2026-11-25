@@ -221,9 +221,9 @@ func UpdateHandleState(recordID int, alertItem *model.Alert) error {
 }
 
 func GetAlertLevel() ([]string, error) {
-	var levels []string
-	err := db.MySQL.Model(&model.Alert{}).Distinct("alert_level").Pluck("alert_level", &levels).Error
-	return levels, err
+	var levelList []string
+	err := db.MySQL.Model(&model.Alert{}).Distinct("alert_level").Pluck("alert_level", &levelList).Error
+	return levelList, err
 }
 
 func queryFromDB(db *gorm.DB, alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) (*gorm.DB, error) {
