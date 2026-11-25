@@ -242,18 +242,18 @@ func getDBAlertKey(alertItem model.Alert) string {
 func getAlertKey(alertItem model.AlertResponse) string {
 	return fmt.Sprintf("%s--%s--%s", alertItem.Labels.AlertName, alertItem.Labels.Group, strings.Split(alertItem.Labels.Instance, ":")[0])
 }
-func utcTimeToAsia(utcTimeStr string) (string, error) {
-	utcTime, err := time.Parse(time.RFC3339Nano, utcTimeStr)
+func utcTimeToAsia(utcTimeText string) (string, error) {
+	utcStamp, err := time.Parse(time.RFC3339Nano, utcTimeText)
 	if err != nil {
 		return "", err
 	}
 
-	loc, err := time.LoadLocation("Asia/Shanghai")
+	location, err := time.LoadLocation("Asia/Shanghai")
 	if err != nil {
 		fmt.Println("加载时区出错:", err)
 		return "", err
 	}
 
-	shanghaiTime := utcTime.In(loc)
-	return shanghaiTime.Format("2006-01-02 15:04:05"), nil
+	shTime := utcStamp.In(location)
+	return shTime.Format("2006-01-02 15:04:05"), nil
 }
