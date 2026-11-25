@@ -51,8 +51,8 @@ func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 	tcpmetrics.Tx = tcpmetrics.Tx + _bpfMetrics.Tx
 	tcpmetrics.Clients_addr_map.Store(client_addr, 1)
 
-	if value, ok := global.Global_ProcTcpManager.ProcTcpMetricsMap.Load(_bpfMetrics.Pid); ok {
-		proc_tcp_metrics := value.(*global.ProcTcpMetrics)
+	if itemValue, ok := global.Global_ProcTcpManager.ProcTcpMetricsMap.Load(_bpfMetrics.Pid); ok {
+		proc_tcp_metrics := itemValue.(*global.ProcTcpMetrics)
 		proc_tcp_metrics.TcpMetrics.Rx = proc_tcp_metrics.TcpMetrics.Rx + _bpfMetrics.Rx
 		proc_tcp_metrics.TcpMetrics.Tx = proc_tcp_metrics.TcpMetrics.Tx + _bpfMetrics.Tx
 		proc_tcp_metrics.TcpMetrics.Role = tcpmetrics.Role
@@ -61,7 +61,7 @@ func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 
 		if _, ok := proc_tcp_metrics.TcpMetrics.Clients_addr_map.Load(client_addr); !ok {
 			// TODO: client port可能被其他进程占用
-			proc_tcp_metrics.TcpMetrics.Clients_addr_map.Range(func(key, value any) bool {
+			proc_tcp_metrics.TcpMetrics.Clients_addr_map.Range(func(key, itemValue any) bool {
 				addr := key.(string)
 				if !global.IsAddrValid(addr) {
 					proc_tcp_metrics.TcpMetrics.Clients_addr_map.Delete(addr)
@@ -77,7 +77,7 @@ func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 		proc_tcp_flow.TcpMetrics.S_ip = tcpmetrics.S_ip
 		proc_tcp_flow.TcpMetrics.S_port = tcpmetrics.S_port
 		if _, ok := proc_tcp_flow.TcpMetrics.Clients_addr_map.Load(client_addr); !ok {
-			proc_tcp_flow.TcpMetrics.Clients_addr_map.Range(func(key, value any) bool {
+			proc_tcp_flow.TcpMetrics.Clients_addr_map.Range(func(key, itemValue any) bool {
 				addr := key.(string)
 				if !global.IsAddrValid(addr) {
 					proc_tcp_flow.TcpMetrics.Clients_addr_map.Delete(addr)
