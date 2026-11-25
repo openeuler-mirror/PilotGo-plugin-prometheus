@@ -91,18 +91,18 @@ func GetAlertLevel() []string {
 }
 
 func PullAlert() error {
-	var previousAlerts []model.AlertResponse
+	var prevAlerts []model.AlertResponse
 
-	daoAlert, err := dao.QueryCompleteAlerts()
+	alertDao, err := dao.QueryCompleteAlerts()
 	if err != nil {
 		return err
 	}
 
-	previousAlerts, err = pullAlert()
+	prevAlerts, err = pullAlert()
 	if err != nil {
 		return err
 	}
-	if err = processAlerts(daoAlert, previousAlerts); err != nil {
+	if err = processAlerts(alertDao, prevAlerts); err != nil {
 		return err
 	}
 
@@ -115,13 +115,13 @@ func PullAlert() error {
 				prometheus.SetDelayTicker = false
 				continue
 			}
-			alerts, err := pullAlert()
+			alertList, err := pullAlert()
 			if err != nil {
 				logger.Error("Error pull alerts from prometheus: %v", err.Error())
 				continue
 			}
-			processAlerts(previousAlerts, alerts)
-			previousAlerts = alerts
+			processAlerts(prevAlerts, alertList)
+			prevAlerts = alertList
 		}
 	}()
 	return nil
