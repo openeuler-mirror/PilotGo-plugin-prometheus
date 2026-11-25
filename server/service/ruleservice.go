@@ -73,32 +73,32 @@ func DeleteRuleList(recordID string) error {
 	return nil
 }
 
-func UpdateRule(a *model.Rule) error {
-	err := prometheus.TestingUpdateRule(testDataJoinToYaml(a, a.AlertLabel)) //验证编辑的配置是否有误
+func UpdateRule(item *model.Rule) error {
+	err := prometheus.TestingUpdateRule(testDataJoinToYaml(item, item.AlertLabel)) //验证编辑的配置是否有误
 	if err != nil {
 		return err
 	}
 	// 更新yaml文件
-	yamlData, err := updateRuleDataJoinToYaml(a)
+	yamlContent, err := updateRuleDataJoinToYaml(item)
 	if err != nil {
 		return err
 	}
-	err = prometheus.UpdateAlertYml(yamlData)
+	err = prometheus.UpdateAlertYml(yamlContent)
 	if err != nil {
 		return err
 	}
 
 	updateAlert := &model.Rule{
-		AlertName:      a.AlertName,
-		CustomDesc:     a.CustomDesc,
-		MonitorMetrics: a.MonitorMetrics,
-		AlarmThreshold: a.AlarmThreshold,
-		Forsearch:      a.Forsearch,
-		Severity:       a.Severity,
-		AlertTargets:   a.AlertTargets,
+		AlertName:      item.AlertName,
+		CustomDesc:     item.CustomDesc,
+		MonitorMetrics: item.MonitorMetrics,
+		AlarmThreshold: item.AlarmThreshold,
+		Forsearch:      item.Forsearch,
+		Severity:       item.Severity,
+		AlertTargets:   item.AlertTargets,
 	}
 
-	if err := dao.UpdateRule(a.ID, updateAlert); err != nil {
+	if err := dao.UpdateRule(item.ID, updateAlert); err != nil {
 		if strings.Contains(err.Error(), "重复键违反唯一约束") {
 			return errors.New("请确认该规则是否存在或已做修改")
 		} else {
