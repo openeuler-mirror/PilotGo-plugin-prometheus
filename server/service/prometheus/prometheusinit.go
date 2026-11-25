@@ -62,10 +62,10 @@ func backup() error {
 }
 
 func initYml(httaddr string) error {
-	cmd := "sh " + PrometheusYmlInit + " " + httaddr + " " + PrometheusYml
-	exitcode, _, stderr, err := utils.RunCommand(cmd)
-	if exitcode == 0 && stderr == "" && err == nil {
+	cmdLine := "sh " + PrometheusYmlInit + " " + httaddr + " " + PrometheusYml
+	exitStatus, _, stderrBuf, err := utils.RunCommand(cmdLine)
+	if exitStatus == 0 && stderrBuf == "" && err == nil {
 		return nil
 	}
-	return errors.New(stderr)
+	return errors.New(stderrBuf)
 }
