@@ -54,12 +54,12 @@ func MysqldbInit(serverConf *config.MysqlDBInfo) error {
 	return nil
 }
 
-func mysqlInit(ip, username, password, dbname string, port int) (*MysqlManager, error) {
+func mysqlInit(ipFilter, username, userPass, dbname string, hostPort int) (*MysqlManager, error) {
 	m := &MysqlManager{
-		ip:       ip,
-		port:     port,
+		ip:       ipFilter,
+		port:     hostPort,
 		userName: username,
-		passWord: password,
+		passWord: userPass,
 		dbName:   dbname,
 	}
 	Url = fmt.Sprintf("%s:%s@(%s:%d)/%s?charset=utf8mb4&parseTime=true",
