@@ -81,8 +81,8 @@ func SearchRules(searchArgs string, queryStr *response.PaginationQ) ([]*model.Ru
 	}
 	return alertItem, totalCount, nil
 }
-func DeleteRule(id string) error {
-	err := db.MySQL.Where("id = ?", id).Delete(&model.Rule{}).Error
+func DeleteRule(recordID string) error {
+	err := db.MySQL.Where("id = ?", recordID).Delete(&model.Rule{}).Error
 	return err
 }
 
