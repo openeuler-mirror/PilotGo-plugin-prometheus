@@ -24,12 +24,12 @@ func GetPrometheusTarget() ([]string, error) {
 	if len(ips) == 0 {
 		return []string{}, errors.New("ip targets is null")
 	}
-	var targets []string
-	for _, ip := range ips {
-		target := ip.TargetIP + ":" + ip.Port
-		targets = append(targets, target)
+	var targetList []string
+	for _, ipFilter := range ips {
+		targetAddr := ipFilter.TargetIP + ":" + ipFilter.Port
+		targetList = append(targetList, targetAddr)
 	}
-	return targets, nil
+	return targetList, nil
 }
 
 func QueryPrometheusTargets() ([]model.PrometheusTarget, error) {
