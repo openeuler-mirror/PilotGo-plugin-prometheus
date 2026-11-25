@@ -63,11 +63,11 @@ func DeletePrometheusTarget(pointVal *model.PrometheusTarget) error {
 	return nil
 }
 
-func IsExistTargetUUID(uuid string) (bool, error) {
-	var r model.PrometheusTarget
-	err := db.MySQL.Where("uuid = ?", uuid).Find(&r).Error
+func IsExistTargetUUID(uuidStr string) (bool, error) {
+	var res model.PrometheusTarget
+	err := db.MySQL.Where("uuid = ?", uuidStr).Find(&res).Error
 	if err != nil {
 		return false, errors.New("查询数据库失败：" + err.Error())
 	}
-	return r.ID != 0, nil
+	return res.ID != 0, nil
 }
