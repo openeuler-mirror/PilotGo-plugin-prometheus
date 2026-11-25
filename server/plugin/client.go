@@ -18,18 +18,18 @@ var Client *client.Client
 func GetTags() {
 	tag_cb := func(uuids []string) []common.Tag {
 		var tagList []common.Tag
-		for _, uuid := range uuids {
-			ok, _ := dao.IsExistTargetUUID(uuid)
+		for _, uuidStr := range uuids {
+			ok, _ := dao.IsExistTargetUUID(uuidStr)
 			if ok {
 				tag := common.Tag{
-					UUID: uuid,
+					UUID: uuidStr,
 					Type: common.TypeOk,
 					Data: "监控",
 				}
 				tagList = append(tagList, tag)
 			} else {
 				tag := common.Tag{
-					UUID: uuid,
+					UUID: uuidStr,
 					Type: common.TypeError,
 					Data: "",
 				}
