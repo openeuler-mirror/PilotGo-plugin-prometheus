@@ -37,11 +37,11 @@ func TestingUpdateRule(ruleYAML *model.AlertRuleYaml) error { // 生成测试文
 	}
 	return nil
 }
-func UpdateAlertYml(alertYml *model.AlertRuleYaml) error { // 更新文件，验证这个文件的合规性
+func UpdateAlertYml(ruleYAML *model.AlertRuleYaml) error { // 更新文件，验证这个文件的合规性
 	if err := backupPromAlertRuleYaml(); err != nil {
 		return err
 	}
-	if err := updateAlertRuleYaml(ruleYaml, alertYml); err != nil {
+	if err := updateAlertRuleYaml(ruleYaml, ruleYAML); err != nil {
 		return rollBackPromAlertRuleYaml()
 	}
 	if err := reloadPrometheus(); err != nil {
