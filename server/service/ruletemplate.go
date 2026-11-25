@@ -184,10 +184,10 @@ func deleteRuleDataJoinToYaml(recordID string) (*model.AlertRuleYaml, error) {
 	if err != nil {
 		return &model.AlertRuleYaml{}, err
 	}
-	var alertRules []model.AlertRule
+	var ruleList []model.AlertRule
 	for _, ruleInfo := range rules {
 		tmpl := alertTemplate(ruleInfo.MonitorMetrics, ruleInfo.AlarmThreshold, ruleInfo.AlertLabel)
-		alertRule := &model.AlertRule{
+		ruleItem := &model.AlertRule{
 			AlertName:  ruleInfo.AlertName,
 			Expression: tmpl.Expression,
 			Forsearch:  ruleInfo.Forsearch + "s",
@@ -206,11 +206,11 @@ func deleteRuleDataJoinToYaml(recordID string) (*model.AlertRuleYaml, error) {
 				Description: tmpl.Description,
 			},
 		}
-		alertRules = append(alertRules, *alertRule)
+		ruleList = append(ruleList, *ruleItem)
 	}
 	alerts := &model.AlertRules{
 		RuleName:   "监控规则",
-		AlertRules: alertRules,
+		AlertRules: ruleList,
 	}
 	Yml := &model.AlertRuleYaml{
 		Groups: []model.AlertRules{*alerts},
