@@ -52,10 +52,10 @@ func ProcessResult(res *common.CmdResult, commandKind string) error {
 	return nil
 }
 
-func ResultOptStdout(res *common.CmdResult) bool {
-	stdout := res.Stdout
-	for _, msg := range ResultOptMsg {
-		if strings.Contains(stdout, msg) {
+func ResultOptStdout(result *common.CmdResult) bool {
+	stdoutBuf := result.Stdout
+	for _, message := range ResultOptMsg {
+		if strings.Contains(stdoutBuf, message) {
 			return true
 		}
 	}
