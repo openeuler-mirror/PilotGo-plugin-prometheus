@@ -90,18 +90,18 @@ func mysqlInit(ipFilter, username, userPass, dbname string, hostPort int) (*Mysq
 
 	return itemMap, nil
 }
-func ensureDatabase(conf *config.MysqlDBInfo) error {
+func ensureDatabase(serverConf *config.MysqlDBInfo) error {
 	Url := fmt.Sprintf("%s:%s@(%s:%d)/?charset=utf8mb4&parseTime=true",
-		conf.UserName,
-		conf.Password,
-		conf.HostName,
-		conf.Port)
+		serverConf.UserName,
+		serverConf.Password,
+		serverConf.HostName,
+		serverConf.Port)
 	db, err := gorm.Open(mysql.Open(Url))
 	if err != nil {
 		return err
 	}
 
-	creatDataBase := "CREATE DATABASE IF NOT EXISTS " + conf.DataBase + " DEFAULT CHARSET utf8 COLLATE utf8_general_ci"
+	creatDataBase := "CREATE DATABASE IF NOT EXISTS " + serverConf.DataBase + " DEFAULT CHARSET utf8 COLLATE utf8_general_ci"
 	db.Exec(creatDataBase)
 
 	d, err := db.DB()
