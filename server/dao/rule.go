@@ -16,26 +16,26 @@ import (
 	"openeuler.org/PilotGo/prometheus-plugin/server/model"
 )
 
-func SaveRuleList(a *model.Rule) error {
+func SaveRuleList(item *model.Rule) error {
 	return db.MySQL.Transaction(func(tx *gorm.DB) error {
-		r := model.Rule{
-			AlertName:      a.AlertName,
-			CustomDesc:     a.CustomDesc,
-			MonitorMetrics: a.MonitorMetrics,
-			AlarmThreshold: a.AlarmThreshold,
-			Forsearch:      a.Forsearch,
-			Severity:       a.Severity,
-			AlertLabel:     a.AlertLabel,
+		res := model.Rule{
+			AlertName:      item.AlertName,
+			CustomDesc:     item.CustomDesc,
+			MonitorMetrics: item.MonitorMetrics,
+			AlarmThreshold: item.AlarmThreshold,
+			Forsearch:      item.Forsearch,
+			Severity:       item.Severity,
+			AlertLabel:     item.AlertLabel,
 		}
-		if err := tx.Create(&r).Error; err != nil {
+		if err := tx.Create(&res).Error; err != nil {
 			return err
 		}
 
-		for _, target := range a.AlertTargets {
-			target.RuleId = r.ID
+		for _, targetAddr := range item.AlertTargets {
+			targetAddr.RuleId = res.ID
 			if err := tx.Clauses(clause.OnConflict{
 				DoNothing: true,
-			}).Create(&target).Error; err != nil {
+			}).Create(&targetAddr).Error; err != nil {
 				return err
 			}
 		}
