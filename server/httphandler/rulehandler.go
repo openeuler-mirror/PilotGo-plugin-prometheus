@@ -14,23 +14,23 @@ import (
 	"openeuler.org/PilotGo/prometheus-plugin/server/service"
 )
 
-func AddRuleHandler(c *gin.Context) {
-	var alert model.Rule
-	if err := c.Bind(&alert); err != nil {
-		response.Fail(c, nil, err.Error())
+func AddRuleHandler(curr *gin.Context) {
+	var alertItem model.Rule
+	if err := curr.Bind(&alertItem); err != nil {
+		response.Fail(curr, nil, err.Error())
 		return
 	}
 
-	if len(alert.AlertTargets) == 0 {
-		response.Fail(c, nil, "请选择监控机器")
+	if len(alertItem.AlertTargets) == 0 {
+		response.Fail(curr, nil, "请选择监控机器")
 		return
 	}
-	err := service.AddRule(&alert)
+	err := service.AddRule(&alertItem)
 	if err != nil {
-		response.Fail(c, nil, err.Error())
+		response.Fail(curr, nil, err.Error())
 		return
 	}
-	response.Success(c, nil, "添加告警配置成功")
+	response.Success(curr, nil, "添加告警配置成功")
 }
 
 func DeleteRuleList(c *gin.Context) {
