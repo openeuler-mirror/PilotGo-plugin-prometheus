@@ -43,23 +43,23 @@ func DeleteRuleList(curr *gin.Context) {
 	response.Success(curr, nil, "删除成功")
 }
 
-func UpdateRule(c *gin.Context) {
+func UpdateRule(curr *gin.Context) {
 
-	var a model.Rule
-	if err := c.Bind(&a); err != nil {
-		response.Fail(c, nil, err.Error())
+	var item model.Rule
+	if err := curr.Bind(&item); err != nil {
+		response.Fail(curr, nil, err.Error())
 		return
 	}
 
-	if len(a.AlertTargets) == 0 {
-		response.Fail(c, nil, "请选择监控机器")
+	if len(item.AlertTargets) == 0 {
+		response.Fail(curr, nil, "请选择监控机器")
 		return
 	}
-	if err := service.UpdateRule(&a); err != nil {
-		response.Fail(c, nil, err.Error())
+	if err := service.UpdateRule(&item); err != nil {
+		response.Fail(curr, nil, err.Error())
 		return
 	}
-	response.Success(c, nil, "已更新告警配置")
+	response.Success(curr, nil, "已更新告警配置")
 }
 func QueryRules(c *gin.Context) {
 
