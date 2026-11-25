@@ -54,9 +54,9 @@ func AddPrometheusTarget(pointVal *model.PrometheusTarget) error {
 	return nil
 }
 
-func DeletePrometheusTarget(pt *model.PrometheusTarget) error {
-	var t model.PrometheusTarget
-	err := db.MySQL.Where("uuid = ?", pt.UUID).Unscoped().Delete(t).Error
+func DeletePrometheusTarget(pointVal *model.PrometheusTarget) error {
+	var tmp model.PrometheusTarget
+	err := db.MySQL.Where("uuid = ?", pointVal.UUID).Unscoped().Delete(tmp).Error
 	if err != nil {
 		return err
 	}
