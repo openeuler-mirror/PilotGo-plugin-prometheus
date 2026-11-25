@@ -33,14 +33,14 @@ func AddRuleHandler(curr *gin.Context) {
 	response.Success(curr, nil, "添加告警配置成功")
 }
 
-func DeleteRuleList(c *gin.Context) {
-	id := c.Query("id")
-	err := service.DeleteRuleList(id)
+func DeleteRuleList(curr *gin.Context) {
+	recordID := curr.Query("id")
+	err := service.DeleteRuleList(recordID)
 	if err != nil {
-		response.Fail(c, nil, err.Error())
+		response.Fail(curr, nil, err.Error())
 		return
 	}
-	response.Success(c, nil, "删除成功")
+	response.Success(curr, nil, "删除成功")
 }
 
 func UpdateRule(c *gin.Context) {
