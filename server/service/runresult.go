@@ -28,7 +28,7 @@ const (
 )
 
 func ProcessResult(res *common.CmdResult, commandKind string) error {
-	result := &model.PrometheusTarget{
+	queryResult := &model.PrometheusTarget{
 		UUID:     res.MachineUUID,
 		TargetIP: res.MachineIP,
 		Port:     "9100",
@@ -40,12 +40,12 @@ func ProcessResult(res *common.CmdResult, commandKind string) error {
 	}
 
 	if !ok && commandKind == CommandInstall_Type && ResultOptStdout(res) {
-		if err := dao.AddPrometheusTarget(result); err != nil {
+		if err := dao.AddPrometheusTarget(queryResult); err != nil {
 			return errors.New("保存结果失败：" + err.Error())
 		}
 	}
 	if ok && commandKind == CommandRemove_Type && ResultOptStdout(res) {
-		if err := dao.DeletePrometheusTarget(result); err != nil {
+		if err := dao.DeletePrometheusTarget(queryResult); err != nil {
 			return errors.New("删除prometheus target失败: " + err.Error())
 		}
 	}
