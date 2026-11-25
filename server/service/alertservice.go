@@ -230,14 +230,14 @@ func processAlerts(oldVal interface{}, new []model.AlertResponse) error {
 			AlertTime:   timeRange,
 		})
 		if err != nil {
-			logger.Error("保存失败：%v", err.Error())
+			logger.Error("保存失败：%v", err)
 		}
 	}
 	return nil
 }
 
-func getDBAlertKey(alert model.Alert) string {
-	return fmt.Sprintf("%s--%s--%s", alert.AlertName, alert.GroupId, alert.IP)
+func getDBAlertKey(alertItem model.Alert) string {
+	return fmt.Sprintf("%s--%s--%s", alertItem.AlertName, alertItem.GroupId, alertItem.IP)
 }
 func getAlertKey(alert model.AlertResponse) string {
 	return fmt.Sprintf("%s--%s--%s", alert.Labels.AlertName, alert.Labels.Group, strings.Split(alert.Labels.Instance, ":")[0])
