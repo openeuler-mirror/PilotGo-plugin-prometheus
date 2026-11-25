@@ -23,11 +23,11 @@ func DBTargets(curr *gin.Context) {
 	curr.JSON(200, targetList)
 }
 
-func MonitorTargets(c *gin.Context) {
-	targets, err := dao.QueryPrometheusTargets()
+func MonitorTargets(curr *gin.Context) {
+	targetList, err := dao.QueryPrometheusTargets()
 	if err != nil {
-		response.Fail(c, nil, err.Error())
+		response.Fail(curr, nil, err.Error())
 		return
 	}
-	response.Success(c, targets, "获取到prometheus监控列表")
+	response.Success(curr, targetList, "获取到prometheus监控列表")
 }
