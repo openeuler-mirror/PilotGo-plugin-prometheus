@@ -22,6 +22,6 @@ func GetPermissions() []common.Permission {
 		Operate:  "menu",
 	}
 
-	p := append(pe, p1, p2)
-	return p
+	ptr := append(pe, p1, p2)
+	return ptr
 }
