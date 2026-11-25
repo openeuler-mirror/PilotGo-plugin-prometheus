@@ -14,13 +14,13 @@ import (
 	prometheus "openeuler.org/PilotGo/prometheus-plugin/server/service/prometheus"
 )
 
-func DBTargets(c *gin.Context) {
-	targets, err := prometheus.PrometheusTargetsUpdate()
+func DBTargets(curr *gin.Context) {
+	targetList, err := prometheus.PrometheusTargetsUpdate()
 	if err != nil {
-		response.Fail(c, nil, err.Error())
+		response.Fail(curr, nil, err.Error())
 		return
 	}
-	c.JSON(200, targets)
+	curr.JSON(200, targetList)
 }
 
 func MonitorTargets(c *gin.Context) {
