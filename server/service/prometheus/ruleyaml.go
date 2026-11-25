@@ -20,11 +20,11 @@ const ruleYaml = "/etc/prometheus/rules.yaml"
 
 func TestingUpdateRule(ruleYAML *model.AlertRuleYaml) error { // 生成测试文件，验证这个文件的合规性
 	filename := "/etc/prometheus/test.yaml"
-	file, err := os.Create(filename)
+	filePath, err := os.Create(filename)
 	if err != nil {
 		return errors.New("创建测试文件出错：" + err.Error())
 	}
-	defer file.Close()
+	defer filePath.Close()
 
 	err = updateAlertRuleYaml(filename, ruleYAML)
 	if err != nil {
