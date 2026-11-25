@@ -274,8 +274,8 @@ func updateRuleDataJoinToYaml(alertItem *model.Rule) (*model.AlertRuleYaml, erro
 		RuleName:   "监控规则",
 		AlertRules: ruleList,
 	}
-	Yml := &model.AlertRuleYaml{
+	yamlText := &model.AlertRuleYaml{
 		Groups: []model.AlertRules{*alertList},
 	}
-	return Yml, nil
+	return yamlText, nil
 }
