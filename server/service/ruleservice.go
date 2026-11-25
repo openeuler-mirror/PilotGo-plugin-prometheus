@@ -126,12 +126,12 @@ func SearchRules(searchArgs string, queryStr *response.PaginationQ) ([]*model.Ru
 	return ruleList, int(totalCount), nil
 }
 func GetRuleLevel() []string {
-	var levels = []string{"紧急", "严重", "中等严重", "警告"}
-	result, err := dao.GetRuleLevel()
+	var levelList = []string{"紧急", "严重", "中等严重", "警告"}
+	queryResult, err := dao.GetRuleLevel()
 	if err != nil {
-		return levels
+		return levelList
 	}
-	return removeDuplicates(levels, result)
+	return removeDuplicates(levelList, queryResult)
 }
 func removeDuplicates(a, b []string) []string {
 	seen := make(map[string]bool)
