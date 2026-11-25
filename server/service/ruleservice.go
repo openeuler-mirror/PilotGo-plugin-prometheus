@@ -133,23 +133,23 @@ func GetRuleLevel() []string {
 	}
 	return removeDuplicates(levelList, queryResult)
 }
-func removeDuplicates(a, b []string) []string {
+func removeDuplicates(item, b []string) []string {
 	seen := make(map[string]bool)
-	result := []string{}
+	queryResult := []string{}
 
-	for _, s := range a {
-		if !seen[s] {
-			seen[s] = true
-			result = append(result, s)
+	for _, str := range item {
+		if !seen[str] {
+			seen[str] = true
+			queryResult = append(queryResult, str)
 		}
 	}
 
-	for _, s := range b {
-		if !seen[s] {
-			seen[s] = true
-			result = append(result, s)
+	for _, str := range b {
+		if !seen[str] {
+			seen[str] = true
+			queryResult = append(queryResult, str)
 		}
 	}
 
-	return result
+	return queryResult
 }
