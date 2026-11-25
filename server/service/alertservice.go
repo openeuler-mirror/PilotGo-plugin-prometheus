@@ -117,7 +117,7 @@ func PullAlert() error {
 			}
 			alertList, err := pullAlert()
 			if err != nil {
-				logger.Error("Error pull alerts from prometheus: %v", err.Error())
+				logger.Error("Error pull alerts from prometheus: %v", err)
 				continue
 			}
 			processAlerts(prevAlerts, alertList)
@@ -127,42 +127,42 @@ func PullAlert() error {
 	return nil
 }
 func pullAlert() ([]model.AlertResponse, error) {
-	remote := "http://" + config.Config().PrometheusServer.Addr + "/api/v1/alerts"
+	remoteAddr := "http://" + config.Config().PrometheusServer.Addr + "/api/v1/alerts"
 
-	request, err := http.NewRequest("GET", remote, nil)
+	httpRequest, err := http.NewRequest("GET", remoteAddr, nil)
 	if err != nil {
 		return nil, err
 	}
 
-	client := &http.Client{Transport: &http.Transport{}}
+	httpClient := &http.Client{Transport: &http.Transport{}}
 
-	resp, err := client.Do(request)
+	httpResp, err := httpClient.Do(httpRequest)
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer httpResp.Body.Close()
 
-	body, err := ioutil.ReadAll(resp.Body)
+	respBody, err := ioutil.ReadAll(httpResp.Body)
 	if err != nil {
 		return nil, err
 	}
-	defer client.CloseIdleConnections()
+	defer httpClient.CloseIdleConnections()
 
-	var alerts model.AlertsResponse
-	err = json.Unmarshal(body, &alerts)
+	var alertList model.AlertsResponse
+	err = json.Unmarshal(respBody, &alertList)
 	if err != nil {
 		return nil, err
 	}
-	if alerts.Status != "success" {
+	if alertList.Status != "success" {
 		return nil, err
 	}
-	var data []model.AlertResponse
-	for _, alert := range alerts.Data.Alerts {
-		if alert.State == "firing" {
-			data = append(data, alert)
+	var respData []model.AlertResponse
+	for _, alertItem := range alertList.Data.Alerts {
+		if alertItem.State == "firing" {
+			respData = append(respData, alertItem)
 		}
 	}
-	return data, nil
+	return respData, nil
 }
 
 func processAlerts(old interface{}, new []model.AlertResponse) error {
