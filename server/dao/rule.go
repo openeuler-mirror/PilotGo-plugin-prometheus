@@ -86,30 +86,30 @@ func DeleteRule(recordID string) error {
 	return err
 }
 
-func UpdateRule(id int, alert *model.Rule) error {
-	tx := db.MySQL.Begin()
+func UpdateRule(recordID int, alertItem *model.Rule) error {
+	dbTx := db.MySQL.Begin()
 
-	if err := tx.Model(&model.Rule{}).Where("id = ?", id).Select("alert_name", "custom_desc", "monitor_metrics", "alarm_threshold", "forsearch", "severity", "batches").Updates(alert).Error; err != nil {
-		tx.Rollback()
+	if err := dbTx.Model(&model.Rule{}).Where("id = ?", recordID).Select("alert_name", "custom_desc", "monitor_metrics", "alarm_threshold", "forsearch", "severity", "batches").Updates(alertItem).Error; err != nil {
+		dbTx.Rollback()
 		return err
 	}
 
-	if err := tx.Where("rule_id = ?", id).Delete(&model.RuleTarget{}).Error; err != nil {
-		tx.Rollback()
+	if err := dbTx.Where("rule_id = ?", recordID).Delete(&model.RuleTarget{}).Error; err != nil {
+		dbTx.Rollback()
 		return err
 	}
 
-	for _, target := range alert.AlertTargets {
-		target.RuleId = id
-		if err := tx.Clauses(clause.OnConflict{
+	for _, targetAddr := range alertItem.AlertTargets {
+		targetAddr.RuleId = recordID
+		if err := dbTx.Clauses(clause.OnConflict{
 			DoNothing: true,
-		}).Create(&target).Error; err != nil {
-			tx.Rollback()
+		}).Create(&targetAddr).Error; err != nil {
+			dbTx.Rollback()
 			return err
 		}
 	}
 
-	return tx.Commit().Error
+	return dbTx.Commit().Error
 }
 
 func QueryRules() ([]model.Rule, error) {
