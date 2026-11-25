@@ -71,22 +71,22 @@ func updateAlertRuleYaml(ruleYAMLText string, ruleYAML *model.AlertRuleYaml) err
 	return nil
 }
 func validityAlertRuleYaml(ruleYAMLText string) error {
-	cmd := "promtool check config /etc/prometheus/prometheus.yml"
-	_, _, stderr, err := utils.RunCommand(cmd)
+	cmdLine := "promtool check config /etc/prometheus/prometheus.yml"
+	_, _, stderrBuf, err := utils.RunCommand(cmdLine)
 	if err != nil {
 		return err
 	}
-	if len(stderr) != 0 {
-		return errors.New("prometheus配置文件有误:" + stderr)
+	if len(stderrBuf) != 0 {
+		return errors.New("prometheus配置文件有误:" + stderrBuf)
 	}
 
 	cmdRule := "promtool check rules " + ruleYAMLText
-	_, _, stderr, err = utils.RunCommand(cmdRule)
+	_, _, stderrBuf, err = utils.RunCommand(cmdRule)
 	if err != nil {
 		return err
 	}
-	if len(stderr) != 0 {
-		return errors.New("告警规则配置文件有误:" + stderr)
+	if len(stderrBuf) != 0 {
+		return errors.New("告警规则配置文件有误:" + stderrBuf)
 	}
 	return nil
 }
