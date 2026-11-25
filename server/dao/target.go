@@ -33,12 +33,12 @@ func GetPrometheusTarget() ([]string, error) {
 }
 
 func QueryPrometheusTargets() ([]model.PrometheusTarget, error) {
-	var targets []model.PrometheusTarget
-	err := db.MySQL.Raw("SELECT * FROM prometheus_target ORDER BY id DESC").Scan(&targets).Error
+	var targetList []model.PrometheusTarget
+	err := db.MySQL.Raw("SELECT * FROM prometheus_target ORDER BY id DESC").Scan(&targetList).Error
 	if err != nil {
-		return targets, err
+		return targetList, err
 	}
-	return targets, nil
+	return targetList, nil
 }
 
 func AddPrometheusTarget(pt *model.PrometheusTarget) error {
