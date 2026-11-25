@@ -214,9 +214,9 @@ func SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter string, startRa
 	return alertItem, totalCount, nil
 }
 
-func UpdateHandleState(id int, alert *model.Alert) error {
-	var a model.Alert
-	err := db.MySQL.Model(&a).Where("id = ?", id).Updates(alert).Error
+func UpdateHandleState(recordID int, alertItem *model.Alert) error {
+	var item model.Alert
+	err := db.MySQL.Model(&item).Where("id = ?", recordID).Updates(alertItem).Error
 	return err
 }
 
