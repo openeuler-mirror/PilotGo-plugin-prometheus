@@ -55,7 +55,7 @@ func MysqldbInit(serverConf *config.MysqlDBInfo) error {
 }
 
 func mysqlInit(ipFilter, username, userPass, dbname string, hostPort int) (*MysqlManager, error) {
-	m := &MysqlManager{
+	itemMap := &MysqlManager{
 		ip:       ipFilter,
 		port:     hostPort,
 		userName: username,
@@ -63,14 +63,14 @@ func mysqlInit(ipFilter, username, userPass, dbname string, hostPort int) (*Mysq
 		dbName:   dbname,
 	}
 	Url = fmt.Sprintf("%s:%s@(%s:%d)/%s?charset=utf8mb4&parseTime=true",
-		m.userName,
-		m.passWord,
-		m.ip,
-		m.port,
-		m.dbName)
+		itemMap.userName,
+		itemMap.passWord,
+		itemMap.ip,
+		itemMap.port,
+		itemMap.dbName)
 
 	var err error
-	m.db, err = gorm.Open(mysql.Open(Url), &gorm.Config{
+	itemMap.db, err = gorm.Open(mysql.Open(Url), &gorm.Config{
 		NamingStrategy: schema.NamingStrategy{
 			SingularTable: true,
 		},
@@ -78,17 +78,17 @@ func mysqlInit(ipFilter, username, userPass, dbname string, hostPort int) (*Mysq
 	if err != nil {
 		return nil, err
 	}
-	MySQL = m.db
+	MySQL = itemMap.db
 
-	var db *sql.DB
-	if db, err = m.db.DB(); err != nil {
+	var gormDB *sql.DB
+	if gormDB, err = itemMap.db.DB(); err != nil {
 		return nil, err
 	}
 
-	db.SetMaxIdleConns(10)
-	db.SetMaxOpenConns(100)
+	gormDB.SetMaxIdleConns(10)
+	gormDB.SetMaxOpenConns(100)
 
-	return m, nil
+	return itemMap, nil
 }
 func ensureDatabase(conf *config.MysqlDBInfo) error {
 	Url := fmt.Sprintf("%s:%s@(%s:%d)/?charset=utf8mb4&parseTime=true",
