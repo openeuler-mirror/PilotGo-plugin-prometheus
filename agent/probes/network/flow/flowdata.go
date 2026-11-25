@@ -16,12 +16,12 @@ import (
 )
 
 func TcpNetFlow(stopCh chan os.Signal) {
-	ticker := time.NewTicker(time.Second * 1)
+	tickTimer := time.NewTicker(time.Second * 1)
 	for {
 		select {
 		case <-stopCh:
 			return
-		case <-ticker.C:
+		case <-tickTimer.C:
 			global.Global_ProcTcpManager.ProcTcpMetricsMap.Range(func(key, value any) bool {
 				pid := key.(uint32)
 				proc_tcp_metrics := value.(*global.ProcTcpMetrics)
