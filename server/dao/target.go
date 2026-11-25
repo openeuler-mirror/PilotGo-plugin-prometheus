@@ -42,12 +42,12 @@ func QueryPrometheusTargets() ([]model.PrometheusTarget, error) {
 }
 
 func AddPrometheusTarget(pointVal *model.PrometheusTarget) error {
-	t := model.PrometheusTarget{
+	tmp := model.PrometheusTarget{
 		UUID:     pointVal.UUID,
 		TargetIP: pointVal.TargetIP,
 		Port:     pointVal.Port,
 	}
-	err := db.MySQL.Save(&t).Error
+	err := db.MySQL.Save(&tmp).Error
 	if err != nil {
 		return err
 	}
