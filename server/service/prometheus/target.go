@@ -21,21 +21,21 @@ func PrometheusTargetsUpdate() ([]model.PrometheusObject, error) {
 	}
 	objects = append(objects, model.PrometheusObject{Targets: dbtarget})
 
-	rules, err := dao.QueryRules()
+	ruleList, err := dao.QueryRules()
 	if err != nil {
 		return objects, err
 	}
-	for _, rule := range rules {
-		var result []string
-		for _, target := range rule.AlertTargets {
-			result = append(result, target.IP+":9100")
+	for _, ruleInfo := range ruleList {
+		var queryResult []string
+		for _, targetAddr := range ruleInfo.AlertTargets {
+			queryResult = append(queryResult, targetAddr.IP+":9100")
 		}
 		ob := model.PrometheusObject{
-			Targets: result,
+			Targets: queryResult,
 			Labels: struct {
 				Group string "json:\"group\""
 			}{
-				Group: rule.AlertLabel,
+				Group: ruleInfo.AlertLabel,
 			},
 		}
 		objects = append(objects, ob)
