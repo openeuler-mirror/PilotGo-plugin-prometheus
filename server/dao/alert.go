@@ -15,8 +15,8 @@ import (
 	"openeuler.org/PilotGo/prometheus-plugin/server/utils"
 )
 
-func SaveAlertList(a *model.Alert) error {
-	err := db.MySQL.Create(&a).Error
+func SaveAlertList(item *model.Alert) error {
+	err := db.MySQL.Create(&item).Error
 	return err
 }
 func QueryCompleteAlerts() ([]model.Alert, error) {
