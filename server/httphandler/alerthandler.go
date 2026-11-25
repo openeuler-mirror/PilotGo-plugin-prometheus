@@ -19,85 +19,85 @@ import (
 	"openeuler.org/PilotGo/prometheus-plugin/server/utils"
 )
 
-func QuerySearchAlerts(c *gin.Context) {
-	query := &response.PaginationQ{}
-	err := c.ShouldBindQuery(query)
+func QuerySearchAlerts(curr *gin.Context) {
+	queryStr := &response.PaginationQ{}
+	err := curr.ShouldBindQuery(queryStr)
 	if err != nil {
-		response.Fail(c, nil, err.Error())
+		response.Fail(curr, nil, err.Error())
 		return
 	}
 
-	alertName := c.Query("alertName")
-	ip := c.Query("ip")
-	level := c.Query("level")
-	handleState := c.Query("handleState")
-	alertState := c.Query("state")
-	alertStart := c.Query("alertStart")
-	alertEnd := c.Query("alertEnd")
-	search := c.Query("search")
+	nameFilter := curr.Query("alertName")
+	ipFilter := curr.Query("ip")
+	levelFilter := curr.Query("level")
+	stateFilter := curr.Query("handleState")
+	alertStatus := curr.Query("state")
+	startRange := curr.Query("alertStart")
+	endRange := curr.Query("alertEnd")
+	searchArgs := curr.Query("search")
 
 	var as model.AlertTime
-	if len(alertStart) != 0 {
-		err = json.Unmarshal([]byte(alertStart), &as)
+	if len(startRange) != 0 {
+		err = json.Unmarshal([]byte(startRange), &as)
 		if err != nil {
-			response.Fail(c, nil, err.Error())
+			response.Fail(curr, nil, err.Error())
 			return
 		}
 	}
 
 	var ae model.AlertTime
-	if len(alertEnd) != 0 {
-		err = json.Unmarshal([]byte(alertEnd), &ae)
+	if len(endRange) != 0 {
+		err = json.Unmarshal([]byte(endRange), &ae)
 		if err != nil {
-			response.Fail(c, nil, err.Error())
+			response.Fail(curr, nil, err.Error())
 			return
 		}
 	}
 
-	Ifpage := c.Query("paged")
+	Ifpage := curr.Query("paged")
 	switch Ifpage {
 	case "false":
-		if search == "true" {
-			data, total, err := service.SearchAlerts(alertName, ip, level, handleState, alertState, as, ae)
+		if searchArgs == "true" {
+			respData, totalCount, err := service.SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter, alertStatus, as, ae)
 			if err != nil {
-				response.Fail(c, nil, err.Error())
+				response.Fail(curr, nil, err.Error())
 				return
 			}
-			response.DataPagination(c, data, total, query)
+			response.DataPagination(curr, respData, totalCount, queryStr)
 		} else {
-			data, total, err := dao.QueryAlerts()
+			respData, totalCount, err := dao.QueryAlerts()
 			if err != nil {
-				response.Fail(c, nil, err.Error())
+				response.Fail(curr, nil, err.Error())
 				return
 			}
-			response.DataPagination(c, data, total, query)
+			response.DataPagination(curr, respData, totalCount, queryStr)
 		}
 
 	default:
-		if search == "true" {
-			data, total, err := service.SearchAlerts(alertName, ip, level, handleState, alertState, as, ae)
+		if searchArgs == "true" {
+			respData, totalCount, err := service.SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter, alertStatus, as, ae)
 			if err != nil {
-				response.Fail(c, nil, err.Error())
+				response.Fail(curr, nil, err.Error())
 				return
 			}
-			lists, err := utils.DataPaging(query, data, total)
+			lists, err := utils.DataPaging(queryStr, respData, totalCount)
 			if err != nil {
-				response.Fail(c, nil, err.Error())
+				response.Fail(curr, nil, err.Error())
 				return
 			}
-			response.DataPagination(c, lists, total, query)
+			response.DataPagination(curr, lists, totalCount, queryStr)
 		} else {
-			data, total, err := dao.QueryAlerts()
+			respData, totalCount, err := dao.QueryAlerts()
 			if err != nil {
-				response.Fail(c, nil, err.Error())
+				response.Fail(curr, nil, err.Error())
 				return
 			}
-			lists, err := utils.DataPaging(query, data, total)
+			lists, err := utils.DataPaging(queryStr, respData, totalCount)
 			if err != nil {
-				response.Fail(c, nil, err.Error())
+				response.Fail(curr, nil, err.Error())
 				return
 			}
-			response.DataPagination(c, lists, total, query)
+			response.DataPagination(curr, lists, totalCount, queryStr)
 		}
 	}
 }
