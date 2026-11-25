@@ -15,38 +15,38 @@ import (
 )
 
 // 结构体分页查询方法
-func DataPaging(p *response.PaginationQ, list interface{}, total int) (interface{}, error) {
-	data := make([]interface{}, 0)
-	if reflect.TypeOf(list).Kind() == reflect.Slice {
-		s := reflect.ValueOf(list)
-		for i := 0; i < s.Len(); i++ {
-			ele := s.Index(i)
-			data = append(data, ele.Interface())
+func DataPaging(ptr *response.PaginationQ, itemList interface{}, totalCount int) (interface{}, error) {
+	respData := []interface{}{}
+	if reflect.TypeOf(itemList).Kind() == reflect.Slice {
+		str := reflect.ValueOf(itemList)
+		for idx := 0; idx < str.Len(); idx++ {
+			ele := str.Index(idx)
+			respData = append(respData, ele.Interface())
 		}
 	}
-	if p.PageSize < 1 {
-		p.PageSize = 10
+	if ptr.PageSize < 1 {
+		ptr.PageSize = 10
 	}
-	if p.Page < 1 {
-		p.Page = 1
+	if ptr.Page < 1 {
+		ptr.Page = 1
 	}
-	if total == 0 {
-		p.TotalSize = 0
+	if totalCount == 0 {
+		ptr.TotalSize = 0
 	}
-	num := p.PageSize * (p.Page - 1)
-	if num > total {
+	num := ptr.PageSize * (ptr.Page - 1)
+	if num > totalCount {
 		return nil, fmt.Errorf("页码超出")
 	}
-	if p.PageSize*p.Page > total {
-		return data[num:], nil
+	if ptr.PageSize*ptr.Page > totalCount {
+		return respData[num:], nil
 	} else {
-		if p.PageSize*p.Page < num {
+		if ptr.PageSize*ptr.Page < num {
 			return nil, fmt.Errorf("读取错误")
 		}
-		if p.PageSize*p.Page == 0 {
-			return data, nil
+		if ptr.PageSize*ptr.Page == 0 {
+			return respData, nil
 		} else {
-			return data[num : p.Page*p.PageSize], nil
+			return respData[num : ptr.Page*ptr.PageSize], nil
 		}
 	}
 }
