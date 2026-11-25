@@ -50,10 +50,10 @@ func resetPrometheusYml(httpListenAddr string) error {
 }
 
 func loadPrometheusYml() (string, error) {
-	data, err := utils.FileReadString(savedYml)
+	respData, err := utils.FileReadString(savedYml)
 	if err != nil {
 		return "", err
 	}
 
-	return data, nil
+	return respData, nil
 }
