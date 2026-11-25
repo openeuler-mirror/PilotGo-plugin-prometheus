@@ -78,8 +78,8 @@ func QueryRules(curr *gin.Context) {
 	}
 	response.DataPagination(curr, respData, totalCount, queryStr)
 }
-func GetMonitorMetricsAndAlertLevel(c *gin.Context) {
-	data := &struct {
+func GetMonitorMetricsAndAlertLevel(curr *gin.Context) {
+	respData := &struct {
 		Metrics    []string `json:"metrics"`
 		RuleLevel  []string `json:"ruleLevel"`
 		AlertState []string `json:"alertState"`
@@ -90,5 +90,5 @@ func GetMonitorMetricsAndAlertLevel(c *gin.Context) {
 		AlertState: []string{"活跃", "待处理", "已处理"},
 		AlertLevel: service.GetAlertLevel(),
 	}
-	response.Success(c, data, "获取到监控指标和告警级别")
+	response.Success(curr, respData, "获取到监控指标和告警级别")
 }
