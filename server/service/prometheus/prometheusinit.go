@@ -53,9 +53,9 @@ func initPrometheusYml(httpListenAddr string) error {
 }
 
 func backup() error {
-	cmd := "cp " + PrometheusYml + " " + PrometheusYml + ".bak"
-	exitcode, _, stderr, err := utils.RunCommand(cmd)
-	if exitcode == 0 && stderr == "" && err == nil {
+	cmdLine := "cp " + PrometheusYml + " " + PrometheusYml + ".bak"
+	exitStatus, _, stderrBuf, err := utils.RunCommand(cmdLine)
+	if exitStatus == 0 && stderrBuf == "" && err == nil {
 		return nil
 	}
 	return err
