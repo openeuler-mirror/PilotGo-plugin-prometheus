@@ -32,12 +32,12 @@ import (
 // @return: debug
 func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 	client_addr := string(global.IntToIP(_bpfMetrics.C_ip)) + ":" + strconv.Itoa(int(_bpfMetrics.C_port))
-	role := ""
+	roleName := ""
 	switch _bpfMetrics.Role {
 	case 1:
-		role = "client"
+		roleName = "client"
 	case 0:
-		role = "server"
+		roleName = "server"
 	}
 
 	tcpmetrics := &global.TcpMetrics{}
@@ -45,7 +45,7 @@ func AddProcTcp(_bpfMetrics bpfTcpMetrics) *global.TcpMetrics {
 	tcpmetrics.S_ip = global.IntToIP(_bpfMetrics.S_ip)
 	tcpmetrics.S_port = _bpfMetrics.S_port
 	tcpmetrics.Family = _bpfMetrics.Family
-	tcpmetrics.Role = role
+	tcpmetrics.Role = roleName
 	tcpmetrics.Comm = string(_bpfMetrics.Comm[:])
 	tcpmetrics.Rx = tcpmetrics.Rx + _bpfMetrics.Rx
 	tcpmetrics.Tx = tcpmetrics.Tx + _bpfMetrics.Tx
