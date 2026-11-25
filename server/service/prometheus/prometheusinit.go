@@ -39,12 +39,12 @@ func Init(httpListenAddr string) error {
 	return nil
 }
 
-func initPrometheusYml(httpaddr string) error {
+func initPrometheusYml(httpListenAddr string) error {
 	if err := backup(); err != nil {
 		return err
 	}
 
-	if err := initYml(httpaddr); err != nil {
+	if err := initYml(httpListenAddr); err != nil {
 		return err
 	}
 
