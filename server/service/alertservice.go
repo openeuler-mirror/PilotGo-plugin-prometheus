@@ -165,51 +165,51 @@ func pullAlert() ([]model.AlertResponse, error) {
 	return respData, nil
 }
 
-func processAlerts(old interface{}, new []model.AlertResponse) error {
+func processAlerts(oldVal interface{}, new []model.AlertResponse) error {
 
-	arrType := reflect.TypeOf(old)
+	arrType := reflect.TypeOf(oldVal)
 	if arrType.Kind() != reflect.Slice {
 		return fmt.Errorf("Unknown")
 	}
 	elemType := arrType.Elem()
 
-	var oldMap map[string]interface{}
+	var oldAlertMap map[string]interface{}
 	if elemType == reflect.TypeOf(model.AlertResponse{}) {
-		oldMap = make(map[string]interface{})
-		for _, a := range old.([]model.AlertResponse) {
-			oldMap[getAlertKey(a)] = a
+		oldAlertMap = make(map[string]interface{})
+		for _, item := range oldVal.([]model.AlertResponse) {
+			oldAlertMap[getAlertKey(item)] = item
 		}
 	} else if elemType == reflect.TypeOf(model.Alert{}) {
-		oldMap = make(map[string]interface{})
-		for _, o := range old.([]model.Alert) {
-			oldMap[getDBAlertKey(o)] = o
+		oldAlertMap = make(map[string]interface{})
+		for _, obj := range oldVal.([]model.Alert) {
+			oldAlertMap[getDBAlertKey(obj)] = obj
 		}
 	}
 
 	newMap := make(map[string]model.AlertResponse)
-	for _, a := range new {
-		newMap[getAlertKey(a)] = a
+	for _, item := range new {
+		newMap[getAlertKey(item)] = item
 	}
 
-	for key := range oldMap {
-		if _, ok := newMap[key]; ok {
-			delete(newMap, key)
+	for itemKey := range oldAlertMap {
+		if _, ok := newMap[itemKey]; ok {
+			delete(newMap, itemKey)
 		} else {
 			if elemType == reflect.TypeOf(model.Alert{}) {
-				oldAlert := oldMap[key].(model.Alert)
-				err := dao.UpdateAlert(oldAlert.AlertName, oldAlert.GroupId, oldAlert.IP, &model.Alert{
+				prevAlert := oldAlertMap[itemKey].(model.Alert)
+				err := dao.UpdateAlert(prevAlert.AlertName, prevAlert.GroupId, prevAlert.IP, &model.Alert{
 					AlertEndTime: time.Now().Format("2006-01-02 15:04:05"),
 				})
 				if err != nil {
-					logger.Error("Error update alert end time for alertname=%s,group=%s,ip=%s :%v", oldAlert.AlertName, oldAlert.GroupId, oldAlert.IP, err.Error())
+					logger.Error("Error update alert end time for alertname=%s,group=%s,ip=%s :%v", prevAlert.AlertName, prevAlert.GroupId, prevAlert.IP, err.Error())
 				}
 			} else if elemType == reflect.TypeOf(model.AlertResponse{}) {
-				oldAlert := oldMap[key].(model.AlertResponse)
-				err := dao.UpdateAlert(oldAlert.Labels.AlertName, oldAlert.Labels.Group, strings.Split(oldAlert.Labels.Instance, ":")[0], &model.Alert{
+				prevAlert := oldAlertMap[itemKey].(model.AlertResponse)
+				err := dao.UpdateAlert(prevAlert.Labels.AlertName, prevAlert.Labels.Group, strings.Split(prevAlert.Labels.Instance, ":")[0], &model.Alert{
 					AlertEndTime: time.Now().Format("2006-01-02 15:04:05"),
 				})
 				if err != nil {
-					logger.Error("Error update alert end time for alertname=%s,group=%s,ip=%s :%v", oldAlert.Labels.AlertName, oldAlert.Labels.Group, strings.Split(oldAlert.Labels.Instance, ":")[0], err.Error())
+					logger.Error("Error update alert end time for alertname=%s,group=%s,ip=%s :%v", prevAlert.Labels.AlertName, prevAlert.Labels.Group, strings.Split(prevAlert.Labels.Instance, ":")[0], err.Error())
 				}
 			}
 		}
