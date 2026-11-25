@@ -92,13 +92,13 @@ func validityAlertRuleYaml(ruleYAMLText string) error {
 }
 
 func backupPromAlertRuleYaml() error {
-	cmd := "cp /etc/prometheus/rules.yaml /etc/prometheus/rules.yaml.bak"
-	_, _, stderr, err := utils.RunCommand(cmd)
+	cmdLine := "cp /etc/prometheus/rules.yaml /etc/prometheus/rules.yaml.bak"
+	_, _, stderrBuf, err := utils.RunCommand(cmdLine)
 	if err != nil {
 		return err
 	}
-	if len(stderr) != 0 {
-		return errors.New("备份告警规则文件有误:" + stderr)
+	if len(stderrBuf) != 0 {
+		return errors.New("备份告警规则文件有误:" + stderrBuf)
 	}
 	return nil
 }
