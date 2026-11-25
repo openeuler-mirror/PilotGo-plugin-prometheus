@@ -101,13 +101,13 @@ func QuerySearchAlerts(curr *gin.Context) {
 		}
 	}
 }
-func UpdateHandleState(c *gin.Context) {
+func UpdateHandleState(curr *gin.Context) {
 	ids := &struct {
 		Ids         []int  `json:"ids"`
 		HandleState string `json:"state"`
 	}{}
-	if err := c.Bind(&ids); err != nil {
-		response.Fail(c, nil, err.Error())
+	if err := curr.Bind(&ids); err != nil {
+		response.Fail(curr, nil, err.Error())
 		return
 	}
 
@@ -117,5 +117,5 @@ func UpdateHandleState(c *gin.Context) {
 		}
 	}
 
-	response.Success(c, nil, "已更新处理状态")
+	response.Success(curr, nil, "已更新处理状态")
 }
