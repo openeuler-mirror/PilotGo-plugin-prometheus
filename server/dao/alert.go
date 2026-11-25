@@ -226,40 +226,40 @@ func GetAlertLevel() ([]string, error) {
 	return levelList, err
 }
 
-func queryFromDB(db *gorm.DB, alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) (*gorm.DB, error) {
-	if len(alertName) > 0 {
-		db = db.Where("alert_name LIKE ? ", "%"+alertName+"%")
+func queryFromDB(db *gorm.DB, nameFilter, ipFilter, levelFilter, stateFilter string, startRange, endRange model.AlertTime) (*gorm.DB, error) {
+	if len(nameFilter) > 0 {
+		db = db.Where("alert_name LIKE ? ", "%"+nameFilter+"%")
 	}
-	if len(ip) > 0 {
-		db = db.Where("ip LIKE ? ", "%"+ip+"%")
+	if len(ipFilter) > 0 {
+		db = db.Where("ip LIKE ? ", "%"+ipFilter+"%")
 	}
-	if len(level) > 0 {
-		db = db.Where("alert_level = ? ", level)
+	if len(levelFilter) > 0 {
+		db = db.Where("alert_level = ? ", levelFilter)
 	}
-	if len(handleState) > 0 {
-		db = db.Where("handle_state = ? ", handleState)
+	if len(stateFilter) > 0 {
+		db = db.Where("handle_state = ? ", stateFilter)
 	}
-	if len(alertStart.Start) != 0 && len(alertStart.End) != 0 {
-		start, err := utils.UnixTimeToShanghai(alertStart.Start)
+	if len(startRange.Start) != 0 && len(startRange.End) != 0 {
+		startTime, err := utils.UnixTimeToShanghai(startRange.Start)
 		if err != nil {
 			return db, err
 		}
-		end, err := utils.UnixTimeToShanghai(alertStart.End)
+		endTime, err := utils.UnixTimeToShanghai(startRange.End)
 		if err != nil {
 			return db, err
 		}
-		db = db.Where("to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", start, end)
+		db = db.Where("to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", startTime, endTime)
 	}
-	if len(alertEnd.Start) != 0 && len(alertEnd.End) != 0 {
-		start, err := utils.UnixTimeToShanghai(alertEnd.Start)
+	if len(endRange.Start) != 0 && len(endRange.End) != 0 {
+		startTime, err := utils.UnixTimeToShanghai(endRange.Start)
 		if err != nil {
 			return db, err
 		}
-		end, err := utils.UnixTimeToShanghai(alertEnd.End)
+		endTime, err := utils.UnixTimeToShanghai(endRange.End)
 		if err != nil {
 			return db, err
 		}
-		db = db.Where("to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", start, end)
+		db = db.Where("to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') >= ? AND to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') <= ?", startTime, endTime)
 	}
 	return db, nil
 }
