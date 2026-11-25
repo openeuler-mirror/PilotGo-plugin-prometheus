@@ -34,8 +34,8 @@ func checkPrometheusYmlConsistency(httpListenAddr string) (bool, error) {
 	return currentContent != savedData, nil
 }
 
-func resetPrometheusYml(httpaddr string) error {
-	if err := initYml(httpaddr); err != nil {
+func resetPrometheusYml(httpListenAddr string) error {
+	if err := initYml(httpListenAddr); err != nil {
 		return err
 	}
 	bs, err := utils.FileReadString(PrometheusYml)
