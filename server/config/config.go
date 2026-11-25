@@ -56,7 +56,7 @@ var global_config ServerConfig
 func Init() {
 	err := readConfig(config_file, &global_config)
 	if err != nil {
-		fmt.Printf("%v", err.Error())
+		fmt.Printf("%v", err)
 		os.Exit(-1)
 	}
 }
@@ -65,16 +65,16 @@ func Config() *ServerConfig {
 	return &global_config
 }
 
-func readConfig(file string, config interface{}) error {
-	bytes, err := os.ReadFile(file)
+func readConfig(filePath string, config interface{}) error {
+	rawBytes, err := os.ReadFile(filePath)
 	if err != nil {
-		fmt.Printf("open %s failed! err = %s\n", file, err.Error())
+		fmt.Printf("open %s failed! err = %s\n", filePath, err.Error())
 		return err
 	}
 
-	err = yaml.Unmarshal(bytes, config)
+	err = yaml.Unmarshal(rawBytes, config)
 	if err != nil {
-		fmt.Printf("yaml Unmarshal %s failed!\n", string(bytes))
+		fmt.Printf("yaml Unmarshal %s failed!\n", string(rawBytes))
 		return err
 	}
 	return nil
