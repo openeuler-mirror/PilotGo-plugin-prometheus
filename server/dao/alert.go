@@ -191,27 +191,27 @@ func SearchAlertsCompleted(nameFilter, ipFilter, levelFilter, stateFilter string
 	return alertItem, totalCount, nil
 }
 
-func SearchAlerts(alertName, ip, level, handleState string, alertStart, alertEnd model.AlertTime) ([]model.Alert, int64, error) {
-	var alert []model.Alert
-	dm := db.MySQL.Order("id desc")
-	dm, err := queryFromDB(dm, alertName, ip, level, handleState, alertStart, alertEnd)
+func SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter string, startRange, endRange model.AlertTime) ([]model.Alert, int64, error) {
+	var alertItem []model.Alert
+	dbQuery := db.MySQL.Order("id desc")
+	dbQuery, err := queryFromDB(dbQuery, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
 		logger.Error("时间戳转换失败：%v", err.Error())
 	}
-	if err := dm.Find(&alert).Error; err != nil {
+	if err := dbQuery.Find(&alertItem).Error; err != nil {
 		return nil, 0, nil
 	}
 
-	var total int64
-	d := db.MySQL
-	d, err = queryFromDB(d, alertName, ip, level, handleState, alertStart, alertEnd)
+	var totalCount int64
+	dbInst := db.MySQL
+	dbInst, err = queryFromDB(dbInst, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
 		logger.Error("时间戳转换失败：%v", err.Error())
 	}
-	if err := d.Model(&alert).Count(&total).Error; err != nil {
+	if err := dbInst.Model(&alertItem).Count(&totalCount).Error; err != nil {
 		return nil, 0, err
 	}
-	return alert, total, nil
+	return alertItem, totalCount, nil
 }
 
 func UpdateHandleState(id int, alert *model.Alert) error {
