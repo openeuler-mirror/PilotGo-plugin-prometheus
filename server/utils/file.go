@@ -73,21 +73,21 @@ func FileReadString(absPath string) (string, error) {
 //
 // 返回值：
 // error - 保存过程中可能发生的错误，如果保存成功则返回 nil
-func FileSaveString(filePath string, data string) error {
-	f, err := os.OpenFile(filePath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0666)
+func FileSaveString(absPath string, respData string) error {
+	fnVal, err := os.OpenFile(absPath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0666)
 	if err != nil {
 		return err
 	}
 
-	data_length := len(data)
-	send_count := 0
+	data_length := len(respData)
+	sendCount := 0
 	for {
-		n, err := f.WriteString(data[send_count:])
+		num, err := fnVal.WriteString(respData[sendCount:])
 		if err != nil {
 			return err
 		}
-		if n+send_count >= data_length {
-			send_count += n
+		if num+sendCount >= data_length {
+			sendCount += num
 			break
 		}
 	}
