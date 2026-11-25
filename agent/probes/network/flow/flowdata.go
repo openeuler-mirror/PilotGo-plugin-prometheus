@@ -40,8 +40,8 @@ func TcpNetFlow(stopCh chan os.Signal) {
 				}
 				clients := []string{}
 				proc_tcp_metrics.TcpMetrics.Clients_addr_map.Range(func(key, value any) bool {
-					addr := key.(string)
-					clients = append(clients, addr)
+					listenAddr := key.(string)
+					clients = append(clients, listenAddr)
 					return true
 				})
 				fmt.Printf("\033[33mtime\033[0m: %s \033[33mcomm\033[0m: %s \033[33mpid\033[0m: %d \033[33mrole\033[0m: %s \033[33mclient\033[0m(%v)->\033[33mserver\033[0m(%s:%d) \033[32mtx: %d Byte/s rx: %d Byte/s\033[0m\n",
