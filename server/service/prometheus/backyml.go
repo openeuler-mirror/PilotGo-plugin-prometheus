@@ -22,7 +22,7 @@ func checkPrometheusYmlConsistency(httpListenAddr string) (bool, error) {
 		}
 		return true, nil
 	}
-	savedContent, err := loadPrometheusYml()
+	savedData, err := loadPrometheusYml()
 	if err != nil {
 		return false, err
 	}
@@ -31,7 +31,7 @@ func checkPrometheusYmlConsistency(httpListenAddr string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	return currentContent != savedContent, nil
+	return currentContent != savedData, nil
 }
 
 func resetPrometheusYml(httpaddr string) error {
