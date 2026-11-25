@@ -20,9 +20,9 @@ func SaveAlertList(item *model.Alert) error {
 	return err
 }
 func QueryCompleteAlerts() ([]model.Alert, error) {
-	var alerts []model.Alert
-	err := db.MySQL.Where("alert_end_time = ''").Find(&alerts).Error
-	return alerts, err
+	var alertList []model.Alert
+	err := db.MySQL.Where("alert_end_time = ''").Find(&alertList).Error
+	return alertList, err
 }
 func UpdateAlert(alertName, groupId, ip string, alert *model.Alert) error {
 	var a model.Alert
