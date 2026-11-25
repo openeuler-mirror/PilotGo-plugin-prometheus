@@ -124,7 +124,7 @@ func QueryRulesNotIncludedId(recordID string) ([]model.Rule, error) {
 	return alertList, err
 }
 func GetRuleLevel() ([]string, error) {
-	var levels []string
-	err := db.MySQL.Model(&model.Rule{}).Distinct("severity").Pluck("severity", &levels).Error
-	return levels, err
+	var levelList []string
+	err := db.MySQL.Model(&model.Rule{}).Distinct("severity").Pluck("severity", &levelList).Error
+	return levelList, err
 }
