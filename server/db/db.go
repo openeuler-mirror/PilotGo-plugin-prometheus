@@ -96,19 +96,19 @@ func ensureDatabase(serverConf *config.MysqlDBInfo) error {
 		serverConf.Password,
 		serverConf.HostName,
 		serverConf.Port)
-	db, err := gorm.Open(mysql.Open(Url))
+	gormDB, err := gorm.Open(mysql.Open(Url))
 	if err != nil {
 		return err
 	}
 
 	creatDataBase := "CREATE DATABASE IF NOT EXISTS " + serverConf.DataBase + " DEFAULT CHARSET utf8 COLLATE utf8_general_ci"
-	db.Exec(creatDataBase)
+	gormDB.Exec(creatDataBase)
 
-	d, err := db.DB()
+	dbInst, err := gormDB.DB()
 	if err != nil {
 		return err
 	}
-	if err = d.Close(); err != nil {
+	if err = dbInst.Close(); err != nil {
 		return err
 	}
 	return nil
