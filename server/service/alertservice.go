@@ -32,34 +32,34 @@ const (
 	Completed   = "已处理"
 )
 
-func SearchAlerts(alertName, ip, level, handleState, alertState string, alertStart, alertEnd model.AlertTime) ([]model.Alert, int, error) {
-	switch alertState {
+func SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter, alertStatus string, startRange, endRange model.AlertTime) ([]model.Alert, int, error) {
+	switch alertStatus {
 	case Firing:
-		alerts, total, err := dao.SearchAlertsFiring(alertName, ip, level, handleState, alertStart, alertEnd)
+		alertList, totalCount, err := dao.SearchAlertsFiring(nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 		if err != nil {
 			return []model.Alert{}, 0, err
 		}
-		return alerts, int(total), nil
+		return alertList, int(totalCount), nil
 	case WaitProcess:
-		alerts, total, err := dao.SearchAlertsWaitProcess(alertName, ip, level, handleState, alertStart, alertEnd)
+		alertList, totalCount, err := dao.SearchAlertsWaitProcess(nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 		if err != nil {
 			return []model.Alert{}, 0, err
 		}
-		return alerts, int(total), nil
+		return alertList, int(totalCount), nil
 	case Completed:
-		alerts, total, err := dao.SearchAlertsCompleted(alertName, ip, level, handleState, alertStart, alertEnd)
+		alertList, totalCount, err := dao.SearchAlertsCompleted(nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 		if err != nil {
 			return []model.Alert{}, 0, err
 		}
 
-		return alerts, int(total), nil
+		return alertList, int(totalCount), nil
 	default:
-		alerts, total, err := dao.SearchAlerts(alertName, ip, level, handleState, alertStart, alertEnd)
+		alertList, totalCount, err := dao.SearchAlerts(nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 		if err != nil {
 			return []model.Alert{}, 0, err
 		}
 
-		return alerts, int(total), nil
+		return alertList, int(totalCount), nil
 	}
 }
 
