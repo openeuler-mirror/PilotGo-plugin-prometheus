@@ -74,7 +74,7 @@ func SearchAlertsWaitProcess(nameFilter, ipFilter, levelFilter, stateFilter stri
 	dbQuery := db.MySQL.Order("id desc").Where("alert_end_time != '' AND handle_state = '已确认'")
 	dbQuery, err := queryFromDB(dbQuery, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
-		logger.Error("时间戳转换失败：%v", err.Error())
+		logger.Error("时间戳转换失败：%v", err)
 	}
 
 	subQuery := db.MySQL.Where("alert_end_time != '' AND handle_state = '待确认'")
@@ -122,7 +122,7 @@ func SearchAlertsWaitProcess(nameFilter, ipFilter, levelFilter, stateFilter stri
 	dbInst := db.MySQL.Where("alert_end_time != '' AND handle_state = '已确认'")
 	dbInst, err = queryFromDB(dbInst, nameFilter, ipFilter, levelFilter, stateFilter, startRange, endRange)
 	if err != nil {
-		logger.Error("时间戳转换失败：%v", err.Error())
+		logger.Error("时间戳转换失败：%v", err)
 	}
 
 	sub := db.MySQL.Where("alert_end_time != '' AND handle_state = '待确认'")
