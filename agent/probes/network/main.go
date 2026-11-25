@@ -18,10 +18,10 @@ import (
 )
 
 func main() {
-	stopper := make(chan os.Signal, 1)
-	signal.Notify(stopper, os.Interrupt, syscall.SIGTERM, syscall.SIGINT, syscall.SIGTERM, syscall.SIGQUIT)
+	stopSignal := make(chan os.Signal, 1)
+	signal.Notify(stopSignal, os.Interrupt, syscall.SIGTERM, syscall.SIGINT, syscall.SIGTERM, syscall.SIGQUIT)
 
 	global.InitProcTcpManger()
-	go flow.TcpNetFlow(stopper)
-	src.Netflow(stopper)
+	go flow.TcpNetFlow(stopSignal)
+	src.Netflow(stopSignal)
 }
