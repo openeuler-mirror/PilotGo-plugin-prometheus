@@ -145,3 +145,27 @@ pub fn panel_cpu_usage() -> ChartPanel {
         y: 0,
         w: 2,
         h: 4,
+        id: "4".to_string(),
+        is_static: true,
+        display: true,
+        title: "CPU总使用率".to_string(),
+        query: ChartQuery {
+            sqls: vec![ChartSql {
+                sql: "100 - (avg(irate(node_cpu_seconds_total{group=\"\",instance=\"{macIp}\",mode=\"idle\"}[5m])) * 100)".to_string(),
+                ..Default::default()
+            }],
+            chart_type: "gauge".to_string(),
+            is_chart: true,
+            interval: Some(5),
+            target: "percent_series".to_string(),
+            unit: "%".to_string(),
+            float: 2,
+            min: Some(serde_json::json!(0)),
+            max: Some(serde_json::json!(100)),
+            color: gauge_colors("#2988f1", "#6bccff"),
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
