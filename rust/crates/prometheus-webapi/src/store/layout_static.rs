@@ -121,3 +121,27 @@ pub fn panel_filefd() -> ChartPanel {
             target: "num_series".to_string(),
             unit: "K".to_string(),
             float: 2,
+            min: Some(serde_json::json!(0)),
+            max: Some(serde_json::json!(9)),
+            color: Vec::new(),
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 仪表盘色彩渐变。
+pub fn gauge_colors(c0: &str, c1: &str) -> Vec<ColorStop> {
+    vec![
+        ColorStop { offset: 0.0, color: c0.to_string() },
+        ColorStop { offset: 1.0, color: c1.to_string() },
+    ]
+}
+
+/// 面板 4：CPU 总使用率。
+pub fn panel_cpu_usage() -> ChartPanel {
+    ChartPanel {
+        x: 8,
+        y: 0,
+        w: 2,
+        h: 4,
