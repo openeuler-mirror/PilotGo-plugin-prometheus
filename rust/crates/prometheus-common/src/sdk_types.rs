@@ -108,3 +108,24 @@ pub struct MachineExtention {
 impl MachineExtention {
     /// 转换为通用扩展。
     pub fn into_extention(self) -> Extention {
+        Extention {
+            kind: self.kind,
+            name: self.name,
+            url: self.url,
+            permission: self.permission,
+        }
+    }
+}
+
+/// 页面扩展（原 `common.PageExtention`）。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PageExtention {
+    #[serde(rename = "type")]
+    pub kind: ExtentionKind,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "url")]
+    pub url: String,
+    #[serde(rename = "permission")]
+    pub permission: String,
+}
