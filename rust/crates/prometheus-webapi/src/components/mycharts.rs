@@ -118,3 +118,26 @@ impl MyEcharts {
             Some(params),
             None,
         )
+    }
+
+    /// 过滤基础数据类型并分派（原 `filterCurrentData`）。
+    pub fn filter_current_data(&mut self, result: &Value) {
+        if result.as_array().map(|a| a.is_empty()).unwrap_or(true) {
+            return;
+        }
+        match self.props.query.chart_type.as_str() {
+            "value" => {
+                if let Some(first) = result.as_array().and_then(|a| a.first()) {
+                    let v = set_value_type(&self.props.query.target, self.props.query.float, first);
+                    self.char_value = v;
+                    self.char_value_unit = self.props.query.unit.clone();
+                }
+            }
+            "gauge" => {
+                if let Some(first) = result.as_array().and_then(|a| a.first()) {
+                    let (value, _fmt) = set_gauge_type(
+                        &self.props.query.target,
+                        self.props.query.float,
+                        &self.props.query.unit,
+                        first,
+                    );
