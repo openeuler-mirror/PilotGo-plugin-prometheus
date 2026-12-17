@@ -58,3 +58,22 @@ impl WebConfigRule {
             input_severity: Some(String::new()),
             threshold: Value::String(String::new()),
             desc: String::new(),
+            extra: serde_json::Map::new(),
+        }
+    }
+
+    /// 阈值文本（用于校验）。
+    pub fn threshold_text(&self) -> String {
+        value_to_text(&self.threshold)
+    }
+
+    /// 时长文本（用于校验）。
+    pub fn duration_text(&self) -> String {
+        value_to_text(&self.duration)
+    }
+
+    /// 转换为后端规则模型。
+    pub fn to_rule(&self) -> crate::rule::Rule {
+        crate::rule::Rule {
+            id: self.id.unwrap_or(0),
+            alert_name: self.alert_name.clone(),
