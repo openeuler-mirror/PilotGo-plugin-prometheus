@@ -15,3 +15,20 @@ pub struct AlertQuery {
     pub paged: Option<String>,
     #[serde(rename = "alertName", default)]
     pub alert_name: Option<String>,
+    #[serde(default)]
+    pub ip: Option<String>,
+    #[serde(default)]
+    pub level: Option<String>,
+    #[serde(rename = "handleState", default)]
+    pub handle_state: Option<String>,
+    #[serde(default)]
+    pub state: Option<String>,
+    #[serde(rename = "alertStart", default)]
+    pub alert_start: Option<String>,
+    #[serde(rename = "alertEnd", default)]
+    pub alert_end: Option<String>,
+    #[serde(default)]
+    pub search: Option<String>,
+}
+
+/// 规则查询参数（对应 `QueryRules`）。
