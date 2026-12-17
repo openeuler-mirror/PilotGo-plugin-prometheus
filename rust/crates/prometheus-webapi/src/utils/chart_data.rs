@@ -73,3 +73,21 @@ pub fn filter_non_empty_objects(arr: &[Value]) -> Vec<Value> {
 
 /// 给对象数组的每个元素嵌套数组（原 `nestedArray`）。
 pub fn nested_array(arr: &[Value]) -> Vec<Vec<Value>> {
+    arr.iter()
+        .map(|item| match item {
+            Value::Array(items) => items.clone(),
+            other => vec![other.clone()],
+        })
+        .collect()
+}
+
+/// 处理字节类型数据（原 `handle_byte`）。
+pub fn handle_byte(value: &str, float: usize, unit: &str) -> String {
+    let parsed: f64 = value.trim().parse().unwrap_or(0.0);
+    let converted = match unit {
+        "GB" => parsed / 1024.0 / 1024.0 / 1024.0,
+        "KB" => parsed / 1024.0,
+        _ => parsed / 1024.0 / 1024.0,
+    };
+    format!("{:.*}", float, converted)
+}
