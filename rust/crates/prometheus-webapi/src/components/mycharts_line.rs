@@ -43,3 +43,25 @@ fn value_text(v: &Value) -> String {
         _ => "0".to_string(),
     }
 }
+
+/// 设备名汉化（原 `set_line_type` 中 switch：dm-0→/、dm-1→swap、sr0→光驱、sd*→硬盘、vd*→磁盘）。
+pub fn localize_device_name(device: &str) -> String {
+    match device {
+        "dm-0" => "/".to_string(),
+        "dm-1" => "swap".to_string(),
+        "sr0" => "光驱".to_string(),
+        other => {
+            if other.contains("sd") {
+                format!("硬盘{}", other)
+            } else if other.contains("vd") {
+                format!("磁盘{}", other)
+            } else {
+                other.to_string()
+            }
+        }
+    }
+}
+
+/// 构建单个 series（原 `set_line_type` 中 series 对象复用）。
+pub fn build_line_series(name: &str, data: Vec<LineDataPoint>) -> LineSeries {
+    LineSeries {
