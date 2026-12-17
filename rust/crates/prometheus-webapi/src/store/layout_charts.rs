@@ -79,3 +79,30 @@ pub fn panel_memory_info() -> ChartPanel {
             is_chart: true,
             target: "byte2GB_series".to_string(),
             unit: "GiB".to_string(),
+            float: 2,
+            min: Some(serde_json::json!(0)),
+            max: Some(serde_json::Value::Null),
+            sqls: vec![
+                range_sql("node_memory_MemTotal_bytes{group=\"\",instance=\"{macIp}\"}", Some(15), "总内存"),
+                range_sql(
+                    "node_memory_MemTotal_bytes{group=\"\",instance=\"{macIp}\"} - node_memory_MemAvailable_bytes{group=\"\",instance=\"{macIp}\"}",
+                    Some(15),
+                    "已用",
+                ),
+                range_sql("node_memory_MemAvailable_bytes{group=\"\",instance=\"{macIp}\"}", Some(15), "可用"),
+            ],
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 10：cpu 使用率（system/user/idle/iowait）。
+pub fn panel_cpu_usage_line() -> ChartPanel {
+    ChartPanel {
+        x: 0,
+        y: 11,
+        w: 16,
+        h: 7,
+        id: "10".to_string(),
+        is_static: false,
