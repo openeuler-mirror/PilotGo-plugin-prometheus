@@ -32,3 +32,20 @@ pub async fn run_server(config_path: &str) -> Result<()> {
     if let Err(e) = prometheus_service::prometheus::prometheusinit::init(cfg.http_addr()) {
         tracing::error!("check prometheus error: {}", e);
         return Err(e);
+    }
+
+    if let Err(e) = prometheus_db::mysqldb_init(&cfg.mysql) {
+        tracing::error!("mysql db init failed, please check again: {}", e);
+        return Err(e);
+    }
+
+    if let Err(e) = prometheus_service::alert_pull::pull_alert().await {
+        tracing::error!("pull prometheus alerts failed, please check the code: {}", e);
+        return Err(e);
+    }
+
+    register_plugin(cfg)?;
+
+    prometheus_http::start_http_server().await
+}
+
