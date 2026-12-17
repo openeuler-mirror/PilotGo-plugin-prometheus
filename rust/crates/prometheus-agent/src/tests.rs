@@ -52,3 +52,21 @@ fn test_add_proc_tcp_and_flow() {
 
     let flow = compute_flow_for_pid(42).unwrap();
     assert_eq!(flow.0, 4000);
+    assert_eq!(global_proc_tcp_manager().tracked_pids(), 1);
+}
+
+#[test]
+fn test_bpf_metrics_parse() {
+    let sample = BpfTcpMetrics::sample(1, 2, 3, 4, 5, 6);
+    let bytes = unsafe {
+        std::slice::from_raw_parts(
+            &sample as *const BpfTcpMetrics as *const u8,
+            std::mem::size_of::<BpfTcpMetrics>(),
+        )
+    };
+    let parsed = BpfTcpMetrics::parse_from_bytes(bytes).unwrap();
+    assert_eq!(parsed.pid, 1);
+    assert!(BpfTcpMetrics::parse_from_bytes(&[0u8; 4]).is_none());
+    let loader = StubEbpfLoader::new();
+    assert!(loader.remove_memlock().is_ok());
+}
