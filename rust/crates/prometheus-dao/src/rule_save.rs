@@ -14,3 +14,19 @@ pub fn violates_unique(existing: &Rule, incoming: &Rule) -> bool {
         && existing.monitor_metrics == incoming.monitor_metrics
         && existing.alarm_threshold == incoming.alarm_threshold
         && existing.forsearch == incoming.forsearch
+        && existing.severity == incoming.severity
+}
+
+/// 构造去重后的机器列表，模拟 `clause.OnConflict{DoNothing}`。
+pub fn dedup_targets(rule_id: i32, targets: &[RuleTarget], id_seed: &mut dyn FnMut() -> i32) -> Vec<RuleTarget> {
+    let mut out: Vec<RuleTarget> = Vec::new();
+    for t in targets {
+        if out.iter().any(|x| x.ip == t.ip && x.uuid == t.uuid) {
+            continue;
+        }
+        out.push(RuleTarget {
+            id: id_seed(),
+            rule_id,
+            ip: t.ip.clone(),
+            uuid: t.uuid.clone(),
+        });
