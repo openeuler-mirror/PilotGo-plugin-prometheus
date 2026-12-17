@@ -37,3 +37,22 @@ impl Store {
         self.alert_seq.fetch_add(1, Ordering::SeqCst) + 1
     }
 
+    /// 下一个 rule 自增 id。
+    pub fn next_rule_id(&self) -> i32 {
+        self.rule_seq.fetch_add(1, Ordering::SeqCst) + 1
+    }
+
+    /// 下一个 rule_target 自增 id（与 rule 共用序列以保证唯一）。
+    pub fn next_rule_target_id(&self) -> i32 {
+        self.rule_seq.fetch_add(1, Ordering::SeqCst) + 1
+    }
+
+    /// 下一个 target 自增 id。
+    pub fn next_target_id(&self) -> u32 {
+        self.target_seq.fetch_add(1, Ordering::SeqCst) + 1
+    }
+
+    /// 清空所有表（测试用）。
+    pub fn clear(&self) {
+        if let Ok(mut a) = self.alerts.write() {
+            a.clear();
