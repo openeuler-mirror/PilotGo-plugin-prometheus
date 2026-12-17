@@ -1,0 +1,19 @@
+//! 监控大屏布局 store（对应 `web/src/store/charts.ts` 的 `useLayoutStore`）。
+//!
+//! 原实现导出模块级 `startTime` / `endTime`（当前时间前 2 小时与当前时间），
+//! state `layout_option` 为 16 个面板，actions：`initLayout`、`addLayout`。
+
+use std::sync::{Arc, RwLock};
+
+use prometheus_model::web_chart::ChartPanel;
+
+use crate::store::layout_charts::dynamic_panels;
+use crate::store::layout_static::static_panels;
+
+/// 默认起始时间（秒）：当前时间 - 2 小时。
+pub fn start_time() -> i64 {
+    chrono::Utc::now().timestamp() - 60 * 60 * 2
+}
+
+/// 默认结束时间（秒）：当前时间。
+pub fn end_time() -> i64 {
