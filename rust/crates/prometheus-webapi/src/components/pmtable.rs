@@ -23,3 +23,28 @@ impl TableRow {
         Self {
             id: v.get("id").and_then(|id| id.as_i64()).unwrap_or(0),
             ip: v
+                .get("ip")
+                .and_then(|ip| ip.as_str())
+                .unwrap_or("")
+                .to_string(),
+            raw: v.clone(),
+        }
+    }
+}
+
+/// 分页状态（原 `page` reactive）。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PageState {
+    pub total: i64,
+    pub current_page: i64,
+    pub page_size: i64,
+    pub small: bool,
+    pub background: bool,
+}
+
+impl Default for PageState {
+    fn default() -> Self {
+        Self {
+            total: 0,
+            current_page: 1,
+            page_size: 20,
