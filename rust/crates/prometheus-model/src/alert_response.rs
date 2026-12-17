@@ -78,3 +78,23 @@ pub struct AlertsData {
 pub struct AlertsResponse {
     #[serde(default)]
     pub status: String,
+    #[serde(default)]
+    pub data: AlertsData,
+}
+
+impl AlertsResponse {
+    /// 状态是否为 success。
+    pub fn is_success(&self) -> bool {
+        self.status == "success"
+    }
+
+    /// 过滤出 firing 的告警。
+    pub fn firing_alerts(&self) -> Vec<AlertResponse> {
+        self.data
+            .alerts
+            .iter()
+            .filter(|a| a.is_firing())
+            .cloned()
+            .collect()
+    }
+}
