@@ -46,3 +46,27 @@ impl MyEchartsProps {
             ..Default::default()
         }
     }
+}
+
+/// 数值类组件状态。
+#[derive(Debug, Clone)]
+pub struct MyEcharts {
+    pub props: MyEchartsProps,
+    pub char_value: String,
+    pub char_value_unit: String,
+    pub table_data: Vec<Value>,
+    pub series_count: usize,
+    pub search_step: i64,
+    pub mac_ip: String,
+}
+
+impl Default for MyEcharts {
+    fn default() -> Self {
+        Self {
+            props: MyEchartsProps::default(),
+            char_value: "0.00".to_string(),
+            char_value_unit: String::new(),
+            table_data: Vec::new(),
+            series_count: 0,
+            search_step: 15,
+            mac_ip: String::new(),
