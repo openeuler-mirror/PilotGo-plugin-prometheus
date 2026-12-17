@@ -129,3 +129,24 @@ pub struct PageExtention {
     #[serde(rename = "permission")]
     pub permission: String,
 }
+
+impl PageExtention {
+    /// 转换为通用扩展。
+    pub fn into_extention(self) -> Extention {
+        Extention {
+            kind: self.kind,
+            name: self.name,
+            url: self.url,
+            permission: self.permission,
+        }
+    }
+}
+
+/// 权限点（原 `common.Permission`）。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Permission {
+    #[serde(rename = "resource")]
+    pub resource: String,
+    #[serde(rename = "operate")]
+    pub operate: String,
+}
