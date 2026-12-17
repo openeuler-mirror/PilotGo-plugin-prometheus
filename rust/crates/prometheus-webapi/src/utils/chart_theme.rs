@@ -142,3 +142,27 @@ pub fn line_opt() -> LineOpt {
             z: 1,
             zlevel: 1,
             line_style: WidthStyle { width: 2 },
+            area_style: OpacityStyle { opacity: 0.1 },
+            data: Vec::new(),
+        }],
+    }
+}
+
+/// 柱状图配置（原 `bar_opt`）。
+pub fn bar_opt() -> Value {
+    serde_json::json!({
+        "color": E_COLORS,
+        "xAxis": {
+            "type": "category",
+            "data": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        },
+        "yAxis": {"type": "value"},
+        "series": [{
+            "data": [120, 200, 150, 80, 70, 110, 130],
+            "type": "bar",
+            "showBackground": true,
+            "backgroundStyle": {"color": "rgba(180, 180, 180, 0.2)"}
+        }]
+    })
+}
+
