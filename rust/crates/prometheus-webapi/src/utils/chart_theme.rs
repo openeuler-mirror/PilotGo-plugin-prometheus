@@ -118,3 +118,27 @@ pub fn line_opt() -> LineOpt {
         grid: serde_json::json!({
             "top": "12%",
             "left": "2%",
+            "right": "2%",
+            "bottom": "18%",
+            "containLabel": true
+        }),
+        x_axis: AxisOption {
+            axis_type: "time".to_string(),
+            data: Vec::new(),
+            min: None,
+            boundary_gap: None,
+        },
+        y_axis: AxisOption {
+            axis_type: "value".to_string(),
+            data: Vec::new(),
+            min: Some(serde_json::json!(0)),
+            boundary_gap: Some(serde_json::json!([0, "100%"])),
+        },
+        series: vec![LineSeriesOption {
+            name: String::new(),
+            series_type: "line".to_string(),
+            smooth: false,
+            show_symbol: false,
+            z: 1,
+            zlevel: 1,
+            line_style: WidthStyle { width: 2 },
