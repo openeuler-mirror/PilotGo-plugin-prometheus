@@ -37,3 +37,22 @@ impl ApiResponse {
             total: 0,
         }
     }
+
+    /// 分页响应（原 `response.DataPagination`）。
+    pub fn pagination(data: Value, total: i64, msg: &str) -> Self {
+        Self {
+            code: 200,
+            msg: msg.to_string(),
+            data,
+            total,
+        }
+    }
+}
+
+/// 分页响应专用结构。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PaginatedResponse {
+    pub code: i32,
+    pub msg: String,
+    pub data: Value,
+    pub total: i64,
