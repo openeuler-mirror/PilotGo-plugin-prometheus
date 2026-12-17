@@ -22,3 +22,27 @@ fn reset_store() {
 #[test]
 fn test_alert_dao_flow() {
     reset_store();
+    save_alert_list(&Alert {
+        alert_name: "cpu".to_string(),
+        group_id: "g1".to_string(),
+        ip: "10.0.0.1".to_string(),
+        alert_level: "严重".to_string(),
+        ..Default::default()
+    })
+    .unwrap();
+    save_alert_list(&Alert {
+        alert_name: "mem".to_string(),
+        group_id: "g1".to_string(),
+        ip: "10.0.0.2".to_string(),
+        alert_level: "警告".to_string(),
+        alert_end_time: "2024-10-29 10:00:00".to_string(),
+        handle_state: "已完成".to_string(),
+        ..Default::default()
+    })
+    .unwrap();
+
+    let (all, total) = query_alerts().unwrap();
+    assert_eq!(total, 2);
+    assert_eq!(all[0].id, 2);
+
+    let filter = AlertFilter::new("", "", "", "", AlertTime::default(), AlertTime::default());
