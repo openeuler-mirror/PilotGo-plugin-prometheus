@@ -16,3 +16,21 @@ pub fn mysqldb_init(server_conf: &MysqlDBInfo) -> Result<()> {
     ensure_database(server_conf)?;
     let _ = mysql_init(
         &server_conf.host_name,
+        &server_conf.user_name,
+        &server_conf.password,
+        &server_conf.data_base,
+        server_conf.port,
+    )?;
+
+    // 对应四次 `MySQL.AutoMigrate(...)` 调用。
+    for stmt in auto_migrate_sql() {
+        tracing::info!("auto migrate: {}", stmt);
+    }
+    Ok(())
+}
+
+/// 建立数据库连接（原 `db.mysqlInit`）。
+pub fn mysql_init(
+    ip_filter: &str,
+    username: &str,
+    user_pass: &str,
