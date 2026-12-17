@@ -106,3 +106,30 @@ pub fn panel_cpu_usage_line() -> ChartPanel {
         h: 7,
         id: "10".to_string(),
         is_static: false,
+        display: true,
+        title: "cpu使用率".to_string(),
+        query: ChartQuery {
+            chart_type: "line".to_string(),
+            range: true,
+            is_chart: true,
+            target: "percent_series".to_string(),
+            unit: "%".to_string(),
+            float: 2,
+            min: Some(serde_json::json!(0)),
+            max: Some(serde_json::Value::Null),
+            sqls: vec![
+                range_sql("avg(irate(node_cpu_seconds_total{group=\"\",instance=\"{macIp}\",mode=\"system\"}[1m])) by (instance)", Some(15), "系统cpu使用率"),
+                range_sql("avg(irate(node_cpu_seconds_total{group=\"\",instance=\"{macIp}\",mode=\"user\"}[1m])) by (instance)", Some(15), "用户cpu使用率"),
+                range_sql("avg(irate(node_cpu_seconds_total{group=\"\",instance=\"{macIp}\",mode=\"idle\"}[1m])) by (instance)", Some(15), "单核cpu空闲率"),
+                range_sql("avg(irate(node_cpu_seconds_total{group=\"\",instance=\"{macIp}\",mode=\"iowait\"}[1m])) by (instance)", Some(15), "磁盘io使用率"),
+            ],
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 11：磁盘总空间（表格）。
+pub fn panel_disk_total() -> ChartPanel {
+    let mut sql = range_sql(
+        "node_filesystem_size_bytes{group=\"\",instance=\"{macIp}\",fstype=~\"ext4|xfs\"}/10^9",
