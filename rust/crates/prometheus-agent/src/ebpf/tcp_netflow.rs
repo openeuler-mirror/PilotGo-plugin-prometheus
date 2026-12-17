@@ -134,3 +134,25 @@ pub async fn netflow(mut stop: watch::Receiver<bool>, mut loader: Box<dyn EbpfLo
             Ok(None) => {
                 tokio::select! {
                     changed = stop.changed() => {
+                        if changed.is_err() || *stop.borrow() {
+                            tracing::info!("Received signal, exiting..");
+                            break;
+                        }
+                    }
+                    _ = tokio::time::sleep(Duration::from_millis(10)) => {}
+                }
+            }
+            Err(e) => {
+                tracing::error!("reading from reader: {}", e);
+                continue;
+            }
+        }
+    }
+    loader.close();
+}
+
+/// 默认入口：使用桩加载器运行 netflow。
+pub async fn netflow_stub(stop: watch::Receiver<bool>) -> Result<()> {
+    netflow(stop, Box::new(StubEbpfLoader::new())).await;
+    Ok(())
+}
