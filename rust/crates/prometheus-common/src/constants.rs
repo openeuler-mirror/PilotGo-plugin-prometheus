@@ -16,3 +16,20 @@ pub const HANDLE_WAIT_CONFIRM: &str = "待确认";
 pub const HANDLE_CONFIRMED: &str = "已确认";
 /// 处理状态：已完成。
 pub const HANDLE_COMPLETED: &str = "已完成";
+
+/// 指标：CPU 使用率。
+pub const METRIC_CPU: &str = "cpu使用率";
+/// 指标：内存使用率。
+pub const METRIC_MEMORY: &str = "内存使用率";
+/// 指标：网络流入。
+pub const METRIC_NETWORK_RECEIVE: &str = "网络流入";
+/// 指标：网络流出。
+pub const METRIC_NETWORK_TRANSMIT: &str = "网络流出";
+/// 指标：磁盘容量。
+pub const METRIC_FILESYSTEM_STORAGE: &str = "磁盘容量";
+/// 指标：服务器宕机。
+pub const METRIC_DELAY: &str = "服务器宕机";
+/// 指标：磁盘 IO。
+pub const METRIC_DISK_IO: &str = "磁盘IO";
+/// 指标：TCP 连接数。
+pub const METRIC_TCP_NUM: &str = "TCP连接数";
