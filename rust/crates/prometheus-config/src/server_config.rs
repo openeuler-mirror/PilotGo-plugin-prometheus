@@ -16,3 +16,20 @@ pub struct PrometheusServer {
 /// 插件 HTTP 服务地址（原 `HttpServer`）。
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct HttpServer {
+    /// 形如 `0.0.0.0:8090`。
+    #[serde(default)]
+    pub addr: String,
+}
+
+/// MySQL 连接信息（原 `MysqlDBInfo`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct MysqlDBInfo {
+    #[serde(rename = "host", default)]
+    pub host_name: String,
+    #[serde(default)]
+    pub port: i32,
+    #[serde(rename = "user", default)]
+    pub user_name: String,
+    #[serde(default)]
+    pub password: String,
+    #[serde(rename = "database", default)]
