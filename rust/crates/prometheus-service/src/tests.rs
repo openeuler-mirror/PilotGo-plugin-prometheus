@@ -64,3 +64,24 @@ fn test_alert_keys_and_time() {
         monitor_metrics: METRIC_CPU.to_string(),
         alarm_threshold: "80".to_string(),
         forsearch: "15".to_string(),
+        severity: "严重".to_string(),
+        ..Default::default()
+    };
+    let yaml = test_data_join_to_yaml(&rule, "label-1");
+    assert_eq!(yaml.groups[0].rule_name, "test");
+    assert_eq!(yaml.groups[0].alert_rules.len(), 1);
+    assert!(get_db_alert_key(&prometheus_model::Alert::default()).contains("--"));
+    let resp = prometheus_model::AlertResponse::default();
+    assert!(get_alert_key(&resp).contains("--"));
+    assert_eq!(describe_alert_status("活跃"), "alert_end_time = ''");
+}
+
+#[test]
+fn test_runresult_processing() {
+    store().clear();
+    let res = CmdResult {
+        machine_uuid: "u1".to_string(),
+        machine_ip: "10.0.0.1".to_string(),
+        stdout: "安装成功".to_string(),
+        ..Default::default()
+    };
