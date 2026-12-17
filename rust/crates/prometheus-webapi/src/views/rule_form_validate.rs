@@ -20,3 +20,25 @@ pub fn check_threshold(value: &str) -> Result<(), String> {
     // parseInt 语义：提取整数部分后判断是否为整数数字。
     let int_part = trimmed
         .split('.')
+        .next()
+        .and_then(|s| s.parse::<i64>().ok());
+    if int_part.is_none() {
+        return Err(MSG_INPUT_NUMBER.to_string());
+    }
+    if parsed < 0.0 || parsed > 100.0 {
+        return Err(MSG_THRESHOLD_RANGE.to_string());
+    }
+    Ok(())
+}
+
+/// 校验时长（原 `checkDuration`）。
+pub fn check_duration(value: &str) -> Result<(), String> {
+    let parsed = match value.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => return Err(MSG_INPUT_NUMBER.to_string()),
+    };
+    if parsed.is_nan() {
+        return Err(MSG_INPUT_NUMBER.to_string());
+    }
+    if parsed < 0.0 {
+        return Err(MSG_DURATION_NEGATIVE.to_string());
