@@ -44,3 +44,26 @@ pub fn refresh_client_addrs(tcp_metrics: &mut TcpMetrics, client_addr: &str) {
     }
     tcp_metrics.clients_addr_map.insert(client_addr.to_string());
 }
+
+/// 聚合一条 BPF 事件到全局管理器（原 `AddProcTcp`）。
+pub fn add_proc_tcp(bpf: &BpfTcpMetrics) -> TcpMetrics {
+    let manager = global_proc_tcp_manager();
+    let client_addr = format!("{}:{}", int_to_ip(bpf.c_ip), bpf.c_port);
+
+    let mut base = TcpMetrics {
+        pid: bpf.pid,
+        s_ip: int_to_ip(bpf.s_ip),
+        s_port: bpf.s_port,
+        family: bpf.family,
+        role: role_name(bpf.role).to_string(),
+        comm: comm_to_string(&bpf.comm),
+        opt_family: bpf.opt_family,
+        opt_c_ip: bpf.opt_c_ip,
+        rx: bpf.rx,
+        tx: bpf.tx,
+        ..Default::default()
+    };
+    base.clients_addr_map.insert(client_addr.clone());
+
+    // 已存在该 pid：累加流量、更新地址并返回最新指标。
+    let existing = {
