@@ -265,3 +265,29 @@ pub fn panel_disk_write() -> ChartPanel {
     panel.query.sqls = vec![range_sql(
         "rate(node_disk_written_bytes_total{group=\"\",instance=\"{macIp}\"}[1m])",
         Some(15),
+        "写入",
+    )];
+    panel
+}
+
+/// 面板 15：TCP 连接情况。
+pub fn panel_tcp_status() -> ChartPanel {
+    ChartPanel {
+        x: 0,
+        y: 32,
+        w: 8,
+        h: 7,
+        id: "15".to_string(),
+        is_static: false,
+        display: true,
+        title: "TCP连接情况".to_string(),
+        query: ChartQuery {
+            chart_type: "line".to_string(),
+            range: true,
+            is_chart: true,
+            target: String::new(),
+            unit: String::new(),
+            float: 2,
+            min: Some(serde_json::json!(0)),
+            max: Some(serde_json::Value::Null),
+            sqls: vec![
