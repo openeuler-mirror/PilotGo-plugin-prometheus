@@ -67,3 +67,26 @@ pub struct GridLayout {
 }
 
 impl Default for GridLayout {
+    fn default() -> Self {
+        Self {
+            grid: GridConfig::default(),
+            layout: default_layout(),
+            layout_config: LayoutConfig::default(),
+            chart_count: 0,
+        }
+    }
+}
+
+impl GridLayout {
+    /// 尺寸变化后刷新指定图表（原 `SizeAutoChange`）。
+    pub fn size_auto_change(&mut self, i: usize) -> Option<usize> {
+        if i < self.chart_count {
+            Some(i)
+        } else {
+            None
+        }
+    }
+
+    /// 初始化所有图表大小（原 `onMounted` 中循环 resize）。
+    pub fn resize_all(&self) -> Vec<usize> {
+        (0..self.chart_count).collect()
