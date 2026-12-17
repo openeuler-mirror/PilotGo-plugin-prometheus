@@ -58,3 +58,22 @@ impl AdvanceSearchForm {
 
     /// 设置告警开始时间（原 `handleStart`）。
     pub fn handle_start(&mut self, start_ms: i64, end_ms: i64) {
+        self.alert_start = Self::time_range_to_json(start_ms, end_ms);
+    }
+
+    /// 设置告警结束时间（原 `handleEnd`）。
+    pub fn handle_end(&mut self, start_ms: i64, end_ms: i64) {
+        self.alert_end = Self::time_range_to_json(start_ms, end_ms);
+    }
+
+    /// 重置表单（原 `onReset`）。
+    pub fn reset(&mut self, alert_store: &AlertStore) {
+        self.ip.clear();
+        self.alert_name.clear();
+        self.handle_state.clear();
+        self.level.clear();
+        self.state.clear();
+        self.alert_start.clear();
+        self.alert_end.clear();
+        alert_store.reset();
+    }
