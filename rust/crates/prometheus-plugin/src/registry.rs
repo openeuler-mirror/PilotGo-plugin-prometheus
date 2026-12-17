@@ -74,3 +74,22 @@ impl ServiceRegistrar {
         self.options.permissions.len()
     }
 }
+
+/// 从服务端配置构造注册参数。
+pub fn registry_options_from_config(
+    cfg: &ServerConfig,
+    extentions: Vec<Extention>,
+    permissions: Vec<Permission>,
+) -> ServiceRegistryOptions {
+    ServiceRegistryOptions {
+        endpoints: cfg.etcd.endpoints.clone(),
+        service_addr: cfg.http_server.addr.clone(),
+        service_name: cfg.etcd.servive_name.clone(),
+        version: cfg.etcd.version.clone(),
+        menu_name: cfg.etcd.menu_name.clone(),
+        icon: cfg.etcd.icon.clone(),
+        dial_timeout: cfg.etcd.dial_timeout,
+        extentions,
+        permissions,
+    }
+}
