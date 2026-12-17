@@ -160,3 +160,30 @@ pub fn panel_disk_total() -> ChartPanel {
         title: "磁盘总空间".to_string(),
         query: ChartQuery {
             chart_type: "table".to_string(),
+            range: false,
+            is_chart: false,
+            interval: Some(5),
+            target: "more_query".to_string(),
+            sqls: vec![sql],
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 12：各分区可用空间（表格）。
+pub fn panel_disk_avail() -> ChartPanel {
+    let mut sql1 = range_sql(
+        "node_filesystem_avail_bytes {group=\"\",instance=\"{macIp}\",fstype=~\"ext4|xfs\"}",
+        None,
+        "",
+    );
+    sql1.start = None;
+    sql1.end = None;
+    sql1.series_name = None;
+    sql1.column_list = vec![
+        column("filesystem", "文件系统"),
+        column("zone", "分区"),
+        column("avail", "可用空间(GB)"),
+    ];
+    sql1.column_value = vec![
