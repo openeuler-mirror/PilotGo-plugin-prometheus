@@ -33,3 +33,20 @@ pub struct MysqlDBInfo {
     #[serde(default)]
     pub password: String,
     #[serde(rename = "database", default)]
+    pub data_base: String,
+}
+
+/// Etcd 注册信息（原 `Etcd`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Etcd {
+    #[serde(default)]
+    pub endpoints: Vec<String>,
+    #[serde(rename = "service_name", default)]
+    pub servive_name: String,
+    #[serde(default)]
+    pub version: String,
+    #[serde(rename = "dialTimeout", default)]
+    pub dial_timeout: i64,
+    #[serde(rename = "menu_name", default)]
+    pub menu_name: String,
+    #[serde(default)]
