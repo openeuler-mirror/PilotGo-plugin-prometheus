@@ -85,3 +85,24 @@ pub fn build_alert_where_clauses(
     }
     if start_range.is_complete() {
         clauses.push(format!(
+            "to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') >= '{}' AND to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') <= '{}'",
+            start_range.start, start_range.end
+        ));
+    }
+    if end_range.is_complete() {
+        clauses.push(format!(
+            "to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') >= '{}' AND to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') <= '{}'",
+            end_range.start, end_range.end
+        ));
+    }
+    clauses
+}
+
+/// 拼接 where 条件为 SQL。
+pub fn render_where(clauses: &[String]) -> String {
+    if clauses.is_empty() {
+        "1 = 1".to_string()
+    } else {
+        clauses.join(" AND ")
+    }
+}
