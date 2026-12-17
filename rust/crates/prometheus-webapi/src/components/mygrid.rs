@@ -112,3 +112,25 @@ pub fn default_layout() -> Vec<GridItem> {
         (0, 10, 2, 5, "12", false, None, true, None),
         (2, 10, 2, 5, "13", false, None, true, None),
         (4, 8, 2, 4, "14", false, None, true, None),
+        (6, 8, 2, 4, "15", false, None, true, None),
+        (8, 10, 2, 5, "16", false, None, true, None),
+        (10, 4, 2, 2, "17", false, None, false, None),
+        (0, 9, 2, 3, "18", false, None, false, None),
+        (2, 6, 2, 2, "19", false, None, false, None),
+    ];
+    for (x, y, w, h, id, static_item, title, is_chart, value) in defs {
+        items.push(GridItem {
+            x,
+            y,
+            w,
+            h,
+            i: id.to_string(),
+            static_item,
+            display: true,
+            title: title.map(|s| s.to_string()),
+            is_chart,
+            value: value.map(|s| s.to_string()),
+        });
+    }
+    items
+}
