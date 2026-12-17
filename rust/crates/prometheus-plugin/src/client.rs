@@ -20,3 +20,25 @@ pub struct Client {
     handlers: RwLock<Vec<String>>,
     tags_callback: Mutex<Option<Box<dyn Fn(Vec<String>) -> Vec<prometheus_common::Tag> + Send + Sync>>>,
 }
+
+impl Client {
+    /// 创建客户端（原 `client.NewClient(serviceName, registry)`）。
+    pub fn new(service_name: &str, registry_addr: &str) -> Self {
+        Self {
+            service_name: service_name.to_string(),
+            registry_addr: registry_addr.to_string(),
+            handlers: RwLock::new(Vec::new()),
+            tags_callback: Mutex::new(None),
+        }
+    }
+
+    /// 服务名。
+    pub fn service_name(&self) -> &str {
+        &self.service_name
+    }
+
+    /// 注册中心地址。
+    pub fn registry_addr(&self) -> &str {
+        &self.registry_addr
+    }
+
