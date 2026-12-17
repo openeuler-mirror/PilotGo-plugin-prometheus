@@ -19,3 +19,24 @@ pub struct TcpMetrics {
     pub role: String,
     pub comm: String,
     pub opt_family: u16,
+    pub opt_c_ip: u32,
+    pub rx: u64,
+    pub tx: u64,
+}
+
+/// 进程级指标快照（原 `ProcTcpMetrics`）。
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ProcTcpMetrics {
+    pub tcp_metrics: TcpMetrics,
+    /// 上次采样 RX 字节数。
+    pub rx_latest: u64,
+    /// 上次采样 TX 字节数。
+    pub tx_latest: u64,
+}
+
+/// 进程级流量速率（原 `ProcTcpFlow`）。
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ProcTcpFlow {
+    pub tcp_metrics: TcpMetrics,
+    /// byte/s
+    pub rx_flow: u64,
