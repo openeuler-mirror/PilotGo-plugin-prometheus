@@ -189,3 +189,26 @@ pub fn gauge_opt() -> Value {
                             {"offset": 0, "color": "#2988f1"},
                             {"offset": 1, "color": "#6bccff"}
                         ],
+                        "global": false
+                    }
+                }
+            },
+            "pointer": {"show": false, "itemStyle": {"color": "inherit"}},
+            "axisLine": {"show": true, "roundCap": true, "lineStyle": {"width": 10}},
+            "axisTick": {"show": false},
+            "splitLine": {"show": false},
+            "axisLabel": {"show": false},
+            "anchor": {"show": false},
+            "title": {"show": false},
+            "detail": {
+                "valueAnimation": true,
+                "offsetCenter": [0, 0],
+                "fontSize": 20,
+                "fontWeight": "bolder",
+                "formatter": "{value}",
+                "color": "#222"
+            },
+            "data": [{"value": 64.40}]
+        }]
+    })
+}
