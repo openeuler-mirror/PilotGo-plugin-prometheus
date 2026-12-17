@@ -164,3 +164,26 @@ impl MyEcharts {
     pub fn build_line_series(&self, line_arr: &[Value]) -> Vec<String> {
         let mut names = Vec::new();
         for (idx, line) in line_arr.iter().enumerate() {
+            let list = build_series_for_query(&self.props.query, idx, line);
+            for s in list {
+                names.push(s.name);
+            }
+        }
+        names
+    }
+
+    /// 计算当前 tooltip 宽度。
+    pub fn tip_width(&self) -> usize {
+        tooltip_width(self.series_count)
+    }
+
+    /// 解析过滤后的响应（原 `filterProm(res) && filterProm(res)` 的等价逻辑）。
+    pub fn parse_filtered_response(response: &Value) -> Value {
+        filter_prom(response)
+    }
+
+    /// 单表格单元格转换（转发到 `mycharts_value`）。
+    pub fn table_cell(item: &Value, value_expr: &str, value_type: &str) -> Value {
+        convert_table_cell(item, value_expr, value_type)
+    }
+}
