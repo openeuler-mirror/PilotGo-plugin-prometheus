@@ -60,3 +60,23 @@ pub fn merge_nonzero(dst: &mut Alert, patch: &Alert) {
         dst.handle_state = patch.handle_state.clone();
     }
 }
+
+/// 更新指定 (name, group, ip) 最新一条告警（原 `dao.UpdateAlert`）。
+///
+/// 原实现：`Order("id desc").Limit(1).Pluck("id")` 找到最新 id，
+/// 再以 `id = ? AND alert_name = ? AND group_id = ? AND ip = ?` 更新。
+pub fn update_alert(name_filter: &str, group_id: &str, ip_filter: &str, patch: &Alert) -> Result<()> {
+    let db = store();
+    let mut list = db.alerts.write().unwrap();
+    let latest_id = list
+        .iter()
+        .filter(|a| a.alert_name == name_filter && a.group_id == group_id && a.ip == ip_filter)
+        .map(|a| a.id)
+        .max();
+    if let Some(id) = latest_id {
+        if let Some(dst) = list.iter_mut().find(|a| a.id == id) {
+            merge_nonzero(dst, patch);
+        }
+    }
+    Ok(())
+}
