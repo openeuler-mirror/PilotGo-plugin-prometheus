@@ -213,3 +213,29 @@ pub fn panel_disk_avail() -> ChartPanel {
         display: true,
         title: "各分区可用空间".to_string(),
         query: ChartQuery {
+            chart_type: "table".to_string(),
+            range: false,
+            is_chart: false,
+            interval: Some(5),
+            target: "more_query".to_string(),
+            sqls: vec![sql1, sql2],
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 13：磁盘读取容量。
+pub fn panel_disk_read() -> ChartPanel {
+    ChartPanel {
+        x: 0,
+        y: 25,
+        w: 8,
+        h: 7,
+        id: "13".to_string(),
+        is_static: false,
+        display: true,
+        title: "磁盘读取容量".to_string(),
+        query: ChartQuery {
+            chart_type: "line".to_string(),
+            range: true,
