@@ -18,3 +18,23 @@ pub struct AdvanceSearchForm {
     #[serde(rename = "alertName", default)]
     pub alert_name: String,
     #[serde(rename = "handleState", default)]
+    pub handle_state: String,
+    #[serde(default)]
+    pub level: String,
+    #[serde(rename = "alertStart", default)]
+    pub alert_start: String,
+    #[serde(rename = "alertEnd", default)]
+    pub alert_end: String,
+    #[serde(default = "default_search")]
+    pub search: bool,
+}
+
+fn default_search() -> bool {
+    true
+}
+
+impl Default for AdvanceSearchForm {
+    fn default() -> Self {
+        Self {
+            ip: String::new(),
+            state: String::new(),
