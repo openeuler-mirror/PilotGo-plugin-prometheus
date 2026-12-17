@@ -20,3 +20,25 @@ use crate::runresult::{process_result, result_opt_stdout};
 fn test_alert_template_all_metrics() {
     let cpu = alert_template(METRIC_CPU, "80", "label");
     assert!(cpu.expression.contains("node_cpu_seconds_total"));
+    assert!(cpu.description.contains("80"));
+    let mem = alert_template(METRIC_MEMORY, "70", "label");
+    assert!(mem.expression.contains("node_memory_MemFree_bytes"));
+    let delay = alert_template(METRIC_DELAY, "0", "label");
+    assert_eq!(delay.expression, "up{group='label'} == 0");
+    let tcp = alert_template(METRIC_TCP_NUM, "1000", "label");
+    assert!(tcp.expression.contains("node_netstat_Tcp_CurrEstab"));
+    assert_eq!(alert_template("unknown", "1", "l").expression, "");
+}
+
+#[test]
+fn test_extentions_and_permissions() {
+    let exts = get_extentions();
+    assert_eq!(exts.len(), 5);
+    assert_eq!(exts[0].kind, ExtentionKind::Machine);
+    assert!(exts[0].url.contains("type=install"));
+    assert_eq!(exts[2].kind, ExtentionKind::Page);
+    assert_eq!(
+        permission_signatures(),
+        vec!["monitor_operate/button".to_string(), "monitor/menu".to_string()]
+    );
+}
