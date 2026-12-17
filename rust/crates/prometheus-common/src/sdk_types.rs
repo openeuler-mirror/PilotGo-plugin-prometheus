@@ -20,3 +20,25 @@ pub enum TagType {
 /// 机器标签（原 `common.Tag`）。
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Tag {
+    #[serde(rename = "uuid")]
+    pub uuid: String,
+    #[serde(rename = "type")]
+    pub tag_type: TagType,
+    #[serde(rename = "data")]
+    pub data: String,
+}
+
+impl Tag {
+    /// 构造监控标签（type=Ok, data=监控）。
+    pub fn monitoring(uuid: &str) -> Self {
+        Self {
+            uuid: uuid.to_string(),
+            tag_type: TagType::Ok,
+            data: "监控".to_string(),
+        }
+    }
+
+    /// 构造未监控标签（type=Error, data=""）。
+    pub fn not_monitoring(uuid: &str) -> Self {
+        Self {
+            uuid: uuid.to_string(),
