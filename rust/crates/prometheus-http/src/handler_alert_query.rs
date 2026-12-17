@@ -48,3 +48,27 @@ pub async fn query_search_alerts(Query(q): Query<AlertQuery>) -> Json<Value> {
 
     let paged = q.paged.clone().unwrap_or_default();
     let searching = search_args == "true";
+
+    if paged == "false" {
+        return query_response(
+            searching,
+            &name_filter,
+            &ip_filter,
+            &level_filter,
+            &state_filter,
+            &alert_status,
+            as_time,
+            ae_time,
+            &mut pq,
+            false,
+        );
+    }
+
+    query_response(
+        searching,
+        &name_filter,
+        &ip_filter,
+        &level_filter,
+        &state_filter,
+        &alert_status,
+        as_time,
