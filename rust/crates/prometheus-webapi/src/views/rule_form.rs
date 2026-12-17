@@ -20,3 +20,25 @@ pub struct RuleFormView {
     pub isLoading: bool,
     pub rule: Option<prometheus_model::rule::Rule>,
 }
+
+impl Default for RuleFormView {
+    fn default() -> Self {
+        Self {
+            form: WebConfigRule::form_default(),
+            is_update: false,
+            ips: Vec::new(),
+            metrics: Vec::new(),
+            levels: Vec::new(),
+            unit: "%".to_string(),
+            select_level_type: "select".to_string(),
+            show_level_input: false,
+            isLoading: false,
+            rule: None,
+        }
+    }
+}
+
+impl RuleFormView {
+    /// 创建表单页。
+    pub fn new() -> Self {
+        Self::default()
