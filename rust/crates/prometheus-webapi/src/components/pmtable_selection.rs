@@ -73,3 +73,28 @@ impl SelectionState {
     pub fn handle_check_change(
         &mut self,
         val: &str,
+        table_data: &[TableRow],
+        all_hosts: &[TableRow],
+    ) -> SelectEvent {
+        self.checked_count = 0;
+        self.checked_rows.clear();
+        match val {
+            "不选择" => {
+                self.reset_all();
+                SelectEvent {
+                    rows: Vec::new(),
+                    select_type: "不选择".to_string(),
+                }
+            }
+            "选择当前页" => {
+                self.is_check_current = true;
+                self.is_check_all = false;
+                self.checked_state = true;
+                for item in table_data {
+                    if !self.checked_current_rows.iter().any(|r| r.id == item.id) {
+                        self.checked_current_rows.push(item.clone());
+                    }
+                }
+                SelectEvent {
+                    rows: self.checked_current_rows.iter().map(|r| r.id).collect(),
+                    select_type: "当前页".to_string(),
