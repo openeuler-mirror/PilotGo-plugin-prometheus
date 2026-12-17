@@ -1,0 +1,17 @@
+//! 服务端启动编排（对应 `server/main.go`）。
+//!
+//! 顺序：
+//! 1. `config.Init()` 加载配置
+//! 2. `logger.Init(config.Config().Logopts)` 初始化日志
+//! 3. `prometheus.Init(config.Config().HttpServer.Addr)` 检查并初始化 prometheus
+//! 4. `db.MysqldbInit(config.Config().Mysql)` 初始化数据库
+//! 5. `service.PullAlert()` 拉取告警
+//! 6. 注册插件服务（扩展、权限）与客户端
+//! 7. `router.StartHttpServer()` 启动 HTTP 服务
+
+use prometheus_common::Result;
+use prometheus_plugin::{registry_options_from_config, Client, ServiceRegistrar};
+
+/// 启动服务端（默认配置路径 `./config.yml`）。
+pub async fn run_server_default() -> Result<()> {
+    run_server("./config.yml").await
