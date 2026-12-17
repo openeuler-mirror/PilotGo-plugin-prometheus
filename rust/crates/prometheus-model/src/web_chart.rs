@@ -122,3 +122,27 @@ impl ChartPanel {
 
 /// 折线图数据点（`{time, value: [time_text, item_value]}`）。
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct LineDataPoint {
+    pub time: i64,
+    pub value: [String; 2],
+}
+
+/// 图表 series（对应 ECharts line_opt.series 项）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct LineSeries {
+    #[serde(default)]
+    pub name: String,
+    #[serde(rename = "type", default)]
+    pub series_type: String,
+    #[serde(default)]
+    pub smooth: bool,
+    #[serde(rename = "showSymbol", default)]
+    pub show_symbol: bool,
+    #[serde(default)]
+    pub data: Vec<LineDataPoint>,
+}
+
+/// 主题色定义（对应 `e_colors`）。
+pub const E_COLORS: [&str; 8] = [
+    "#2988f1", "#f8b238", "#b477f7", "#00c69e", "#ff79c2", "#40b85b", "#e24d42", "#ba43a9",
+];
