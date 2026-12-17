@@ -77,3 +77,22 @@ impl WebConfigRule {
         crate::rule::Rule {
             id: self.id.unwrap_or(0),
             alert_name: self.alert_name.clone(),
+            custom_desc: self.desc.clone(),
+            monitor_metrics: self.metrics.clone(),
+            alarm_threshold: self.threshold_text(),
+            forsearch: self.duration_text(),
+            severity: self.severity.clone(),
+            alert_label: self.alert_label.clone(),
+            alert_targets: Vec::new(),
+        }
+    }
+}
+
+fn value_to_text(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => n.to_string(),
+        Value::Null => String::new(),
+        other => other.to_string(),
+    }
+}
