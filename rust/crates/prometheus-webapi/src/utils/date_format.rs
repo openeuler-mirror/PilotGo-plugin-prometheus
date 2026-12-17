@@ -38,3 +38,23 @@ pub fn parts_from_unix_seconds(secs: i64) -> DateParts {
         None => DateParts::default(),
     }
 }
+
+/// 当前时间字段。
+pub fn now_parts() -> DateParts {
+    parts_from_unix_seconds(Utc::now().timestamp())
+}
+
+/// 补零（原 `$addZero`）。
+pub fn add_zero(v: i32, size: usize) -> String {
+    let mut s = v.to_string();
+    while s.len() < size {
+        s = format!("0{}", s);
+    }
+    s
+}
+
+/// 格式化时间（原 `formatDate`）。
+pub fn format_date_parts(date: &DateParts, format_str: &str) -> String {
+    let arr_week = ["日", "一", "二", "三", "四", "五", "六"];
+    let w = (date.weekday as usize) % 7;
+    let mut s = format_str.to_string();
