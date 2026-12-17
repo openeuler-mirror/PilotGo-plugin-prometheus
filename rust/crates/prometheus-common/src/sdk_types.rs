@@ -42,3 +42,25 @@ impl Tag {
     pub fn not_monitoring(uuid: &str) -> Self {
         Self {
             uuid: uuid.to_string(),
+            tag_type: TagType::Error,
+            data: String::new(),
+        }
+    }
+}
+
+/// 远程命令执行结果（原 `common.CmdResult`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct CmdResult {
+    #[serde(rename = "machineUUID", default)]
+    pub machine_uuid: String,
+    #[serde(rename = "machineIP", default)]
+    pub machine_ip: String,
+    #[serde(rename = "stdout", default)]
+    pub stdout: String,
+    #[serde(rename = "stderr", default)]
+    pub stderr: String,
+    #[serde(rename = "exitCode", default)]
+    pub exit_code: i32,
+}
+
+/// 批量执行参数（原 `common.Batch`）。
