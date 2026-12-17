@@ -34,3 +34,21 @@ fn test_tools_and_role() {
 fn test_add_proc_tcp_and_flow() {
     init_proc_tcp_manager();
     let mut bpf = BpfTcpMetrics::sample(
+        42,
+        u32::from_ne_bytes([10, 0, 0, 1]),
+        u32::from_ne_bytes([10, 0, 0, 2]),
+        80,
+        1000,
+        2000,
+    );
+    bpf.role = 1;
+    let metrics = add_proc_tcp(&bpf);
+    assert_eq!(metrics.pid, 42);
+    assert_eq!(metrics.s_ip, "10.0.0.2");
+    assert_eq!(metrics.tx, 2000);
+
+    let second = add_proc_tcp(&bpf);
+    assert_eq!(second.tx, 4000);
+
+    let flow = compute_flow_for_pid(42).unwrap();
+    assert_eq!(flow.0, 4000);
