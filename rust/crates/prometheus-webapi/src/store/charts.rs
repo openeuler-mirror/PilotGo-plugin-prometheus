@@ -53,3 +53,21 @@ impl LayoutStore {
             .read()
             .map(|g| g.clone())
             .unwrap_or_default()
+    }
+
+    /// action initLayout：整表替换布局。
+    pub fn init_layout(&self, layout: Vec<ChartPanel>) {
+        if let Ok(mut guard) = self.layout_option.write() {
+            *guard = layout;
+        }
+    }
+
+    /// action addLayout：追加一个面板。
+    pub fn add_layout(&self, layout: ChartPanel) {
+        if let Ok(mut guard) = self.layout_option.write() {
+            guard.push(layout);
+        }
+    }
+
+    /// 统计启用显示的面板数量。
+    pub fn visible_count(&self) -> usize {
