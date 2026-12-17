@@ -38,3 +38,23 @@ pub struct WebConfigRule {
     pub desc: String,
     #[serde(flatten)]
     pub extra: serde_json::Map<String, Value>,
+}
+
+impl WebConfigRule {
+    /// 表单默认值（对应 `addRule.vue` 中 `reactive<ConfigRule>` 初始值）。
+    pub fn form_default() -> Self {
+        Self {
+            id: None,
+            metrics: String::new(),
+            ips: Some(Vec::new()),
+            batches: Vec::new(),
+            batches_str: String::new(),
+            alert_targets: Vec::new(),
+            alert_host_ids: None,
+            alert_label: String::new(),
+            alert_name: String::new(),
+            duration: Value::String("15".to_string()),
+            severity: String::new(),
+            input_severity: Some(String::new()),
+            threshold: Value::String(String::new()),
+            desc: String::new(),
