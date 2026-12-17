@@ -98,3 +98,28 @@ impl PmTable {
     pub fn build_query_params(&self) -> HashMap<String, Value> {
         let mut params = self.search_params.clone();
         params.insert("page".to_string(), Value::from(self.page.current_page));
+        params.insert("size".to_string(), Value::from(self.page.page_size));
+        params
+    }
+
+    /// 全量查询参数（原 `{ paged: "false", ...search_params }`）。
+    pub fn build_all_query_params(&self) -> HashMap<String, Value> {
+        let mut params = self.search_params.clone();
+        params.insert("paged".to_string(), Value::from("false"));
+        params
+    }
+
+    /// 实现分页表数据加载（原 `getTableData`）：更新 total / currentNum。
+    pub fn apply_page_response(&mut self, rows: Vec<Value>, total: i64) {
+        self.table_data = rows.iter().map(TableRow::from_value).collect();
+        self.current_num = self.table_data.len();
+        self.page.total = total;
+        self.loading = false;
+    }
+
+    /// 全部数据加载（原 `getAllData`）。
+    pub fn apply_all_data(&mut self, rows: Vec<Value>, total: i64) {
+        self.all_hosts = rows.iter().map(TableRow::from_value).collect();
+        self.page.total = total;
+    }
+
