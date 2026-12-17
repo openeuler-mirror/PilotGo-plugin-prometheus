@@ -61,3 +61,23 @@ impl ProcTcpManager {
     pub fn tracked_pids(&self) -> usize {
         self.proc_tcp_metrics_map
             .read()
+            .map(|m| m.len())
+            .unwrap_or(0)
+    }
+}
+
+/// 全局管理器单例（原 `var Global_ProcTcpManager *ProcTcpManager`）。
+///
+/// 为兼容 rustc 1.66，这里使用内部锁 + 泄漏的静态管理器实现等价全局访问，
+/// 返回 `&'static ProcTcpManager` 以便与 Go 侧指针语义保持一致。
+static GLOBAL_MANAGER: GlobalManagerHolder = GlobalManagerHolder {
+    inner: RwLock::new(None),
+};
+
+struct GlobalManagerHolder {
+    inner: RwLock<Option<&'static ProcTcpManager>>,
+}
+
+/// 初始化全局管理器（原 `InitProcTcpManger`）。
+pub fn init_proc_tcp_manager() {
+    let manager = Box::leak(Box::new(ProcTcpManager::new()));
