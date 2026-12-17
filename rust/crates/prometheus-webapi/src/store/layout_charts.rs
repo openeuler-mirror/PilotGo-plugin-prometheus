@@ -52,3 +52,30 @@ pub fn panel_load_average() -> ChartPanel {
             min: Some(serde_json::json!(0)),
             max: Some(serde_json::Value::Null),
             sqls: vec![
+                range_sql("node_load1{group=\"\",instance=\"{macIp}\"}", None, "1分钟"),
+                range_sql("node_load5{group=\"\",instance=\"{macIp}\"}", None, "5分钟"),
+                range_sql("node_load15{group=\"\",instance=\"{macIp}\"}", None, "15分钟"),
+            ],
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 9：内存信息（总内存/已用/可用）。
+pub fn panel_memory_info() -> ChartPanel {
+    ChartPanel {
+        x: 8,
+        y: 4,
+        w: 8,
+        h: 7,
+        id: "9".to_string(),
+        is_static: false,
+        display: true,
+        title: "内存信息".to_string(),
+        query: ChartQuery {
+            chart_type: "line".to_string(),
+            range: true,
+            is_chart: true,
+            target: "byte2GB_series".to_string(),
+            unit: "GiB".to_string(),
