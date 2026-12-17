@@ -36,3 +36,22 @@ impl ServiceRegistrar {
             options.endpoints
         );
         Self { options }
+    }
+
+    /// 执行注册并返回注册中心地址标识。
+    pub fn register(&self) -> Result<String, String> {
+        if self.options.service_name.is_empty() {
+            return Err("service_name is empty".to_string());
+        }
+        if self.options.service_addr.is_empty() {
+            return Err("service_addr is empty".to_string());
+        }
+        let registry_addr = self
+            .options
+            .endpoints
+            .first()
+            .cloned()
+            .unwrap_or_else(|| "127.0.0.1:2379".to_string());
+        tracing::info!(
+            "registered service `{}` v{} -> {} (menu={}, icon={}, dial_timeout={})",
+            self.options.service_name,
