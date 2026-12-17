@@ -42,3 +42,25 @@ impl RuleFormView {
     /// 创建表单页。
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// 编辑模式初始化（原 `onMounted` 中 `if (rowItem && props.isUpdate)`）。
+    pub fn init_for_update(&mut self, row: &WebConfigRule) {
+        self.is_update = true;
+        self.form.id = row.id;
+        self.form.ips = Some(
+            row.alert_targets
+                .iter()
+                .filter_map(|t| t.get("ip").and_then(|ip| ip.as_str()).map(|s| s.to_string()))
+                .collect(),
+        );
+        self.form.alert_targets = row.alert_targets.clone();
+        self.form.alert_name = row.alert_name.clone();
+        self.form.alert_label = row.alert_label.clone();
+        self.form.desc = row.desc.clone();
+        self.form.metrics = row.metrics.clone();
+        self.form.duration = row.duration.clone();
+        self.form.severity = row.severity.clone();
+        self.form.threshold = row.threshold.clone();
+    }
+
