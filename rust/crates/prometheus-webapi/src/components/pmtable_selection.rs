@@ -123,3 +123,28 @@ impl SelectionState {
     ) -> SelectEvent {
         if state {
             self.handle_check_change("选择所有", table_data, all_hosts)
+        } else {
+            self.handle_check_change("不选择", table_data, all_hosts)
+        }
+    }
+
+    /// 取消某行选择（原 `toggleRowSelection` 中过滤逻辑）。
+    pub fn toggle_row_selection(&mut self, row_id: i64, is_check: bool) {
+        if !is_check && self.is_check_all {
+            self.checked_rows.retain(|r| r.id != row_id);
+        }
+        if !is_check && self.is_check_current {
+            self.checked_current_rows.retain(|r| r.id != row_id);
+        }
+    }
+
+    /// 变更选中数量（原 `changeCheckedCount`）。
+    pub fn change_checked_count(&mut self, count: usize) {
+        if count > 0 {
+            self.checked_state = true;
+            self.checked_count = count;
+        } else {
+            self.checked_state = false;
+        }
+    }
+}
