@@ -32,3 +32,20 @@ pub enum Commands {
 }
 
 impl Cli {
+    /// 解析命令行参数。
+    pub fn parse_args() -> Self {
+        Cli::parse()
+    }
+}
+
+/// 解析并执行命令。
+pub async fn run_cli() {
+    let cli = Cli::parse_args();
+    let command = match &cli.command {
+        Some(c) => c,
+        None => &Commands::Server,
+    };
+    match command {
+        Commands::Server => {
+            if let Err(e) = crate::server::run_server(&cli.config).await {
+                tracing::error!("server exited with error: {}", e);
