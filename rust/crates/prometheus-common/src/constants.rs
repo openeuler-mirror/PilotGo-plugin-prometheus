@@ -33,3 +33,20 @@ pub const METRIC_DELAY: &str = "服务器宕机";
 pub const METRIC_DISK_IO: &str = "磁盘IO";
 /// 指标：TCP 连接数。
 pub const METRIC_TCP_NUM: &str = "TCP连接数";
+
+/// 规则默认级别。
+pub const DEFAULT_RULE_LEVELS: [&str; 4] = ["紧急", "严重", "中等严重", "警告"];
+/// 告警状态候选值（`GetMonitorMetricsAndAlertLevel` 返回）。
+pub const ALERT_STATES: [&str; 3] = ["活跃", "待处理", "已处理"];
+/// 默认监控指标列表（`GetMonitorMetricsAndAlertLevel` 返回）。
+pub const DEFAULT_METRICS: [&str; 7] = [
+    "cpu使用率",
+    "内存使用率",
+    "网络流入",
+    "网络流出",
+    "磁盘容量",
+    "服务器宕机",
+    "TCP连接数",
+];
+
+/// 命令类型：安装 node_exporter。
