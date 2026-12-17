@@ -90,3 +90,25 @@ impl GridLayout {
     /// 初始化所有图表大小（原 `onMounted` 中循环 resize）。
     pub fn resize_all(&self) -> Vec<usize> {
         (0..self.chart_count).collect()
+    }
+}
+
+/// 默认示例布局（原 `const layout = [...]`，共 20 项）。
+pub fn default_layout() -> Vec<GridItem> {
+    let mut items = Vec::new();
+    let defs: [(i32, i32, i32, i32, &str, bool, Option<&str>, bool, Option<&str>); 20] = [
+        (0, 0, 2, 2, "0", true, Some("static"), false, Some("1.2day")),
+        (2, 0, 2, 4, "1", false, Some("cpu"), false, None),
+        (4, 0, 2, 5, "2", false, None, false, Some("2.35GiB")),
+        (6, 0, 2, 3, "3", false, None, false, None),
+        (8, 0, 2, 3, "4", false, None, false, None),
+        (10, 0, 2, 3, "5", false, None, false, None),
+        (0, 5, 2, 5, "6", false, None, false, None),
+        (2, 5, 2, 5, "7", false, None, false, None),
+        (4, 5, 2, 5, "8", false, None, false, None),
+        (6, 4, 2, 4, "9", false, None, true, None),
+        (8, 4, 2, 4, "10", false, None, true, None),
+        (10, 4, 2, 4, "11", false, None, true, None),
+        (0, 10, 2, 5, "12", false, None, true, None),
+        (2, 10, 2, 5, "13", false, None, true, None),
+        (4, 8, 2, 4, "14", false, None, true, None),
