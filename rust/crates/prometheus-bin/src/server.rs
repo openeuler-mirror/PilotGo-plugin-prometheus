@@ -15,3 +15,20 @@ use prometheus_plugin::{registry_options_from_config, Client, ServiceRegistrar};
 /// 启动服务端（默认配置路径 `./config.yml`）。
 pub async fn run_server_default() -> Result<()> {
     run_server("./config.yml").await
+}
+
+/// 按指定配置路径启动服务端。
+pub async fn run_server(config_path: &str) -> Result<()> {
+    println!("hello prometheus");
+
+    if let Err(e) = prometheus_config::init_with_path(config_path) {
+        eprintln!("{}", e);
+        return Err(e);
+    }
+
+    let cfg = prometheus_config::config();
+    prometheus_common::logger::init_tracing(cfg.log_level());
+
+    if let Err(e) = prometheus_service::prometheus::prometheusinit::init(cfg.http_addr()) {
+        tracing::error!("check prometheus error: {}", e);
+        return Err(e);
