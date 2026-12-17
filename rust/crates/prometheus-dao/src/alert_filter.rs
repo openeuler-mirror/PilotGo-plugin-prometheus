@@ -44,3 +44,25 @@ impl AlertFilter {
         if !self.name.is_empty() && !contains_ignore_case(&a.alert_name, &self.name) {
             return false;
         }
+        if !self.ip.is_empty() && !contains_ignore_case(&a.ip, &self.ip) {
+            return false;
+        }
+        if !self.level.is_empty() && a.alert_level != self.level {
+            return false;
+        }
+        if include_state && !self.handle_state.is_empty() && a.handle_state != self.handle_state {
+            return false;
+        }
+        true
+    }
+
+    /// 时间区间过滤（原 `to_timestamp(alert_time, ...)` 比较）。
+    pub fn matches_time(&self, a: &Alert) -> Result<bool> {
+        if self.alert_start.is_complete() {
+            let start = unix_time_to_shanghai(&self.alert_start.start)?;
+            let end = unix_time_to_shanghai(&self.alert_start.end)?;
+            if a.alert_time < start || a.alert_time > end {
+                return Ok(false);
+            }
+        }
+        if self.alert_end.is_complete() {
