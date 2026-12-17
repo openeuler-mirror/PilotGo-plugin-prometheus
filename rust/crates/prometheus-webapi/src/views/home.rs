@@ -21,3 +21,26 @@ pub struct HomeView {
     pub end_time: i64,
     pub time_change: f64,
     pub layout: LayoutStore,
+    pub mac_store: MacStore,
+}
+
+impl Default for HomeView {
+    fn default() -> Self {
+        let now = chrono::Utc::now().timestamp();
+        Self {
+            mac_ip: String::new(),
+            mac_ips: Vec::new(),
+            date_range: Some(((now - 7200) * 1000, now * 1000)),
+            start_time: now - 60 * 60 * 2,
+            end_time: now,
+            time_change: 0.0,
+            layout: LayoutStore::new(),
+            mac_store: MacStore::new(),
+        }
+    }
+}
+
+impl HomeView {
+    /// 处理 targets 接口响应（原 `getPromRules().then(...)`）。
+    pub fn apply_prom_rules(&mut self, resp: &Value) {
+        let status = resp
