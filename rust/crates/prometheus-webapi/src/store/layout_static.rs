@@ -169,3 +169,27 @@ pub fn panel_cpu_usage() -> ChartPanel {
     }
 }
 
+/// 面板 5：CPU iowait。
+pub fn panel_cpu_iowait() -> ChartPanel {
+    let mut panel = panel_cpu_usage();
+    panel.x = 10;
+    panel.id = "5".to_string();
+    panel.title = "CPU iowait".to_string();
+    panel.query.sqls = vec![ChartSql {
+        sql: "avg(irate(node_cpu_seconds_total{group=\"\",instance=\"{macIp}\",mode=\"iowait\"}[5m])) * 100".to_string(),
+        ..Default::default()
+    }];
+    panel.query.color = gauge_colors("#965af2", "#cc8dfa");
+    panel
+}
+
+/// 面板 6：内存使用率。
+pub fn panel_memory_usage() -> ChartPanel {
+    let mut panel = panel_cpu_usage();
+    panel.x = 12;
+    panel.id = "6".to_string();
+    panel.title = "内存使用率".to_string();
+    panel.query.sqls = vec![ChartSql {
+        sql: "(1 - (node_memory_MemAvailable_bytes{group=\"\",instance=\"{macIp}\"} / (node_memory_MemTotal_bytes{group=\"\",instance=\"{macIp}\"})))* 100".to_string(),
+        ..Default::default()
+    }];
