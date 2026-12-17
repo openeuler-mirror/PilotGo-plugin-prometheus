@@ -133,3 +133,30 @@ pub fn panel_cpu_usage_line() -> ChartPanel {
 pub fn panel_disk_total() -> ChartPanel {
     let mut sql = range_sql(
         "node_filesystem_size_bytes{group=\"\",instance=\"{macIp}\",fstype=~\"ext4|xfs\"}/10^9",
+        None,
+        "",
+    );
+    sql.start = None;
+    sql.end = None;
+    sql.series_name = None;
+    sql.column_list = vec![
+        column("filesystem", "文件系统"),
+        column("zone", "分区"),
+        column("size", "空间大小(GB)"),
+    ];
+    sql.column_value = vec![
+        column_value("filesystem", "item.metric.fstype", ""),
+        column_value("zone", "item.metric.mountpoint", ""),
+        column_value("size", "item.value[1]", "float"),
+    ];
+    ChartPanel {
+        x: 0,
+        y: 18,
+        w: 8,
+        h: 7,
+        id: "11".to_string(),
+        is_static: false,
+        display: true,
+        title: "磁盘总空间".to_string(),
+        query: ChartQuery {
+            chart_type: "table".to_string(),
