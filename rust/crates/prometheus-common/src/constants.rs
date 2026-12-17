@@ -50,3 +50,20 @@ pub const DEFAULT_METRICS: [&str; 7] = [
 ];
 
 /// 命令类型：安装 node_exporter。
+pub const COMMAND_INSTALL_TYPE: &str = "install";
+/// 命令类型：卸载 node_exporter。
+pub const COMMAND_REMOVE_TYPE: &str = "uninstall";
+/// 安装命令文本。
+pub const COMMAND_INSTALL_CMD: &str = "yum install -y golang-github-prometheus-node_exporter && (echo '安装成功'; systemctl start node_exporter) || echo '安装失败'";
+/// 卸载命令文本。
+pub const COMMAND_REMOVE_CMD: &str = "yum remove -y golang-github-prometheus-node_exporter && echo '卸载成功' || echo '卸载失败'";
+/// 命令成功输出关键字。
+pub const RESULT_OK_MSG: [&str; 2] = ["安装成功", "卸载成功"];
+/// node_exporter 默认端口。
+pub const NODE_EXPORTER_PORT: &str = "9100";
+/// 规则分组名称。
+pub const RULE_GROUP_NAME: &str = "监控规则";
+/// 测试规则分组名称。
+pub const RULE_TEST_GROUP_NAME: &str = "test";
+/// 数据库重复键错误信息。
+pub const DUPLICATE_KEY_MSG: &str = "重复键违反唯一约束";
