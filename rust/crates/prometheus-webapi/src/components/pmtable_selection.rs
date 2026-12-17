@@ -98,3 +98,28 @@ impl SelectionState {
                 SelectEvent {
                     rows: self.checked_current_rows.iter().map(|r| r.id).collect(),
                     select_type: "当前页".to_string(),
+                }
+            }
+            _ => {
+                self.checked_current_rows = table_data.to_vec();
+                self.is_check_current = false;
+                self.is_check_all = true;
+                self.checked_state = true;
+                self.checked_rows = all_hosts.to_vec();
+                SelectEvent {
+                    rows: all_hosts.iter().map(|r| r.id).collect(),
+                    select_type: "全选".to_string(),
+                }
+            }
+        }
+    }
+
+    /// checkbox 状态变化（原 `handleCheckState`）。
+    pub fn handle_check_state(
+        &mut self,
+        state: bool,
+        table_data: &[TableRow],
+        all_hosts: &[TableRow],
+    ) -> SelectEvent {
+        if state {
+            self.handle_check_change("选择所有", table_data, all_hosts)
