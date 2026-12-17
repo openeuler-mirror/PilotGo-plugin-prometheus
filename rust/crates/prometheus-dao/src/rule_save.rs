@@ -30,3 +30,18 @@ pub fn dedup_targets(rule_id: i32, targets: &[RuleTarget], id_seed: &mut dyn FnM
             ip: t.ip.clone(),
             uuid: t.uuid.clone(),
         });
+    }
+    out
+}
+
+/// 新增规则及其机器列表（原 `dao.SaveRuleList`）。
+pub fn save_rule_list(item: &Rule) -> Result<()> {
+    let db = store();
+    let mut rules = db.rules.write().unwrap();
+    if rules.iter().any(|r| violates_unique(r, item)) {
+        return Err(AppError::biz(DUPLICATE_KEY_MSG));
+    }
+    let rule_id = db.next_rule_id();
+    let targets = {
+        let mut seed = || db.next_rule_target_id();
+        dedup_targets(rule_id, &item.alert_targets, &mut seed)
