@@ -141,3 +141,26 @@ impl MyEcharts {
                         &self.props.query.unit,
                         first,
                     );
+                    self.char_value = value;
+                }
+            }
+            "table" => {
+                if let Some(arr) = result.as_array() {
+                    let nested = crate::utils::chart_data::nested_array(arr);
+                    let rows: Vec<Value> = nested.iter().map(|v| Value::Array(v.clone())).collect();
+                    self.table_data = build_table_rows(&rows);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// 解析界面需要的单值。
+    pub fn value_text(&self) -> String {
+        self.char_value.clone()
+    }
+
+    /// 构建折线图 series 列表（原 `set_line_type` 核心）。
+    pub fn build_line_series(&self, line_arr: &[Value]) -> Vec<String> {
+        let mut names = Vec::new();
+        for (idx, line) in line_arr.iter().enumerate() {
