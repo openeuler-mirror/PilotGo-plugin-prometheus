@@ -96,3 +96,27 @@ fn query_response(
     searching: bool,
     name_filter: &str,
     ip_filter: &str,
+    level_filter: &str,
+    state_filter: &str,
+    alert_status: &str,
+    as_time: AlertTime,
+    ae_time: AlertTime,
+    pq: &mut PaginationQ,
+    do_paging: bool,
+) -> Json<Value> {
+    if searching {
+        match search_alerts(
+            name_filter,
+            ip_filter,
+            level_filter,
+            state_filter,
+            alert_status,
+            as_time,
+            ae_time,
+        ) {
+            Ok((data, total)) => finish(data, total as i64, pq, do_paging),
+            Err(e) => fail_json(&e.to_string()),
+        }
+    } else {
+        match query_alerts() {
+            Ok((data, total)) => finish(data, total as i64, pq, do_paging),
