@@ -73,3 +73,27 @@ pub fn panel_cpu_cores() -> ChartPanel {
 
 /// 面板 2：内存总量。
 pub fn panel_memory_total() -> ChartPanel {
+    ChartPanel {
+        x: 4,
+        y: 0,
+        w: 2,
+        h: 4,
+        id: "2".to_string(),
+        is_static: true,
+        display: true,
+        title: "内存总量".to_string(),
+        query: ChartQuery {
+            sqls: vec![ChartSql {
+                sql: "node_memory_MemTotal_bytes{group=\"\",instance=\"{macIp}\"}".to_string(),
+                ..Default::default()
+            }],
+            chart_type: "value".to_string(),
+            is_value: true,
+            interval: Some(5),
+            target: "byte2GB_series".to_string(),
+            unit: "GiB".to_string(),
+            float: 2,
+            ..Default::default()
+        },
+        value: None,
+    }
