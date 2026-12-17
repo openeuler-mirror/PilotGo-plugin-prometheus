@@ -67,3 +67,26 @@ impl HomeView {
                     .and_then(|i| i.as_str())
                     .map(|s| s.to_string())
             })
+            .collect();
+        if let Some(first) = self.mac_ips.first() {
+            self.mac_ip = first.clone();
+            self.mac_store.set_mac_ip(first);
+        }
+    }
+
+    /// IP 选择变化（原 `handleChangeIp`）。
+    pub fn handle_change_ip(&mut self, ip: &str) {
+        if !ip.is_empty() {
+            self.mac_ip = ip.to_string();
+            self.mac_store.set_mac_ip(ip);
+        }
+    }
+
+    /// 时间范围变化（原 `changeDate`）。
+    pub fn change_date(&mut self, value: Option<(i64, i64)>) {
+        self.time_change = 500.0;
+        match value {
+            Some((start_ms, end_ms)) => {
+                self.start_time = start_ms / 1000;
+                self.end_time = end_ms / 1000;
+            }
