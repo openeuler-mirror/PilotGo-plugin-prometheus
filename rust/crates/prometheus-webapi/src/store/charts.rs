@@ -71,3 +71,21 @@ impl LayoutStore {
 
     /// 统计启用显示的面板数量。
     pub fn visible_count(&self) -> usize {
+        self.layout_option()
+            .iter()
+            .filter(|p| p.display)
+            .count()
+    }
+
+    /// 查找指定 id 的面板。
+    pub fn find_panel(&self, id: &str) -> Option<ChartPanel> {
+        self.layout_option()
+            .into_iter()
+            .find(|p| p.id == id)
+    }
+}
+
+/// 全局默认 store（对应前端 Pinia 单例）。
+pub fn layout_store() -> LayoutStore {
+    LayoutStore::new()
+}
