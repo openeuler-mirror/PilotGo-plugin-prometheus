@@ -38,3 +38,23 @@ pub struct AlertAnnotations {
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 pub struct AlertResponse {
     #[serde(default)]
+    pub labels: AlertLabels,
+    #[serde(default)]
+    pub annotations: AlertAnnotations,
+    #[serde(default)]
+    pub state: String,
+    #[serde(rename = "activeAt", default)]
+    pub active_at: String,
+    #[serde(default)]
+    pub value: String,
+}
+
+impl AlertResponse {
+    /// 是否处于 firing 状态。
+    pub fn is_firing(&self) -> bool {
+        self.state == "firing"
+    }
+
+    /// 提取 instance 中冒号前的 IP。
+    pub fn instance_ip(&self) -> String {
+        self.labels
