@@ -38,3 +38,23 @@ fn test_alert_response_key() {
     assert!(resp.is_firing());
     assert_eq!(resp.instance_ip(), "10.0.0.2");
     assert_eq!(resp.alert_key(), "mem--g1--10.0.0.2");
+}
+
+#[test]
+fn test_alerts_response_firing_filter() {
+    let mut resp = AlertsResponse::default();
+    resp.status = "success".to_string();
+    resp.data.alerts.push(AlertResponse {
+        state: "firing".to_string(),
+        ..Default::default()
+    });
+    resp.data.alerts.push(AlertResponse {
+        state: "pending".to_string(),
+        ..Default::default()
+    });
+    assert!(resp.is_success());
+    assert_eq!(resp.firing_alerts().len(), 1);
+}
+
+#[test]
+fn test_alert_rule_yaml_roundtrip() {
