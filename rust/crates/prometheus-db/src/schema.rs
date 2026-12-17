@@ -1,0 +1,24 @@
+//! 表结构元信息与 AutoMigrate 语句。
+//!
+//! 对应四个模型结构体的 gorm 映射：
+//! - `PrometheusTarget` → 表 `prometheus_target`
+//! - `Rule`             → 表 `rule`
+//! - `RuleTarget`       → 表 `rule_target`（外键 rule_id，OnDelete CASCADE）
+//! - `Alert`            → 表 `alert`（联合唯一索引 idx_alerts）
+//!
+//! 注意 gorm NamingStrategy 设置了 `SingularTable: true`（见 db.go）。
+
+/// 表名：监控目标。
+pub const TABLE_PROMETHEUS_TARGET: &str = "prometheus_target";
+/// 表名：告警规则。
+pub const TABLE_RULE: &str = "rule";
+/// 表名：规则-机器关联。
+pub const TABLE_RULE_TARGET: &str = "rule_target";
+/// 表名：告警。
+pub const TABLE_ALERT: &str = "alert";
+
+/// 表列定义。
+#[derive(Debug, Clone)]
+pub struct ColumnDef {
+    pub name: &'static str,
+    pub sql_type: &'static str,
