@@ -61,3 +61,24 @@ pub struct PromMetric {
     pub mountpoint: String,
     #[serde(rename = "userName", default)]
     pub user_name: String,
+    #[serde(rename = "departmentName", default)]
+    pub department_name: String,
+    #[serde(flatten)]
+    pub extra: Value,
+}
+
+/// `/api/v1/targets` 的活跃目标。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ActiveTarget {
+    #[serde(default)]
+    pub labels: TargetLabels,
+    #[serde(default)]
+    pub scrape_pool: String,
+    #[serde(default)]
+    pub health: String,
+}
+
+/// 目标 labels。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TargetLabels {
+    #[serde(default)]
