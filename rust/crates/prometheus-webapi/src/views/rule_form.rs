@@ -64,3 +64,24 @@ impl RuleFormView {
         self.form.threshold = row.threshold.clone();
     }
 
+    /// 设置监控指标与级别选项（原 `getAllMetrics`）。
+    pub fn set_metrics_options(&mut self, metrics: Vec<String>, levels: Vec<String>) {
+        self.metrics = metrics;
+        self.levels = levels;
+    }
+
+    /// 设置主机列表（原 `getAllHost`）。
+    pub fn set_hosts(&mut self, hosts: Vec<WebHost>) {
+        self.ips = hosts;
+    }
+
+    /// 保存前校验（原 `saveTaskData`）：校验通过时若自定义级别则覆盖 severity。
+    pub fn prepare_submit(&mut self) -> Result<(), String> {
+        if self.show_level_input {
+            if let Some(level) = self.form.input_severity.clone() {
+                self.form.severity = level;
+            }
+        }
+        crate::views::rule_form_validate::validate_form_fields(
+            &self.form.alert_name,
+            &self.form.metrics,
