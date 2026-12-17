@@ -18,3 +18,23 @@ fn test_alert_serde_tags() {
     let json = serde_json::to_value(&alert).unwrap();
     assert_eq!(json["alertName"], "cpu high");
     assert_eq!(json["alertEndTime"], "");
+    assert!(alert.is_firing());
+    assert_eq!(alert.db_key(), "cpu high----10.0.0.1");
+}
+
+#[test]
+fn test_alert_response_key() {
+    let resp = AlertResponse {
+        labels: AlertLabels {
+            alert_name: "mem".to_string(),
+            group: "g1".to_string(),
+            instance: "10.0.0.2:9100".to_string(),
+            ..Default::default()
+        },
+        state: "firing".to_string(),
+        active_at: "2024-10-29T08:00:00.123456789Z".to_string(),
+        ..Default::default()
+    };
+    assert!(resp.is_firing());
+    assert_eq!(resp.instance_ip(), "10.0.0.2");
+    assert_eq!(resp.alert_key(), "mem--g1--10.0.0.2");
