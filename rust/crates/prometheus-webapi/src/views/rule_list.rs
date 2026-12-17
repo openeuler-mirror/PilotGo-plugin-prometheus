@@ -36,3 +36,22 @@ impl RuleListView {
     pub fn handle_update(&mut self, row: Rule) {
         self.title = "编辑告警规则".to_string();
         self.show_dialog = true;
+        self.is_update = true;
+        self.selected_edit_row = Some(row);
+    }
+
+    /// 关闭弹窗（原 `closeDialog`）。
+    pub fn close_dialog(&mut self) {
+        self.show_dialog = false;
+        self.title.clear();
+        self.selected_edit_row = None;
+        self.is_update = false;
+    }
+
+    /// 构造删除请求参数（原 `handleDelete`）。
+    pub fn build_delete_params(&self, row: &Rule) -> Option<serde_json::Value> {
+        if row.id == 0 {
+            return None;
+        }
+        Some(serde_json::json!({ "id": row.id }))
+    }
