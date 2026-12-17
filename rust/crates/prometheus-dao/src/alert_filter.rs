@@ -21,3 +21,26 @@ pub struct AlertFilter {
 
 impl AlertFilter {
     /// 构造过滤条件。
+    pub fn new(
+        name: &str,
+        ip: &str,
+        level: &str,
+        handle_state: &str,
+        alert_start: AlertTime,
+        alert_end: AlertTime,
+    ) -> Self {
+        Self {
+            name: name.to_string(),
+            ip: ip.to_string(),
+            level: level.to_string(),
+            handle_state: handle_state.to_string(),
+            alert_start,
+            alert_end,
+        }
+    }
+
+    /// 基础过滤（name LIKE / ip LIKE / level = / 可选 state =）。
+    pub fn matches_basic(&self, a: &Alert, include_state: bool) -> bool {
+        if !self.name.is_empty() && !contains_ignore_case(&a.alert_name, &self.name) {
+            return false;
+        }
