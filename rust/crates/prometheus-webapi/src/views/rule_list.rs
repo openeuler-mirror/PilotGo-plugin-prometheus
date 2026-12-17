@@ -74,3 +74,22 @@ impl RuleListView {
     }
 
     /// 设置规则级别选项（原 `getAllMetrics`）。
+    pub fn set_levels(&mut self, levels: Vec<String>) {
+        self.levels = levels;
+    }
+
+    /// 阈值展示文本（原表格列中按指标拼接单位）。
+    pub fn threshold_display(metrics: &str, threshold: &str) -> String {
+        match metrics {
+            "cpu使用率" | "内存使用率" | "磁盘容量" => format!("{}%", threshold),
+            "网络流入" | "网络流出" => format!("{}KB", threshold),
+            "TCP连接数" => format!("{}个", threshold),
+            _ => threshold.to_string(),
+        }
+    }
+
+    /// 持续触发时间显示（原 `row.duration + "s"`）。
+    pub fn duration_display(duration: &str) -> String {
+        format!("{}s", duration)
+    }
+}
