@@ -38,3 +38,23 @@ impl Default for AdvanceSearchForm {
         Self {
             ip: String::new(),
             state: String::new(),
+            alert_name: String::new(),
+            handle_state: String::new(),
+            level: String::new(),
+            alert_start: String::new(),
+            alert_end: String::new(),
+            search: true,
+        }
+    }
+}
+
+impl AdvanceSearchForm {
+    /// 处理时间范围变化（原 `handleStart` / `handleEnd`）。
+    ///
+    /// 返回 `{"start":"<millis>","end":"<millis>"}`。
+    pub fn time_range_to_json(start_ms: i64, end_ms: i64) -> String {
+        format!("{{\"start\":\"{}\",\"end\":\"{}\"}}", start_ms, end_ms)
+    }
+
+    /// 设置告警开始时间（原 `handleStart`）。
+    pub fn handle_start(&mut self, start_ms: i64, end_ms: i64) {
