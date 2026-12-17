@@ -33,3 +33,20 @@ pub fn search_rules(search_args: &str, query_str: &PaginationQ) -> Result<(Vec<R
     let rules = db.rules.read().unwrap();
     let mut items: Vec<Rule> = rules
         .iter()
+        .filter(|r| r.severity == search_args)
+        .cloned()
+        .collect();
+    items.sort_by(|a, b| b.id.cmp(&a.id));
+    let total = items.len() as i64;
+    let mut page = paginate(&items, query_str.page, query_str.page_size);
+    normalize_targets(&mut page);
+    Ok((page, total))
+}
+
+/// 查询全部规则（id 倒序，预加载 alert_targets）（原 `dao.QueryRules`）。
+pub fn query_rules() -> Result<Vec<Rule>> {
+    let db = store();
+    let rules = db.rules.read().unwrap();
+    let mut items: Vec<Rule> = rules.clone();
+    items.sort_by(|a, b| b.id.cmp(&a.id));
+    normalize_targets(&mut items);
