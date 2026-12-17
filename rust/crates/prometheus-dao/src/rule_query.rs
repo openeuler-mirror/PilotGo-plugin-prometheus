@@ -50,3 +50,20 @@ pub fn query_rules() -> Result<Vec<Rule>> {
     let mut items: Vec<Rule> = rules.clone();
     items.sort_by(|a, b| b.id.cmp(&a.id));
     normalize_targets(&mut items);
+    Ok(items)
+}
+
+/// 查询除指定 id 外的规则（原 `dao.QueryRulesNotIncludedId`）。
+pub fn query_rules_not_included_id(record_id: &str) -> Result<Vec<Rule>> {
+    let db = store();
+    let rules = db.rules.read().unwrap();
+    let exclude = record_id.parse::<i32>().ok();
+    let mut items: Vec<Rule> = rules
+        .iter()
+        .filter(|r| Some(r.id) != exclude)
+        .cloned()
+        .collect();
+    items.sort_by(|a, b| b.id.cmp(&a.id));
+    normalize_targets(&mut items);
+    Ok(items)
+}
