@@ -61,3 +61,24 @@ pub async fn tcp_net_flow(mut stop_ch: watch::Receiver<bool>) {
             }
             _ = ticker.tick() => {
                 let pids: Vec<u32> = match global_proc_tcp_manager().proc_tcp_metrics_map.read() {
+                    Ok(m) => m.keys().copied().collect(),
+                    Err(_) => Vec::new(),
+                };
+                for pid in pids {
+                    if let Some((tx, rx)) = compute_flow_for_pid(pid) {
+                        log_flow_line(pid, tx, rx);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// 打印一行流量日志（对应 Go 中的 `fmt.Printf` 彩色输出）。
+fn log_flow_line(pid: u32, tx_flow: u64, rx_flow: u64) {
+    let manager = global_proc_tcp_manager();
+    let (comm, role, clients, s_ip, s_port) = match manager.proc_tcp_metrics_map.read() {
+        Ok(m) => match m.get(&pid) {
+            Some(pm) => (
+                pm.tcp_metrics.comm.clone(),
+                pm.tcp_metrics.role.clone(),
