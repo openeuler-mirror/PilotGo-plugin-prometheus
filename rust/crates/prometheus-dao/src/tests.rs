@@ -46,3 +46,27 @@ fn test_alert_dao_flow() {
     assert_eq!(all[0].id, 2);
 
     let filter = AlertFilter::new("", "", "", "", AlertTime::default(), AlertTime::default());
+    let (firing, _) = search_alerts_firing(&filter).unwrap();
+    assert_eq!(firing.len(), 1);
+    let (completed, _) = search_alerts_completed(&filter).unwrap();
+    assert_eq!(completed.len(), 1);
+
+    update_handle_state(1, &Alert {
+        handle_state: "已确认".to_string(),
+        ..Default::default()
+    })
+    .unwrap();
+    let (levels, _) = (get_alert_level().unwrap(), ());
+    assert_eq!(levels.len(), 2);
+
+    update_alert("cpu", "g1", "10.0.0.1", &Alert {
+        alert_end_time: "2024-10-29 11:00:00".to_string(),
+        ..Default::default()
+    })
+    .unwrap();
+    let (_, wait_total) = search_alerts_wait_process(&AlertFilter::default()).unwrap();
+    assert!(wait_total >= 0);
+}
+
+#[test]
+fn test_rule_dao_flow() {
