@@ -17,3 +17,22 @@ pub struct AlertListView {
     pub dialog_visible: bool,
     pub levels: Vec<String>,
     pub states: Vec<String>,
+}
+
+impl AlertListView {
+    /// 创建页面状态。
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// 处理勾选（原 `handleSelect`）。
+    pub fn handle_select(&mut self, rows: &[WebAlert]) {
+        self.unable_confirm.clear();
+        self.unable_finish.clear();
+        self.checked_ids.clear();
+        for item in rows {
+            self.checked_ids.push(item.id);
+            if item.blocks_finish() {
+                self.unable_finish.push(item.clone());
+            }
+            if item.blocks_confirm() {
