@@ -49,3 +49,19 @@ pub async fn run_cli() {
         Commands::Server => {
             if let Err(e) = crate::server::run_server(&cli.config).await {
                 tracing::error!("server exited with error: {}", e);
+                std::process::exit(-1);
+            }
+        }
+        Commands::Agent => {
+            if let Err(e) = crate::agent::run_agent().await {
+                tracing::error!("agent exited with error: {}", e);
+                std::process::exit(-1);
+            }
+        }
+        Commands::InitScript { http_addr } => {
+            let rendered = prometheus_script::render_configs(&prometheus_script::RenderConfig::new(http_addr));
+            println!("{}", rendered.prometheus_yml);
+            println!("{}", rendered.rules_yaml);
+        }
+    }
+}
