@@ -77,3 +77,22 @@ pub fn format_date_parts(date: &DateParts, format_str: &str) -> String {
     s = s.replace("ii", &add_zero(date.minutes as i32, 2));
     s = s.replace("II", &add_zero(date.minutes as i32, 2));
     s = s.replace('i', &date.minutes.to_string());
+    s = s.replace('I', &date.minutes.to_string());
+    s = s.replace("ss", &add_zero(date.seconds as i32, 2));
+    s = s.replace("SS", &add_zero(date.seconds as i32, 2));
+    s = s.replace('s', &date.seconds.to_string());
+    s = s.replace('S', &date.seconds.to_string());
+    s = s.replace('w', &date.weekday.to_string());
+    s = s.replace('W', arr_week[w]);
+    s
+}
+
+/// 以 Unix 秒时间戳按格式串输出。
+pub fn format_date(unix_seconds: i64, format_str: &str) -> String {
+    format_date_parts(&parts_from_unix_seconds(unix_seconds), format_str)
+}
+
+/// 返回当前时间字符串（辅助与后端时间对照）。
+pub fn current_time_text() -> String {
+    now_shanghai_string()
+}
