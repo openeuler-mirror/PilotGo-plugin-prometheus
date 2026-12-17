@@ -35,3 +35,21 @@ pub struct LayoutStore {
 
 impl Default for LayoutStore {
     fn default() -> Self {
+        Self {
+            layout_option: Arc::new(RwLock::new(default_layout())),
+        }
+    }
+}
+
+impl LayoutStore {
+    /// 创建 store（含默认布局）。
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// 读取全部面板。
+    pub fn layout_option(&self) -> Vec<ChartPanel> {
+        self.layout_option
+            .read()
+            .map(|g| g.clone())
+            .unwrap_or_default()
