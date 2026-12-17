@@ -19,3 +19,24 @@ pub fn get_db_alert_key(alert_item: &Alert) -> String {
 }
 
 /// 远端告警 key：`name--group--ip`（原 `getAlertKey`）。
+pub fn get_alert_key(alert_item: &AlertResponse) -> String {
+    alert_item.alert_key()
+}
+
+/// UTC RFC3339 时间转上海时间字符串（原 `utcTimeToAsia`）。
+pub fn utc_time_to_asia(utc_time_text: &str) -> Result<String> {
+    rfc3339_to_shanghai(utc_time_text)
+}
+
+/// 以数据库旧告警为基准同步（启动阶段，原 `processAlerts(alertDao, prevAlerts)`）。
+pub fn process_alerts_db(old: Vec<Alert>, new: &[AlertResponse]) -> Result<()> {
+    let mut old_map: HashMap<String, Alert> = HashMap::new();
+    for item in old {
+        old_map.insert(get_db_alert_key(&item), item);
+    }
+    sync_alerts(old_map, new)
+}
+
+/// 以上一次远端告警为基准同步（轮询阶段，原 `processAlerts(prevAlerts, alertList)`）。
+pub fn process_alerts_remote(old: &[AlertResponse], new: &[AlertResponse]) -> Result<()> {
+    let mut old_map: HashMap<String, Alert> = HashMap::new();
