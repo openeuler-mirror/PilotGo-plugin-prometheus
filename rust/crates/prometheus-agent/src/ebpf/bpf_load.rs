@@ -46,3 +46,27 @@ impl BpfObjects {
             return Ok(());
         }
         tracing::info!(
+            "closed bpf objects: {} programs, {} maps",
+            self.programs.len(),
+            self.maps.len()
+        );
+        Ok(())
+    }
+}
+
+/// 加载 BPF 规格（原 `loadBpf`）。
+pub fn load_bpf() -> Result<BpfSpecs> {
+    let specs = bpf_specs();
+    if specs.programs.is_empty() {
+        return Err(AppError::biz("can't load bpf: empty spec"));
+    }
+    Ok(specs)
+}
+
+/// 加载 BPF 对象（原 `loadBpfObjects`）。
+pub fn load_bpf_objects() -> Result<BpfObjects> {
+    let _spec = load_bpf()?;
+    Ok(BpfObjects::new())
+}
+
+/// 聚合关闭多个可关闭项（原 `_BpfClose`）。
