@@ -69,3 +69,26 @@ pub fn tables() -> Vec<TableDef> {
                 "custom_desc",
                 "monitor_metrics",
                 "alarm_threshold",
+                "forsearch",
+                "severity",
+            ],
+        },
+        TableDef {
+            name: TABLE_RULE_TARGET,
+            columns: vec![
+                ColumnDef { name: "id", sql_type: "bigint", nullable: false, primary_key: true, auto_increment: true },
+                ColumnDef { name: "rule_id", sql_type: "bigint", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "ip", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "uuid", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
+            ],
+            unique_index: Some("idx_rule_ip"),
+            unique_columns: vec!["rule_id", "ip", "uuid"],
+        },
+        TableDef {
+            name: TABLE_ALERT,
+            columns: vec![
+                ColumnDef { name: "id", sql_type: "bigint", nullable: false, primary_key: true, auto_increment: true },
+                ColumnDef { name: "alert_name", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "group_id", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "ip", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "alert_level", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
