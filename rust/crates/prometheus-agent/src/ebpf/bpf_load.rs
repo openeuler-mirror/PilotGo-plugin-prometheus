@@ -116,3 +116,26 @@ pub trait EbpfLoader: Send {
 
     /// 轮询下一条事件；`Ok(None)` 表示暂无事件。
     fn poll_event(&mut self) -> Result<Option<BpfTcpMetrics>>;
+
+    /// 关闭 loader（对应 `defer objList.Close()` 与 `rd.Close()`）。
+    fn close(&mut self);
+}
+
+impl EbpfLoader for StubEbpfLoader {
+    fn remove_memlock(&self) -> Result<()> {
+        tracing::info!("stub: skip rlimit.RemoveMemlock (attach aya loader for real eBPF)");
+        Ok(())
+    }
+
+    fn poll_event(&mut self) -> Result<Option<BpfTcpMetrics>> {
+        if self.closed.load(Ordering::SeqCst) {
+            return Ok(None);
+        }
+        Ok(None)
+    }
+
+    fn close(&mut self) {
+        self.closed.store(true, Ordering::SeqCst);
+        let _ = self.objects.close();
+    }
+}
