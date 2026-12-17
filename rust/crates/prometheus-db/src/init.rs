@@ -34,3 +34,21 @@ pub fn mysql_init(
     ip_filter: &str,
     username: &str,
     user_pass: &str,
+    dbname: &str,
+    host_port: i32,
+) -> Result<MysqlManager> {
+    let shared: Arc<Store> = store().clone();
+    let manager = MysqlManager::new(
+        ip_filter, host_port, username, user_pass, dbname, shared,
+    );
+    let url = manager.build_url();
+    MysqlManager::store_global_url(&url);
+    tracing::info!(
+        "mysql initialized: {}@{}:{}/{} (in-memory store, pool idle={}, open={})",
+        username,
+        ip_filter,
+        host_port,
+        dbname,
+        manager.max_idle_conns,
+        manager.max_open_conns
+    );
