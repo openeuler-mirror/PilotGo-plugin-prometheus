@@ -82,3 +82,24 @@ pub fn sync_alerts(old_map: HashMap<String, Alert>, new: &[AlertResponse]) -> Re
                 e
             );
         }
+    }
+
+    for num in new_map.values() {
+        let alert_time = utc_time_to_asia(&num.active_at)?;
+        let alert = Alert {
+            alert_name: num.labels.alert_name.clone(),
+            group_id: num.labels.group.clone(),
+            ip: num.instance_ip(),
+            alert_level: num.labels.severity.clone(),
+            summary: num.annotations.summary.clone(),
+            metric: num.labels.metric.clone(),
+            description: num.annotations.description.clone(),
+            alert_time,
+            ..Default::default()
+        };
+        if let Err(e) = save_alert_list(&alert) {
+            tracing::error!("保存失败：{}", e);
+        }
+    }
+    Ok(())
+}
