@@ -73,3 +73,28 @@ pub struct PmTable {
     pub key_word: String,
     pub current_num: usize,
     pub search_params: HashMap<String, Value>,
+    pub selection: SelectionState,
+}
+
+impl Default for PmTable {
+    fn default() -> Self {
+        Self {
+            show_check: true,
+            show_search: true,
+            loading: false,
+            table_data: Vec::new(),
+            all_hosts: Vec::new(),
+            page: PageState::default(),
+            key_word: String::new(),
+            current_num: 0,
+            search_params: HashMap::new(),
+            selection: SelectionState::default(),
+        }
+    }
+}
+
+impl PmTable {
+    /// 搜索参数变体（原 `props.getData({ page, size, ...search_params })`）。
+    pub fn build_query_params(&self) -> HashMap<String, Value> {
+        let mut params = self.search_params.clone();
+        params.insert("page".to_string(), Value::from(self.page.current_page));
