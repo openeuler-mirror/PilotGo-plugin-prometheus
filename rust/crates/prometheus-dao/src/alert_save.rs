@@ -19,3 +19,24 @@ pub fn query_complete_alerts() -> Result<Vec<Alert>> {
     let db = store();
     let list = db.alerts.read().unwrap();
     Ok(list.iter().filter(|a| a.alert_end_time.is_empty()).cloned().collect())
+}
+
+/// 将补丁字段合并进目标告警（模拟 gorm `Updates` 只更新非零值）。
+pub fn merge_nonzero(dst: &mut Alert, patch: &Alert) {
+    if !patch.alert_name.is_empty() {
+        dst.alert_name = patch.alert_name.clone();
+    }
+    if !patch.group_id.is_empty() {
+        dst.group_id = patch.group_id.clone();
+    }
+    if !patch.ip.is_empty() {
+        dst.ip = patch.ip.clone();
+    }
+    if !patch.alert_level.is_empty() {
+        dst.alert_level = patch.alert_level.clone();
+    }
+    if !patch.summary.is_empty() {
+        dst.summary = patch.summary.clone();
+    }
+    if !patch.metric.is_empty() {
+        dst.metric = patch.metric.clone();
