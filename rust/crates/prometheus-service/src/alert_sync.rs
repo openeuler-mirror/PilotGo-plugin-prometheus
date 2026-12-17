@@ -61,3 +61,24 @@ pub fn sync_alerts(old_map: HashMap<String, Alert>, new: &[AlertResponse]) -> Re
 
     for (item_key, prev_alert) in old_map.iter() {
         if new_map.contains_key(item_key) {
+            new_map.remove(item_key);
+            continue;
+        }
+        let end_time = now_shanghai_string();
+        if let Err(e) = update_alert(
+            &prev_alert.alert_name,
+            &prev_alert.group_id,
+            &prev_alert.ip,
+            &Alert {
+                alert_end_time: end_time,
+                ..Default::default()
+            },
+        ) {
+            tracing::error!(
+                "Error update alert end time for alertname={},group={},ip={} :{}",
+                prev_alert.alert_name,
+                prev_alert.group_id,
+                prev_alert.ip,
+                e
+            );
+        }
