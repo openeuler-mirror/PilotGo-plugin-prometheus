@@ -45,3 +45,18 @@ pub fn save_rule_list(item: &Rule) -> Result<()> {
     let targets = {
         let mut seed = || db.next_rule_target_id();
         dedup_targets(rule_id, &item.alert_targets, &mut seed)
+    };
+    let res = Rule {
+        id: rule_id,
+        alert_name: item.alert_name.clone(),
+        custom_desc: item.custom_desc.clone(),
+        monitor_metrics: item.monitor_metrics.clone(),
+        alarm_threshold: item.alarm_threshold.clone(),
+        forsearch: item.forsearch.clone(),
+        severity: item.severity.clone(),
+        alert_label: item.alert_label.clone(),
+        alert_targets: targets,
+    };
+    rules.push(res);
+    Ok(())
+}
