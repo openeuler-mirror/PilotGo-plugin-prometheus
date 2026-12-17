@@ -64,3 +64,24 @@ pub fn bpf_program_names() -> Vec<&'static str> {
         PROG_TCP_V4_DESTROY_SOCK,
     ]
 }
+
+/// 返回全部 map 名。
+pub fn bpf_map_names() -> Vec<&'static str> {
+    vec![MAP_TCP_LINK_MAP, MAP_TCP_OUTPUT]
+}
+
+/// 构造程序/映射规格。
+pub fn bpf_specs() -> BpfSpecs {
+    BpfSpecs {
+        programs: bpf_program_names()
+            .into_iter()
+            .map(|name| ProgramSpec {
+                name,
+                attached: false,
+            })
+            .collect(),
+        maps: vec![
+            MapSpec {
+                name: MAP_TCP_LINK_MAP,
+                map_type: "hash",
+            },
