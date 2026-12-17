@@ -72,3 +72,27 @@ pub async fn query_search_alerts(Query(q): Query<AlertQuery>) -> Json<Value> {
         &state_filter,
         &alert_status,
         as_time,
+        ae_time,
+        &mut pq,
+        true,
+    )
+}
+
+fn clean_json<T: serde::Serialize>(v: T) -> Json<Value> {
+    Json(serde_json::to_value(v).unwrap_or(Value::Null))
+}
+
+fn fail_json(msg: &str) -> Json<Value> {
+    Json(serde_json::to_value(ApiResponse::fail(msg)).unwrap_or(Value::Null))
+}
+
+fn page_json<T: serde::Serialize>(data: T, total: i64, page: i32, page_size: i32) -> Json<Value> {
+    let resp = PaginatedResponse::new(to_value(&data), total, page, page_size);
+    clean_json(resp)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn query_response(
+    searching: bool,
+    name_filter: &str,
+    ip_filter: &str,
