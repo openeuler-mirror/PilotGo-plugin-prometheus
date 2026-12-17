@@ -44,3 +44,26 @@ pub struct LayoutConfig {
     pub dialog_visible: bool,
 }
 
+impl Default for LayoutConfig {
+    fn default() -> Self {
+        Self {
+            height: 330,
+            dialog_visible: false,
+        }
+    }
+}
+
+/// 布局高度常量（原 `layoutHeight = 130`）。
+pub const LAYOUT_HEIGHT: i32 = 130;
+
+/// 网格组件状态。
+#[derive(Debug, Clone)]
+pub struct GridLayout {
+    pub grid: GridConfig,
+    pub layout: Vec<GridItem>,
+    pub layout_config: LayoutConfig,
+    /// 已注册图表组件数量（对应 `chart` ref 数组）。
+    pub chart_count: usize,
+}
+
+impl Default for GridLayout {
