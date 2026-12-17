@@ -92,3 +92,26 @@ pub fn tables() -> Vec<TableDef> {
                 ColumnDef { name: "group_id", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
                 ColumnDef { name: "ip", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
                 ColumnDef { name: "alert_level", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "summary", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "metric", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "description", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "alert_time", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "alert_end_time", sql_type: "varchar(100)", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "confirm_time", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "complete_time", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "handle_state", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+            ],
+            unique_index: Some("idx_alerts"),
+            unique_columns: vec!["alert_name", "group_id", "ip", "alert_end_time"],
+        },
+    ]
+}
+
+/// 依据 TableDef 渲染 `CREATE TABLE` 语句。
+pub fn create_table_sql(def: &TableDef) -> String {
+    let mut cols = Vec::new();
+    for c in &def.columns {
+        let mut line = format!("  {} {}", c.name, c.sql_type);
+        if c.nullable {
+            line.push_str(" NULL");
+        } else {
