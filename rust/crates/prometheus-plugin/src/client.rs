@@ -63,3 +63,24 @@ impl Client {
     ) {
         let mut guard = self.tags_callback.lock().unwrap();
         *guard = Some(callback);
+    }
+
+    /// 调用已注册的 tag 回调。
+    pub fn collect_tags(&self, uuids: Vec<String>) -> Vec<prometheus_common::Tag> {
+        let guard = self.tags_callback.lock().unwrap();
+        match guard.as_ref() {
+            Some(cb) => cb(uuids),
+            None => Vec::new(),
+        }
+    }
+
+    /// 异步下发批量命令（原 `plugin.Client.RunCommandAsync`）。
+    ///
+    /// 桩实现：立即生成模拟结果并触发回调。
+    pub fn run_command_async(
+        &self,
+        batch: &Batch,
+        command: &str,
+        callback: CommandCallback,
+    ) -> Result<()> {
+        validate_batch(batch).map_err(prometheus_common::AppError::biz)?;
