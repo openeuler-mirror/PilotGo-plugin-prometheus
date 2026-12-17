@@ -239,3 +239,29 @@ pub fn panel_disk_read() -> ChartPanel {
         query: ChartQuery {
             chart_type: "line".to_string(),
             range: true,
+            is_chart: true,
+            target: "byte2KB_series".to_string(),
+            unit: "kB/s".to_string(),
+            float: 2,
+            min: Some(serde_json::json!(0)),
+            max: Some(serde_json::Value::Null),
+            sqls: vec![range_sql(
+                "rate(node_disk_read_bytes_total{group=\"\",instance=\"{macIp}\"}[1m])",
+                Some(15),
+                "读取",
+            )],
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 14：磁盘写入容量。
+pub fn panel_disk_write() -> ChartPanel {
+    let mut panel = panel_disk_read();
+    panel.x = 8;
+    panel.id = "14".to_string();
+    panel.title = "磁盘写入容量".to_string();
+    panel.query.sqls = vec![range_sql(
+        "rate(node_disk_written_bytes_total{group=\"\",instance=\"{macIp}\"}[1m])",
+        Some(15),
