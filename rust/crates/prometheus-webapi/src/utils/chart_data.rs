@@ -55,3 +55,21 @@ pub fn deep_clone<T: serde::Serialize + serde::de::DeserializeOwned>(value: &T) 
 pub fn filter_non_empty_objects(arr: &[Value]) -> Vec<Value> {
     let mut acc: Vec<Value> = Vec::new();
     for inner in arr {
+        match inner {
+            Value::Array(items) => {
+                for item in items {
+                    if let Value::Object(map) = item {
+                        if !map.is_empty() {
+                            acc.push(item.clone());
+                        }
+                    }
+                }
+            }
+            other => acc.push(other.clone()),
+        }
+    }
+    acc
+}
+
+/// 给对象数组的每个元素嵌套数组（原 `nestedArray`）。
+pub fn nested_array(arr: &[Value]) -> Vec<Vec<Value>> {
