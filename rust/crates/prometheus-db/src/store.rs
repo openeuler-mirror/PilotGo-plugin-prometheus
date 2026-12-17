@@ -18,3 +18,22 @@ pub struct Store {
     /// 表 `alert`。
     pub alerts: RwLock<Vec<Alert>>,
     /// 表 `rule`（内嵌 alert_targets，等价级联的 rule_target 表）。
+    pub rules: RwLock<Vec<Rule>>,
+    /// 表 `prometheus_target`。
+    pub targets: RwLock<Vec<PrometheusTarget>>,
+    alert_seq: AtomicI32,
+    rule_seq: AtomicI32,
+    target_seq: AtomicU32,
+}
+
+impl Store {
+    /// 创建空仓储。
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// 下一个 alert 自增 id。
+    pub fn next_alert_id(&self) -> i32 {
+        self.alert_seq.fetch_add(1, Ordering::SeqCst) + 1
+    }
+
