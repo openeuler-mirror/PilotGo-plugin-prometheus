@@ -1,0 +1,18 @@
+//! 数据库初始化流程。
+//!
+//! 对应 `server/db/db.go` 的 `MysqldbInit` / `mysqlInit` / `ensureDatabase`。
+
+use std::sync::Arc;
+
+use prometheus_common::Result;
+use prometheus_config::MysqlDBInfo;
+
+use crate::manager::MysqlManager;
+use crate::schema::auto_migrate_sql;
+use crate::store::{store, Store};
+
+/// 初始化数据库并执行 AutoMigrate（原 `db.MysqldbInit`）。
+pub fn mysqldb_init(server_conf: &MysqlDBInfo) -> Result<()> {
+    ensure_database(server_conf)?;
+    let _ = mysql_init(
+        &server_conf.host_name,
