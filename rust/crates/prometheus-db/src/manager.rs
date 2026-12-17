@@ -19,3 +19,24 @@ pub const MYSQL_MAX_OPEN_CONNS: u32 = 100;
 
 /// 原全局变量 `db.Url`。
 pub static MYSQL_URL: Lazy<RwLock<String>> = Lazy::new(|| RwLock::new(String::new()));
+
+/// MySQL 连接管理器（原 `db.MysqlManager`）。
+pub struct MysqlManager {
+    pub ip: String,
+    pub port: i32,
+    pub user_name: String,
+    pub pass_word: String,
+    pub db_name: String,
+    pub db: Arc<Store>,
+    pub max_idle_conns: u32,
+    pub max_open_conns: u32,
+}
+
+impl MysqlManager {
+    /// 构造连接管理器实例。
+    pub fn new(
+        ip: &str,
+        port: i32,
+        user_name: &str,
+        pass_word: &str,
+        db_name: &str,
