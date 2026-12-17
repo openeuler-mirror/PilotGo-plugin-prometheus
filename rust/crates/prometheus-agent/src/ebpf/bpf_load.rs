@@ -22,3 +22,27 @@ pub struct BpfObjects {
     pub programs: Vec<String>,
     pub maps: Vec<String>,
     closed: AtomicBool,
+}
+
+impl BpfObjects {
+    /// 构造对象集合。
+    pub fn new() -> Self {
+        let specs = bpf_specs();
+        Self {
+            programs: specs.programs.iter().map(|p| p.name.to_string()).collect(),
+            maps: specs.maps.iter().map(|m| m.name.to_string()).collect(),
+            closed: AtomicBool::new(false),
+        }
+    }
+
+    /// 是否已关闭。
+    pub fn is_closed(&self) -> bool {
+        self.closed.load(Ordering::SeqCst)
+    }
+
+    /// 关闭全部程序与 map（原 `(*bpfObjects).Close`）。
+    pub fn close(&self) -> Result<()> {
+        if self.closed.swap(true, Ordering::SeqCst) {
+            return Ok(());
+        }
+        tracing::info!(
