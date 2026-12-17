@@ -98,3 +98,27 @@ pub struct ChartPanel {
     pub id: String,
     #[serde(rename = "static", default)]
     pub is_static: bool,
+    #[serde(default)]
+    pub display: bool,
+    #[serde(default)]
+    pub title: String,
+    #[serde(default)]
+    pub query: ChartQuery,
+    #[serde(default)]
+    pub value: Option<Value>,
+}
+
+impl ChartPanel {
+    /// 面板是否启用图表渲染。
+    pub fn is_chart(&self) -> bool {
+        self.query.is_chart
+    }
+
+    /// 面板类型：value / gauge / line / table。
+    pub fn panel_type(&self) -> &str {
+        &self.query.chart_type
+    }
+}
+
+/// 折线图数据点（`{time, value: [time_text, item_value]}`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
