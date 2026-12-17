@@ -77,3 +77,22 @@ impl AdvanceSearchForm {
         self.alert_end.clear();
         alert_store.reset();
     }
+
+    /// 同步 alertStore 的 state（原 `watch(() => alertStore().alert_state)`）。
+    pub fn sync_state_from_store(&mut self, alert_store: &AlertStore) {
+        self.state = alert_store.alert_state();
+    }
+
+    /// 转为查询参数 JSON。
+    pub fn to_search_params(&self) -> serde_json::Value {
+        serde_json::to_value(self).unwrap_or(serde_json::Value::Null)
+    }
+}
+
+/// 构造级别/状态下拉选项（原 `levels` / `states` 构造）。
+pub fn build_search_items(values: &[String]) -> Vec<prometheus_model::dto::SearchItem> {
+    values
+        .iter()
+        .map(|v| prometheus_model::dto::SearchItem::new(v))
+        .collect()
+}
