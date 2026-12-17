@@ -84,3 +84,24 @@ pub fn validate_form_fields(
 ) -> Result<(), String> {
     if alert_name.trim().is_empty() {
         return Err("请输入告警名称".to_string());
+    }
+    if ips.is_empty() {
+        return Err("请选择监控主机".to_string());
+    }
+    if metrics.trim().is_empty() {
+        return Err("请选择监控指标".to_string());
+    }
+    if show_level_input {
+        if input_severity.trim().is_empty() {
+            return Err("请输入告警级别".to_string());
+        }
+    } else if severity.trim().is_empty() {
+        return Err("请选择告警级别".to_string());
+    }
+    check_threshold(threshold)?;
+    check_duration(duration)?;
+    if desc.trim().is_empty() {
+        return Err("请输入自定义描述".to_string());
+    }
+    Ok(())
+}
