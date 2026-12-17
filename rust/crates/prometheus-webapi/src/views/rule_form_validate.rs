@@ -63,3 +63,24 @@ pub fn form_field_rules() -> Vec<FieldRule> {
         FieldRule { field: "duration", required: true, message: "请输入告警持续触发时间", trigger: "blur/change" },
         FieldRule { field: "ips", required: true, message: "请选择监控主机", trigger: "change" },
         FieldRule { field: "batches", required: true, message: "请选择主机批次", trigger: "change" },
+        FieldRule { field: "metrics", required: true, message: "请选择监控指标", trigger: "change" },
+        FieldRule { field: "severity", required: true, message: "请选择告警级别", trigger: "change" },
+        FieldRule { field: "input_severity", required: true, message: "请输入告警级别", trigger: "blur/change" },
+        FieldRule { field: "desc", required: true, message: "请输入自定义描述", trigger: "blur/change" },
+    ]
+}
+
+/// 综合分析当前表单是否有效（等价 el-form validate）。
+pub fn validate_form_fields(
+    alert_name: &str,
+    metrics: &str,
+    severity: &str,
+    input_severity: &str,
+    show_level_input: bool,
+    threshold: &str,
+    duration: &str,
+    desc: &str,
+    ips: &[String],
+) -> Result<(), String> {
+    if alert_name.trim().is_empty() {
+        return Err("请输入告警名称".to_string());
