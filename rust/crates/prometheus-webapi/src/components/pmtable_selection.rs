@@ -23,3 +23,28 @@ pub struct SelectionState {
 /// 选择变更事件（原 `emit("handleSelect", rows, type, ...)`）。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SelectEvent {
+    pub rows: Vec<i64>,
+    pub select_type: String,
+}
+
+impl SelectionState {
+    /// 重置全部选择（原 `handleCheckChange("不选择")` 核心）。
+    pub fn reset_all(&mut self) {
+        self.checked_rows.clear();
+        self.checked_current_rows.clear();
+        self.is_check_all = false;
+        self.is_check_current = false;
+        self.checked_state = false;
+        self.checked_count = 0;
+    }
+
+    /// 单行复选框变化（原 `handleRowSelectionChange`）。
+    pub fn handle_row_selection_change(&mut self, selected: &[TableRow], row: &TableRow) -> SelectEvent {
+        let is_selected = selected.iter().any(|r| r.id == row.id);
+        if self.is_check_all {
+            if is_selected {
+                self.checked_rows.push(row.clone());
+            } else {
+                self.checked_rows.retain(|r| r.id != row.id);
+            }
+            return SelectEvent {
