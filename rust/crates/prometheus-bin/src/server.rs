@@ -49,3 +49,19 @@ pub async fn run_server(config_path: &str) -> Result<()> {
     prometheus_http::start_http_server().await
 }
 
+/// 注册插件扩展/权限/客户端（对应 `registry.NewServiceRegistrar` 与 `client.NewClient`）。
+pub fn register_plugin(cfg: &prometheus_config::ServerConfig) -> Result<()> {
+    let options = registry_options_from_config(
+        cfg,
+        prometheus_service::extentions::get_extentions(),
+        prometheus_service::permissions::get_permissions(),
+    );
+    let registrar = ServiceRegistrar::new(options);
+    let registry_addr = registrar
+        .register()
+        .map_err(prometheus_common::AppError::biz)?;
+
+    let client = Client::new(&cfg.etcd.servive_name, &registry_addr);
+    prometheus_plugin::set_client(client);
+    Ok(())
+}
