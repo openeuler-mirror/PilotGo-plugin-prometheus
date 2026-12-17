@@ -64,3 +64,24 @@ pub const ALERT_COMPLETED: &str = "handle_state = '已完成'";
 /// 根据过滤参数构造通用 where 条件列表（原 `queryFromDB`）。
 pub fn build_alert_where_clauses(
     name_filter: &str,
+    ip_filter: &str,
+    level_filter: &str,
+    state_filter: &str,
+    start_range: &AlertTime,
+    end_range: &AlertTime,
+) -> Vec<String> {
+    let mut clauses = Vec::new();
+    if !name_filter.is_empty() {
+        clauses.push(format!("alert_name LIKE '%{}%'", name_filter));
+    }
+    if !ip_filter.is_empty() {
+        clauses.push(format!("ip LIKE '%{}%'", ip_filter));
+    }
+    if !level_filter.is_empty() {
+        clauses.push(format!("alert_level = '{}'", level_filter));
+    }
+    if !state_filter.is_empty() {
+        clauses.push(format!("handle_state = '{}'", state_filter));
+    }
+    if start_range.is_complete() {
+        clauses.push(format!(
