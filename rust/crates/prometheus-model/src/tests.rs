@@ -58,3 +58,23 @@ fn test_alerts_response_firing_filter() {
 
 #[test]
 fn test_alert_rule_yaml_roundtrip() {
+    let rule_yaml = crate::rule_yaml::AlertRuleYaml::single_group(
+        "监控规则",
+        vec![AlertRule::build(
+            "cpu",
+            "up == 0",
+            "15s",
+            "严重",
+            "cpu使用率",
+            "desc",
+            "summary",
+        )],
+    );
+    let text = rule_yaml.to_yaml_string().unwrap();
+    assert!(text.contains("alert: cpu"));
+    assert!(text.contains("for: 15s"));
+    let decoded: crate::rule_yaml::AlertRuleYaml = serde_yaml::from_str(&text).unwrap();
+    assert_eq!(decoded.groups.len(), 1);
+}
+
+#[test]
