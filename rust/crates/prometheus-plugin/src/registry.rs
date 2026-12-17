@@ -55,3 +55,22 @@ impl ServiceRegistrar {
         tracing::info!(
             "registered service `{}` v{} -> {} (menu={}, icon={}, dial_timeout={})",
             self.options.service_name,
+            self.options.version,
+            registry_addr,
+            self.options.menu_name,
+            self.options.icon,
+            self.options.dial_timeout
+        );
+        Ok(registry_addr)
+    }
+
+    /// 扩展数量。
+    pub fn extention_count(&self) -> usize {
+        self.options.extentions.len()
+    }
+
+    /// 权限数量。
+    pub fn permission_count(&self) -> usize {
+        self.options.permissions.len()
+    }
+}
