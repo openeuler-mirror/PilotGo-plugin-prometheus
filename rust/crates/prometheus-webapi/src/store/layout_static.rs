@@ -193,3 +193,27 @@ pub fn panel_memory_usage() -> ChartPanel {
         sql: "(1 - (node_memory_MemAvailable_bytes{group=\"\",instance=\"{macIp}\"} / (node_memory_MemTotal_bytes{group=\"\",instance=\"{macIp}\"})))* 100".to_string(),
         ..Default::default()
     }];
+    panel.query.color = gauge_colors("#eb9509", "#febf50");
+    panel
+}
+
+/// 面板 7：根分区使用率。
+pub fn panel_root_usage() -> ChartPanel {
+    let mut panel = panel_cpu_usage();
+    panel.x = 14;
+    panel.id = "7".to_string();
+    panel.title = "根分区使用率".to_string();
+    panel.query.sqls = vec![ChartSql {
+        sql: "100 - ((node_filesystem_avail_bytes{group=\"\",instance=\"{macIp}\",mountpoint=\"/\",fstype=~\"ext4|xfs\"} * 100) / node_filesystem_size_bytes {group=\"\",instance=\"{macIp}\",mountpoint=\"/\",fstype=~\"ext4|xfs\"})".to_string(),
+        ..Default::default()
+    }];
+    panel.query.color = gauge_colors("#00c59d", "#1de3cf");
+    panel
+}
+
+/// 返回全部固定面板。
+pub fn static_panels() -> Vec<ChartPanel> {
+    vec![
+        panel_uptime(),
+        panel_cpu_cores(),
+        panel_memory_total(),
