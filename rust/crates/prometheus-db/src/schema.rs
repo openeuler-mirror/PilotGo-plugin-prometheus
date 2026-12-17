@@ -22,3 +22,27 @@ pub const TABLE_ALERT: &str = "alert";
 pub struct ColumnDef {
     pub name: &'static str,
     pub sql_type: &'static str,
+    pub nullable: bool,
+    pub primary_key: bool,
+    pub auto_increment: bool,
+}
+
+/// 表元信息。
+#[derive(Debug, Clone)]
+pub struct TableDef {
+    pub name: &'static str,
+    pub columns: Vec<ColumnDef>,
+    pub unique_index: Option<&'static str>,
+    pub unique_columns: Vec<&'static str>,
+}
+
+/// 返回全部表定义。
+pub fn tables() -> Vec<TableDef> {
+    vec![
+        TableDef {
+            name: TABLE_PROMETHEUS_TARGET,
+            columns: vec![
+                ColumnDef { name: "id", sql_type: "bigint", nullable: false, primary_key: true, auto_increment: true },
+                ColumnDef { name: "uuid", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "target_ip", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
+                ColumnDef { name: "port", sql_type: "longtext", nullable: true, primary_key: false, auto_increment: false },
