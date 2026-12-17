@@ -19,3 +19,24 @@ pub struct PromResponse {
 
 impl PromResponse {
     /// 是否成功且有结果。
+    pub fn is_success(&self) -> bool {
+        self.status == "success"
+    }
+}
+
+/// 查询响应 data 段。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct PromData {
+    #[serde(rename = "resultType", default)]
+    pub result_type: String,
+    #[serde(default)]
+    pub result: Vec<PromResult>,
+}
+
+/// 单条结果。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct PromResult {
+    #[serde(default)]
+    pub metric: PromMetric,
+    #[serde(default)]
+    pub value: Value,
