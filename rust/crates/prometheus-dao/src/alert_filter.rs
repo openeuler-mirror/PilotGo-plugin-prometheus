@@ -66,3 +66,25 @@ impl AlertFilter {
             }
         }
         if self.alert_end.is_complete() {
+            let start = unix_time_to_shanghai(&self.alert_end.start)?;
+            let end = unix_time_to_shanghai(&self.alert_end.end)?;
+            if a.alert_end_time < start || a.alert_end_time > end {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+
+    /// 完整匹配。
+    pub fn matches(&self, a: &Alert, include_state: bool) -> Result<bool> {
+        Ok(self.matches_basic(a, include_state) && self.matches_time(a)?)
+    }
+
+    /// 输出原 `queryFromDB` 对应的 SQL 片段描述。
+    pub fn sql_segments(&self) -> Vec<String> {
+        let mut segs = Vec::new();
+        if !self.name.is_empty() {
+            segs.push(format!("alert_name LIKE '%{}%'", self.name));
+        }
+        if !self.ip.is_empty() {
+            segs.push(format!("ip LIKE '%{}%'", self.ip));
