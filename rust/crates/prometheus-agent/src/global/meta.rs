@@ -40,3 +40,24 @@ pub struct ProcTcpFlow {
     pub tcp_metrics: TcpMetrics,
     /// byte/s
     pub rx_flow: u64,
+    /// byte/s
+    pub tx_flow: u64,
+}
+
+/// 全局 TCP 管理器（原 `ProcTcpManager`）。
+#[derive(Debug, Default)]
+pub struct ProcTcpManager {
+    pub proc_tcp_metrics_map: RwLock<HashMap<u32, ProcTcpMetrics>>,
+    pub proc_tcp_flow_map: RwLock<HashMap<u32, ProcTcpFlow>>,
+}
+
+impl ProcTcpManager {
+    /// 构造空管理器。
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// 已追踪进程数量。
+    pub fn tracked_pids(&self) -> usize {
+        self.proc_tcp_metrics_map
+            .read()
