@@ -22,3 +22,27 @@ pub struct AxisOption {
 }
 
 /// tooltip 配置。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TooltipOption {
+    pub show: bool,
+    pub trigger: String,
+    pub confine: bool,
+    #[serde(rename = "backgroundColor")]
+    pub background_color: String,
+    #[serde(rename = "extraCssText")]
+    pub extra_css_text: String,
+    #[serde(rename = "transitionDuration")]
+    pub transition_duration: f64,
+}
+
+/// 折线图 series 项。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LineSeriesOption {
+    pub name: String,
+    #[serde(rename = "type")]
+    pub series_type: String,
+    pub smooth: bool,
+    #[serde(rename = "showSymbol")]
+    pub show_symbol: bool,
+    pub z: i32,
+    pub zlevel: i32,
