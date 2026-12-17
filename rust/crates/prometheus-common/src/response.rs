@@ -18,3 +18,22 @@ pub struct ApiResponse {
 }
 
 impl ApiResponse {
+    /// 成功响应（原 `response.Success`）。
+    pub fn success(data: Value, msg: &str) -> Self {
+        Self {
+            code: 200,
+            msg: msg.to_string(),
+            data,
+            total: 0,
+        }
+    }
+
+    /// 失败响应（原 `response.Fail`）。
+    pub fn fail(msg: &str) -> Self {
+        Self {
+            code: 500,
+            msg: msg.to_string(),
+            data: Value::Null,
+            total: 0,
+        }
+    }
