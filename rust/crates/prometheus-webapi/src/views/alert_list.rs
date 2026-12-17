@@ -74,3 +74,21 @@ impl AlertListView {
     /// 构造从概览跳转的查询参数（原 watch 中 `handleSearch({ state: new_state, search: true })`）。
     pub fn build_state_jump_params(state: &str) -> serde_json::Value {
         serde_json::json!({
+            "state": state,
+            "search": true
+        })
+    }
+
+    /// 设置指标下拉选项（原 `getAllMetrics`）。
+    pub fn set_metric_options(&mut self, alert_level: Vec<String>, alert_state: Vec<String>) {
+        self.levels = alert_level;
+        self.states = alert_state;
+    }
+
+    /// 处理高级搜索返回结果（原 `handleAdvancedSearch`）。
+    pub fn handle_advanced_search(&mut self, params: serde_json::Value) -> serde_json::Value {
+        self.dialog_visible = false;
+        self.checked_ids.clear();
+        params
+    }
+}
