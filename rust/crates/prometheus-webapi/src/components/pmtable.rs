@@ -147,3 +147,27 @@ impl PmTable {
     }
 
     /// IP 搜索（原 `handleIpSearch`）。
+    pub fn handle_ip_search(&mut self, item: Option<&str>) {
+        if let Some(ip) = item {
+            self.key_word = ip.to_string();
+        }
+        let mut params = HashMap::new();
+        params.insert("search".to_string(), Value::from(self.key_word.clone()));
+        self.search_params = params;
+        self.loading = true;
+        self.current_num = 0;
+        self.page.current_page = 1;
+        self.selection.reset_all();
+    }
+
+    /// 刷新（原 `handleRefresh`）。
+    pub fn handle_refresh(&mut self) {
+        self.loading = true;
+        self.selection.reset_all();
+        self.page.current_page = 1;
+        self.key_word.clear();
+        let mut params = HashMap::new();
+        params.insert("search".to_string(), Value::from(""));
+        self.search_params = params;
+    }
+}
