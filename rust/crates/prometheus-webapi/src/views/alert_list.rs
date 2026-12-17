@@ -55,3 +55,22 @@ impl AlertListView {
         })
     }
 
+    /// 是否可执行「已确认」（原 `:disabled="unable_confirm.length > 0"`）。
+    pub fn can_confirm(&self) -> bool {
+        self.unable_confirm.is_empty() && !self.checked_ids.is_empty()
+    }
+
+    /// 是否可执行「已完成」（原 `:disabled="unable_finish.length > 0"`）。
+    pub fn can_finish(&self) -> bool {
+        self.unable_finish.is_empty() && !self.checked_ids.is_empty()
+    }
+
+    /// 刷新（原 `handleRefresh`）。
+    pub fn refresh(&mut self) {
+        self.checked_ids.clear();
+        self.checked_count = 0;
+    }
+
+    /// 构造从概览跳转的查询参数（原 watch 中 `handleSearch({ state: new_state, search: true })`）。
+    pub fn build_state_jump_params(state: &str) -> serde_json::Value {
+        serde_json::json!({
