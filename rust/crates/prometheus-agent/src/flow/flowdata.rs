@@ -82,3 +82,23 @@ fn log_flow_line(pid: u32, tx_flow: u64, rx_flow: u64) {
             Some(pm) => (
                 pm.tcp_metrics.comm.clone(),
                 pm.tcp_metrics.role.clone(),
+                pm.tcp_metrics.clients_addr_map.len(),
+                pm.tcp_metrics.s_ip.clone(),
+                pm.tcp_metrics.s_port,
+            ),
+            None => (String::new(), String::new(), 0, String::new(), 0),
+        },
+        Err(_) => (String::new(), String::new(), 0, String::new(), 0),
+    };
+    tracing::info!(
+        "comm: {} pid: {} role: {} clients({})->server({}:{}) tx: {} Byte/s rx: {} Byte/s",
+        comm,
+        pid,
+        role,
+        clients,
+        s_ip,
+        s_port,
+        tx_flow,
+        rx_flow
+    );
+}
