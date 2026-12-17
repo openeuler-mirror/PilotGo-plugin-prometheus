@@ -42,3 +42,25 @@ impl WhereClause {
         Self {
             column: column.to_string(),
             op,
+            value: value.to_string(),
+        }
+    }
+
+    /// 渲染为 SQL 条件字符串（参数以引号包裹仅作展示）。
+    pub fn to_sql(&self) -> String {
+        format!("{} {} '{}'", self.column, self.op.as_str(), self.value)
+    }
+}
+
+/// 告警查询的固定基础条件。
+pub const ALERT_END_EMPTY: &str = "alert_end_time = ''";
+/// 待处理分支 A 条件。
+pub const ALERT_WAIT_PART_A: &str = "alert_end_time != '' AND handle_state = '已确认'";
+/// 待处理分支 B 条件。
+pub const ALERT_WAIT_PART_B: &str = "alert_end_time != '' AND handle_state = '待确认'";
+/// 已完成条件。
+pub const ALERT_COMPLETED: &str = "handle_state = '已完成'";
+
+/// 根据过滤参数构造通用 where 条件列表（原 `queryFromDB`）。
+pub fn build_alert_where_clauses(
+    name_filter: &str,
