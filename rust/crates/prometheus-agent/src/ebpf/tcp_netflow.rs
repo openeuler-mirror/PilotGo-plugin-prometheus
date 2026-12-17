@@ -112,3 +112,25 @@ pub fn add_proc_tcp(bpf: &BpfTcpMetrics) -> TcpMetrics {
                 tx_flow: 0,
             },
         );
+    }
+    base
+}
+
+/// 事件循环（原 `src.Netflow`，桩实现使用 StubEbpfLoader）。
+pub async fn netflow(mut stop: watch::Receiver<bool>, mut loader: Box<dyn EbpfLoader>) {
+    if let Err(e) = loader.remove_memlock() {
+        tracing::error!("remove memlock failed: {}", e);
+        return;
+    }
+    loop {
+        if *stop.borrow() {
+            tracing::info!("Received signal, exiting..");
+            break;
+        }
+        match loader.poll_event() {
+            Ok(Some(metrics)) => {
+                add_proc_tcp(&metrics);
+            }
+            Ok(None) => {
+                tokio::select! {
+                    changed = stop.changed() => {
