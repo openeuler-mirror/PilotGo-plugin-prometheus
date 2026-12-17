@@ -56,3 +56,22 @@ pub struct PaginatedResponse {
     pub msg: String,
     pub data: Value,
     pub total: i64,
+    #[serde(default)]
+    pub page: i32,
+    #[serde(default)]
+    pub page_size: i32,
+}
+
+impl PaginatedResponse {
+    /// 构造分页返回。
+    pub fn new(data: Value, total: i64, page: i32, page_size: i32) -> Self {
+        Self {
+            code: 200,
+            msg: "success".to_string(),
+            data,
+            total,
+            page,
+            page_size,
+        }
+    }
+}
