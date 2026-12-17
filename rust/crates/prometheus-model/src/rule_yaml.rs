@@ -39,3 +39,23 @@ pub struct AlertRuleAnnotations {
 }
 
 /// rules 文件中一条规则（原 `model.AlertRule`）。
+///
+/// 原 Go 中 `Forsearch` 为 `interface{}`，yaml tag 为 `for`，json tag 为 `duration`。
+/// 此处使用 [`serde_json::Value`] 以同时容纳字符串与数字。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct AlertRule {
+    #[serde(rename = "alert", default)]
+    pub alert_name: String,
+    #[serde(rename = "expr", default)]
+    pub expression: String,
+    #[serde(rename = "for", default)]
+    pub forsearch: serde_json::Value,
+    #[serde(default)]
+    pub labels: AlertRuleLabels,
+    #[serde(default)]
+    pub annotations: AlertRuleAnnotations,
+}
+
+impl AlertRule {
+    /// 构造规则项。
+    pub fn build(
