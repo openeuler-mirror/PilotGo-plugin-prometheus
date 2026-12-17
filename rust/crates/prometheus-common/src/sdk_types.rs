@@ -86,3 +86,25 @@ pub struct Extention {
     pub kind: ExtentionKind,
     #[serde(rename = "name")]
     pub name: String,
+    #[serde(rename = "url")]
+    pub url: String,
+    #[serde(rename = "permission")]
+    pub permission: String,
+}
+
+/// 机器扩展（原 `common.MachineExtention`）。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MachineExtention {
+    #[serde(rename = "type")]
+    pub kind: ExtentionKind,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "url")]
+    pub url: String,
+    #[serde(rename = "permission")]
+    pub permission: String,
+}
+
+impl MachineExtention {
+    /// 转换为通用扩展。
+    pub fn into_extention(self) -> Extention {
