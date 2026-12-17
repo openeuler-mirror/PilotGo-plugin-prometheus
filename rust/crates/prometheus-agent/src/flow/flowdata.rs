@@ -19,3 +19,24 @@ pub fn compute_flow_for_pid(pid: u32) -> Option<(u64, u64)> {
     let proc_metrics = metrics_map.get_mut(&pid)?;
 
     let tx_flow = proc_metrics
+        .tcp_metrics
+        .tx
+        .saturating_sub(proc_metrics.tx_latest);
+    let rx_flow = proc_metrics
+        .tcp_metrics
+        .rx
+        .saturating_sub(proc_metrics.rx_latest);
+
+    if proc_metrics.tcp_metrics.tx < proc_metrics.tx_latest {
+        tracing::debug!(
+            ">>>tx: {}, txlatest: {}",
+            proc_metrics.tcp_metrics.tx,
+            proc_metrics.tx_latest
+        );
+    }
+
+    proc_metrics.tx_latest = proc_metrics.tcp_metrics.tx;
+    proc_metrics.rx_latest = proc_metrics.tcp_metrics.rx;
+
+    let mut flow_map = manager.proc_tcp_flow_map.write().ok()?;
+    if let Some(proc_flow) = flow_map.get_mut(&pid) {
