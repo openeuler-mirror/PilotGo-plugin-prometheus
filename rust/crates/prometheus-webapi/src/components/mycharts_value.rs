@@ -39,3 +39,23 @@ pub fn set_value_type(target: &str, float: i32, result: &Value) -> String {
 }
 
 /// 设置仪表盘数据（原 `set_gauge_type`），返回仪表盘值与 formatter 后缀。
+pub fn set_gauge_type(target: &str, float: i32, unit: &str, result: &Value) -> (String, String) {
+    let raw = extract_value(result);
+    let parsed = raw.trim().parse::<f64>().unwrap_or(0.0);
+    let mut formatter = format!("{{value}}{}", unit);
+    let value = match target {
+        "percent_series" => format!("{:.*}", float.max(0) as usize, parsed),
+        "num_series" => {
+            let num = parsed / 1000.0;
+            if num <= 1.0 {
+                format!("{}", num * 1000.0)
+            } else {
+                formatter = "{value}K".to_string();
+                format!("{:.*}", float.max(0) as usize, num)
+            }
+        }
+        _ => format!("{:.*}", float.max(0) as usize, parsed),
+    };
+    (value, formatter)
+}
+
