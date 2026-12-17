@@ -42,3 +42,24 @@ impl Client {
         &self.registry_addr
     }
 
+    /// 注册 HTTP handler（原 `plugin.Client.RegisterHandlers(server)`）。
+    pub fn register_handlers(&self, route_count: usize) -> Result<()> {
+        let mut handlers = self.handlers.write().unwrap();
+        handlers.clear();
+        handlers.push(format!("handlers:{}", route_count));
+        tracing::info!(
+            "plugin `{}` register {} handlers on {}",
+            self.service_name,
+            route_count,
+            self.registry_addr
+        );
+        Ok(())
+    }
+
+    /// 注册 tag 回调（原 `Client.OnGetTags(tag_cb)`）。
+    pub fn on_get_tags(
+        &self,
+        callback: Box<dyn Fn(Vec<String>) -> Vec<prometheus_common::Tag> + Send + Sync>,
+    ) {
+        let mut guard = self.tags_callback.lock().unwrap();
+        *guard = Some(callback);
