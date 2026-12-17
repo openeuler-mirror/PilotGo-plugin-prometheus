@@ -18,3 +18,23 @@ pub struct DateParts {
     /// 0=周日 .. 6=周六。
     pub weekday: u32,
 }
+
+/// 从 Unix 秒生成东八区时间字段。
+pub fn parts_from_unix_seconds(secs: i64) -> DateParts {
+    let offset = chrono::FixedOffset::east_opt(8 * 3600).unwrap();
+    match Utc.timestamp_opt(secs, 0).single() {
+        Some(utc) => {
+            let local = utc.with_timezone(&offset);
+            DateParts {
+                year: local.year(),
+                month: local.month(),
+                day: local.day(),
+                hours: local.hour(),
+                minutes: local.minute(),
+                seconds: local.second(),
+                weekday: local.weekday().num_days_from_sunday(),
+            }
+        }
+        None => DateParts::default(),
+    }
+}
