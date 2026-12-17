@@ -18,3 +18,22 @@ pub struct AlertSearchQuery {
     #[serde(default)]
     pub level: String,
     #[serde(rename = "handleState", default)]
+    pub handle_state: String,
+    #[serde(default)]
+    pub state: String,
+    #[serde(rename = "alertStart", default)]
+    pub alert_start: String,
+    #[serde(rename = "alertEnd", default)]
+    pub alert_end: String,
+    #[serde(default)]
+    pub search: String,
+    #[serde(default)]
+    pub paged: String,
+    #[serde(default)]
+    pub page: Option<i32>,
+    #[serde(default)]
+    pub size: Option<i32>,
+}
+
+impl AlertSearchQuery {
+    /// search 参数是否等于 "true"（原 `searchArgs == "true"`）。
