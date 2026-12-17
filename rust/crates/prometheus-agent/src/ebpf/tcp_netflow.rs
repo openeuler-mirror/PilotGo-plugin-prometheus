@@ -67,3 +67,26 @@ pub fn add_proc_tcp(bpf: &BpfTcpMetrics) -> TcpMetrics {
 
     // 已存在该 pid：累加流量、更新地址并返回最新指标。
     let existing = {
+        let mut metrics_map = manager.proc_tcp_metrics_map.write().unwrap();
+        metrics_map.get_mut(&bpf.pid).map(|proc_metrics| {
+            proc_metrics.tcp_metrics.rx += bpf.rx;
+            proc_metrics.tcp_metrics.tx += bpf.tx;
+            proc_metrics.tcp_metrics.role = base.role.clone();
+            proc_metrics.tcp_metrics.s_ip = base.s_ip.clone();
+            proc_metrics.tcp_metrics.s_port = base.s_port;
+            refresh_client_addrs(&mut proc_metrics.tcp_metrics, &client_addr);
+            proc_metrics.tcp_metrics.clone()
+        })
+    };
+
+    if let Some(result) = existing {
+        let mut flow_map = manager.proc_tcp_flow_map.write().unwrap();
+        if let Some(proc_flow) = flow_map.get_mut(&bpf.pid) {
+            proc_flow.tcp_metrics.role = base.role.clone();
+            proc_flow.tcp_metrics.s_ip = base.s_ip.clone();
+            proc_flow.tcp_metrics.s_port = base.s_port;
+            refresh_client_addrs(&mut proc_flow.tcp_metrics, &client_addr);
+        }
+        return result;
+    }
+
