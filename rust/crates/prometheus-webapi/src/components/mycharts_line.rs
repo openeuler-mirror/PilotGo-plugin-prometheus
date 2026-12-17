@@ -65,3 +65,25 @@ pub fn localize_device_name(device: &str) -> String {
 /// 构建单个 series（原 `set_line_type` 中 series 对象复用）。
 pub fn build_line_series(name: &str, data: Vec<LineDataPoint>) -> LineSeries {
     LineSeries {
+        name: name.to_string(),
+        series_type: "line".to_string(),
+        smooth: false,
+        show_symbol: false,
+        data,
+    }
+}
+
+/// 计算 tooltip 宽度（原 `seriesCount < 4 ? 180 : Math.ceil(seriesCount / 4) * 180`）。
+pub fn tooltip_width(series_count: usize) -> usize {
+    if series_count < 4 {
+        180
+    } else {
+        ((series_count + 3) / 4) * 180
+    }
+}
+
+/// 为某个查询生成全部 series（单结果或数组结果的两种情况）。
+pub fn build_series_for_query(query: &ChartQuery, index: usize, line: &Value) -> Vec<LineSeries> {
+    let mut series_list = Vec::new();
+    let legend_name = query
+        .sqls
