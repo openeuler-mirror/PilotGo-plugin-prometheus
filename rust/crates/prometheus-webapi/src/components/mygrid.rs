@@ -21,3 +21,26 @@ pub struct GridItem {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GridConfig {
     pub draggable: bool,
+    pub resizable: bool,
+    pub responsive: bool,
+}
+
+impl Default for GridConfig {
+    fn default() -> Self {
+        Self {
+            draggable: true,
+            resizable: true,
+            responsive: true,
+        }
+    }
+}
+
+/// 布局容器配置（原 `layoutConfig`）。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LayoutConfig {
+    /// 默认高度 330。
+    pub height: i32,
+    /// 是否可拖拽或改变大小。
+    pub dialog_visible: bool,
+}
+
