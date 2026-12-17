@@ -17,3 +17,22 @@ pub struct RuleListView {
     pub selected_edit_row: Option<Rule>,
     pub search_level: String,
     pub levels: Vec<String>,
+}
+
+impl RuleListView {
+    /// 创建页面状态。
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// 打开新增弹窗（原 `handleAdd`）。
+    pub fn handle_add(&mut self) {
+        self.title = "新增告警规则".to_string();
+        self.show_dialog = true;
+        self.is_update = false;
+    }
+
+    /// 打开编辑弹窗（原 `handleUpdate`）。
+    pub fn handle_update(&mut self, row: Rule) {
+        self.title = "编辑告警规则".to_string();
+        self.show_dialog = true;
