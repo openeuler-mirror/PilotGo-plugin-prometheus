@@ -1,0 +1,18 @@
+//! `config.yml.templete` 模板内容与渲染。
+//!
+//! 原仓库 `server/config.yml.templete` 为部署示例配置，这里以常量字符串保留，
+//! 并提供按参数替换的渲染函数供初始化流程使用。
+
+/// 原始 `config.yml.templete` 内容。
+pub const CONFIG_YML_TEMPLATE: &str = r#"prometheus_server:
+  addr: 127.0.0.1:9090
+http_server:
+  addr: 0.0.0.0:8090
+log:
+  level: info
+  path: ./log
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: 123456
