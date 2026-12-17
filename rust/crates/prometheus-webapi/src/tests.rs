@@ -90,3 +90,26 @@ fn test_components_and_views() {
     let mut auto = AutoComplete::new("请输入关键字");
     auto.set_all_data(vec![SearchItem::new("严重"), SearchItem::new("警告")]);
     assert_eq!(auto.query_search("严").len(), 1);
+    assert_eq!(auto.query_search("").len(), 2);
+
+    let mut table = PmTable::default();
+    assert_eq!(table.page.page_size, 20);
+    table.apply_all_data(
+        vec![
+            serde_json::json!({"id": 1, "ip": "10.0.0.1"}),
+            serde_json::json!({"id": 2, "ip": "10.0.0.2"}),
+        ],
+        2,
+    );
+    assert_eq!(table.query_search("10.0.0.1").len(), 1);
+
+    assert!(check_threshold("50").is_ok());
+    assert!(check_threshold("120").is_err());
+    assert!(check_duration("15").is_ok());
+    assert!(check_duration("abc").is_err());
+
+    let mut form = WebConfigRule::form_default();
+    let unit = handle_alert_level(&mut form, "服务器宕机");
+    assert_eq!(unit, "0");
+    assert_eq!(form.threshold_text(), "0");
+}
