@@ -17,3 +17,22 @@ pub struct ServiceRegistryOptions {
     pub icon: String,
     pub dial_timeout: i64,
     pub extentions: Vec<Extention>,
+    pub permissions: Vec<Permission>,
+}
+
+/// 注册器（原 `registry.ServiceRegistrar`）。
+#[derive(Debug, Clone)]
+pub struct ServiceRegistrar {
+    pub options: ServiceRegistryOptions,
+}
+
+impl ServiceRegistrar {
+    /// 构造注册器（桩实现：保存参数并打印注册信息）。
+    pub fn new(options: ServiceRegistryOptions) -> Self {
+        tracing::info!(
+            "service registrar init: name={} addr={} endpoints={:?}",
+            options.service_name,
+            options.service_addr,
+            options.endpoints
+        );
+        Self { options }
