@@ -291,3 +291,29 @@ pub fn panel_tcp_status() -> ChartPanel {
             min: Some(serde_json::json!(0)),
             max: Some(serde_json::Value::Null),
             sqls: vec![
+                range_sql("node_netstat_Tcp_CurrEstab{group=\"\",instance=\"{macIp}\"}", Some(15), "ESTABLISHED"),
+                range_sql("node_sockstat_TCP_tw{group=\"\",instance=\"{macIp}\"}", Some(15), "TCP_tw"),
+                range_sql("irate(node_netstat_Tcp_ActiveOpens{group=\"\",instance=\"{macIp}\"}[1m])", Some(15), "ActiveOpens"),
+                range_sql("irate(node_netstat_Tcp_PassiveOpens{group=\"\",instance=\"{macIp}\"}[1m])", Some(15), "PassiveOpens"),
+                range_sql("node_sockstat_TCP_alloc{group=\"\",instance=\"{macIp}\"}", Some(15), "TCP_alloc"),
+                range_sql("node_sockstat_TCP_inuse{group=\"\",instance=\"{macIp}\"}", Some(15), "TCP_inuse"),
+            ],
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 返回全部动态面板。
+pub fn dynamic_panels() -> Vec<ChartPanel> {
+    vec![
+        panel_load_average(),
+        panel_memory_info(),
+        panel_cpu_usage_line(),
+        panel_disk_total(),
+        panel_disk_avail(),
+        panel_disk_read(),
+        panel_disk_write(),
+        panel_tcp_status(),
+    ]
+}
