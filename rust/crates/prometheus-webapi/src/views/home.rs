@@ -44,3 +44,26 @@ impl HomeView {
     /// 处理 targets 接口响应（原 `getPromRules().then(...)`）。
     pub fn apply_prom_rules(&mut self, resp: &Value) {
         let status = resp
+            .get("data")
+            .and_then(|d| d.get("status"))
+            .and_then(|s| s.as_str())
+            .or_else(|| resp.get("status").and_then(|s| s.as_str()))
+            .unwrap_or("");
+        if status != "success" {
+            return;
+        }
+        let active = resp
+            .get("data")
+            .and_then(|d| d.get("data"))
+            .and_then(|d| d.get("activeTargets"))
+            .and_then(|t| t.as_array())
+            .cloned()
+            .unwrap_or_default();
+        self.mac_ips = active
+            .iter()
+            .filter_map(|t| {
+                t.get("labels")
+                    .and_then(|l| l.get("instance"))
+                    .and_then(|i| i.as_str())
+                    .map(|s| s.to_string())
+            })
