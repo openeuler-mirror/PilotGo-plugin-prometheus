@@ -42,3 +42,24 @@ pub fn check_duration(value: &str) -> Result<(), String> {
     }
     if parsed < 0.0 {
         return Err(MSG_DURATION_NEGATIVE.to_string());
+    }
+    Ok(())
+}
+
+/// 表单字段校验规则（对应 `ElForm` 的 `rules` 配置）。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct FieldRule {
+    pub field: &'static str,
+    pub required: bool,
+    pub message: &'static str,
+    pub trigger: &'static str,
+}
+
+/// 返回全部表单规则（对应 `addRule.vue` 的 `rules` 对象）。
+pub fn form_field_rules() -> Vec<FieldRule> {
+    vec![
+        FieldRule { field: "alertName", required: true, message: "请输入告警名称", trigger: "blur/change" },
+        FieldRule { field: "threshold", required: true, message: "请输入告警阈值", trigger: "blur" },
+        FieldRule { field: "duration", required: true, message: "请输入告警持续触发时间", trigger: "blur/change" },
+        FieldRule { field: "ips", required: true, message: "请选择监控主机", trigger: "change" },
+        FieldRule { field: "batches", required: true, message: "请选择主机批次", trigger: "change" },
