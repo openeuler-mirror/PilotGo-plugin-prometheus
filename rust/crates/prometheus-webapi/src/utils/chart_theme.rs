@@ -166,3 +166,26 @@ pub fn bar_opt() -> Value {
     })
 }
 
+/// 仪表盘配置（原 `gauge_opt`）。
+pub fn gauge_opt() -> Value {
+    serde_json::json!({
+        "series": [{
+            "type": "gauge",
+            "center": ["50%", "70%"],
+            "radius": "110%",
+            "startAngle": 180,
+            "endAngle": 0,
+            "min": 0,
+            "max": 100,
+            "progress": {
+                "show": true,
+                "roundCap": true,
+                "width": 10,
+                "itemStyle": {
+                    "color": {
+                        "type": "linear",
+                        "x": 0, "y": 0, "x2": 0, "y2": 1,
+                        "colorStops": [
+                            {"offset": 0, "color": "#2988f1"},
+                            {"offset": 1, "color": "#6bccff"}
+                        ],
