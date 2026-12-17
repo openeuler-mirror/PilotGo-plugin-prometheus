@@ -17,3 +17,21 @@ pub fn start_time() -> i64 {
 
 /// 默认结束时间（秒）：当前时间。
 pub fn end_time() -> i64 {
+    chrono::Utc::now().timestamp()
+}
+
+/// 构造默认 layout_option（16 个面板）。
+pub fn default_layout() -> Vec<ChartPanel> {
+    let mut panels = static_panels();
+    panels.extend(dynamic_panels());
+    panels
+}
+
+/// 布局 store。
+#[derive(Debug, Clone)]
+pub struct LayoutStore {
+    layout_option: Arc<RwLock<Vec<ChartPanel>>>,
+}
+
+impl Default for LayoutStore {
+    fn default() -> Self {
