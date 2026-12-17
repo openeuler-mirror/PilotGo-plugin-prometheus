@@ -90,3 +90,25 @@ pub fn add_proc_tcp(bpf: &BpfTcpMetrics) -> TcpMetrics {
         return result;
     }
 
+    // 首次见到该 pid：同时初始化 metrics 与 flow。
+    {
+        let mut metrics_map = manager.proc_tcp_metrics_map.write().unwrap();
+        metrics_map.insert(
+            bpf.pid,
+            ProcTcpMetrics {
+                tcp_metrics: base.clone(),
+                rx_latest: 0,
+                tx_latest: 0,
+            },
+        );
+    }
+    {
+        let mut flow_map = manager.proc_tcp_flow_map.write().unwrap();
+        flow_map.insert(
+            bpf.pid,
+            ProcTcpFlow {
+                tcp_metrics: base.clone(),
+                rx_flow: 0,
+                tx_flow: 0,
+            },
+        );
