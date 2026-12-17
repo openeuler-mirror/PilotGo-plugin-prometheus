@@ -73,3 +73,28 @@ pub struct ChartQuery {
     pub target: String,
     #[serde(default)]
     pub unit: String,
+    #[serde(default)]
+    pub float: i32,
+    #[serde(default)]
+    pub min: Option<Value>,
+    #[serde(default)]
+    pub max: Option<Value>,
+    #[serde(default)]
+    pub color: Vec<ColorStop>,
+}
+
+/// 大屏面板（对应 `layout_option` 数组元素）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct ChartPanel {
+    #[serde(default)]
+    pub x: i32,
+    #[serde(default)]
+    pub y: i32,
+    #[serde(default)]
+    pub w: i32,
+    #[serde(default)]
+    pub h: i32,
+    #[serde(rename = "i", default)]
+    pub id: String,
+    #[serde(rename = "static", default)]
+    pub is_static: bool,
