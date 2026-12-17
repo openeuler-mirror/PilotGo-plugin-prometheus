@@ -75,3 +75,22 @@ pub struct RuleMetricsData {
     #[serde(rename = "alertLevel", default)]
     pub alert_level: Vec<String>,
 }
+
+/// 前端自动补全项（`level/value`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct SearchItem {
+    #[serde(default)]
+    pub level: String,
+    #[serde(default)]
+    pub value: String,
+}
+
+impl SearchItem {
+    /// 构造补全项。
+    pub fn new(label: &str) -> Self {
+        Self {
+            level: label.to_string(),
+            value: label.to_string(),
+        }
+    }
+}
