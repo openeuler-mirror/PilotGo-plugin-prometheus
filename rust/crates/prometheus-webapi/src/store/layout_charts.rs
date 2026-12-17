@@ -25,3 +25,30 @@ fn range_sql(sql: &str, step: Option<i64>, name: &str) -> ChartSql {
         start: Some(start_ts()),
         end: Some(end_ts()),
         step,
+        series_name: Some(name.to_string()),
+        ..Default::default()
+    }
+}
+
+/// 面板 8：系统平均负载（1/5/15 分钟折线）。
+pub fn panel_load_average() -> ChartPanel {
+    ChartPanel {
+        x: 0,
+        y: 4,
+        w: 8,
+        h: 7,
+        id: "8".to_string(),
+        is_static: false,
+        display: true,
+        title: "系统平均负载".to_string(),
+        query: ChartQuery {
+            chart_type: "line".to_string(),
+            range: true,
+            is_chart: true,
+            interval: Some(5),
+            target: "value_series".to_string(),
+            unit: String::new(),
+            float: 2,
+            min: Some(serde_json::json!(0)),
+            max: Some(serde_json::Value::Null),
+            sqls: vec![
