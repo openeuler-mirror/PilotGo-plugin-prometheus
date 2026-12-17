@@ -36,3 +36,22 @@ pub fn filter_prom(res: &Value) -> Value {
     }
     let result = res
         .get("data")
+        .and_then(|d| d.get("data"))
+        .and_then(|d| d.get("result"));
+    match result {
+        Some(Value::Array(items)) if items.len() == 1 => items[0].clone(),
+        Some(Value::Array(items)) if !items.is_empty() => Value::Array(items.clone()),
+        _ => Value::Array(Vec::new()),
+    }
+}
+
+/// 深拷贝 JSON 值（原 `deepClone` 通过 JSON 序列化实现）。
+pub fn deep_clone<T: serde::Serialize + serde::de::DeserializeOwned>(value: &T) -> T {
+    let text = serde_json::to_string(value).unwrap_or_default();
+    serde_json::from_str(&text).unwrap_or_else(|_| serde_json::from_str("null").unwrap())
+}
+
+/// 过滤嵌套数组中的非空对象（原 `filterNonEmptyObjects`）。
+pub fn filter_non_empty_objects(arr: &[Value]) -> Vec<Value> {
+    let mut acc: Vec<Value> = Vec::new();
+    for inner in arr {
