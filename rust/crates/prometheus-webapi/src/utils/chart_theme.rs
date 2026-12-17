@@ -46,3 +46,27 @@ pub struct LineSeriesOption {
     pub show_symbol: bool,
     pub z: i32,
     pub zlevel: i32,
+    #[serde(rename = "lineStyle")]
+    pub line_style: WidthStyle,
+    #[serde(rename = "areaStyle")]
+    pub area_style: OpacityStyle,
+    pub data: Vec<Value>,
+}
+
+/// 线宽样式。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WidthStyle {
+    pub width: i32,
+}
+
+/// 透明度样式。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OpacityStyle {
+    pub opacity: f64,
+}
+
+/// 折线图配置（原 `line_opt`）。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LineOpt {
+    pub color: Vec<String>,
+    pub tooltip: TooltipOption,
