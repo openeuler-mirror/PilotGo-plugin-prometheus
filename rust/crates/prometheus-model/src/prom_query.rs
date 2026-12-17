@@ -40,3 +40,24 @@ pub struct PromResult {
     pub metric: PromMetric,
     #[serde(default)]
     pub value: Value,
+    #[serde(default)]
+    pub values: Vec<Value>,
+}
+
+/// metric 标签集合（实例/分组/设备/挂载点等）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct PromMetric {
+    #[serde(default)]
+    pub instance: String,
+    #[serde(default)]
+    pub group: String,
+    #[serde(rename = "job", default)]
+    pub job: String,
+    #[serde(default)]
+    pub device: String,
+    #[serde(default)]
+    pub fstype: String,
+    #[serde(default)]
+    pub mountpoint: String,
+    #[serde(rename = "userName", default)]
+    pub user_name: String,
