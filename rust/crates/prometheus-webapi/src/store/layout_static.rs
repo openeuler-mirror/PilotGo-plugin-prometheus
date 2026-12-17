@@ -97,3 +97,27 @@ pub fn panel_memory_total() -> ChartPanel {
         },
         value: None,
     }
+}
+
+/// 面板 3：当前打开的文件描述符。
+pub fn panel_filefd() -> ChartPanel {
+    ChartPanel {
+        x: 6,
+        y: 0,
+        w: 2,
+        h: 4,
+        id: "3".to_string(),
+        is_static: true,
+        display: true,
+        title: "当前打开的文件描述符".to_string(),
+        query: ChartQuery {
+            sqls: vec![ChartSql {
+                sql: "node_filefd_allocated{group=\"\",instance=\"{macIp}\"}".to_string(),
+                ..Default::default()
+            }],
+            chart_type: "value".to_string(),
+            is_value: true,
+            interval: Some(5),
+            target: "num_series".to_string(),
+            unit: "K".to_string(),
+            float: 2,
