@@ -16,3 +16,21 @@ fn test_bpf_specs() {
     assert!(load_bpf_objects().is_ok());
     let objects = BpfObjects::new();
     assert!(objects.close().is_ok());
+    assert!(objects.is_closed());
+}
+
+#[test]
+fn test_tools_and_role() {
+    assert_eq!(int_to_ip(u32::from_ne_bytes([127, 0, 0, 1])), "127.0.0.1");
+    assert_eq!(role_name(0), "server");
+    assert_eq!(role_name(1), "client");
+    let mut comm = [0u8; 16];
+    comm[0] = b'n';
+    comm[1] = b'g';
+    assert_eq!(comm_to_string(&comm), "ng");
+}
+
+#[test]
+fn test_add_proc_tcp_and_flow() {
+    init_proc_tcp_manager();
+    let mut bpf = BpfTcpMetrics::sample(
