@@ -93,3 +93,26 @@ fn test_rule_dao_flow() {
     q.normalize();
     let (page, total) = query_rules_page(&q).unwrap();
     assert_eq!(total, 1);
+    assert_eq!(page[0].alert_targets.len(), 1);
+
+    let (searched, _) = search_rules("严重", &q).unwrap();
+    assert_eq!(searched.len(), 1);
+
+    let all = query_rules().unwrap();
+    assert_eq!(all.len(), 1);
+    let others = query_rules_not_included_id(&all[0].id.to_string()).unwrap();
+    assert!(others.is_empty());
+
+    update_rule(all[0].id, &Rule {
+        alert_name: "mem high".to_string(),
+        severity: "警告".to_string(),
+        alert_targets: vec![RuleTarget {
+            ip: "10.0.0.2".to_string(),
+            uuid: "u2".to_string(),
+            ..Default::default()
+        }],
+        ..Default::default()
+    })
+    .unwrap();
+    let updated = query_rules().unwrap();
+    assert_eq!(updated[0].alert_name, "mem high");
