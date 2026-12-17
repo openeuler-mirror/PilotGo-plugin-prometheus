@@ -85,3 +85,24 @@ pub fn bpf_specs() -> BpfSpecs {
                 name: MAP_TCP_LINK_MAP,
                 map_type: "hash",
             },
+            MapSpec {
+                name: MAP_TCP_OUTPUT,
+                map_type: "ringbuf",
+            },
+        ],
+    }
+}
+
+/// kprobe 挂载点列表（对应 `Netflow` 中的 link.Kprobe/Kretprobe 调用）。
+pub fn kprobe_targets() -> Vec<(&'static str, &'static str)> {
+    vec![
+        ("kprobe", "tcp_v4_connect"),
+        ("kretprobe", "inet_csk_accept"),
+        ("kprobe", "tcp_sendmsg"),
+        ("kretprobe", "tcp_sendmsg"),
+        ("kprobe", "tcp_cleanup_rbuf"),
+        ("kprobe", "tcp_v4_destroy_sock"),
+        ("tracepoint", "tcp:tcp_destroy_sock"),
+        ("raw_tracepoint", "tcp_destroy_sock"),
+    ]
+}
