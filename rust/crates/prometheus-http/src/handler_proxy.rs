@@ -19,3 +19,23 @@ pub async fn proxy_request(
 ) -> Value {
     let target_url = match build_proxy_url(state, endpoint, query_string) {
         Ok(u) => u,
+        Err(e) => return serde_json::json!({"error": e.to_string()}),
+    };
+    let client = reqwest::Client::new();
+    match client.get(&target_url).send().await {
+        Ok(resp) => match resp.text().await {
+            Ok(body) => parse_prometheus_body(&body)
+                .unwrap_or_else(|e| serde_json::json!({"error": e.to_string()})),
+            Err(e) => serde_json::json!({"error": e.to_string()}),
+        },
+        Err(e) => {
+            tracing::error!("proxy to {} failed: {}", target_url, e);
+            serde_json::json!({"error": e.to_string()})
+        }
+    }
+}
+
+/// 构造查询串（保留所有参数）。
+pub fn encode_query(map: &std::collections::HashMap<String, String>) -> String {
+    let mut pairs: Vec<String> = map
+        .iter()
