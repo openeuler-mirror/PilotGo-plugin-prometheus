@@ -20,3 +20,25 @@ pub const PROG_TCP_SENDMSG_EXIT: &str = "tcp_sendmsg_exit";
 /// 程序名：tcp_set_state。
 pub const PROG_TCP_SET_STATE: &str = "tcp_set_state";
 /// 程序名：tcp_v4_connect。
+pub const PROG_TCP_V4_CONNECT: &str = "tcp_v4_connect";
+/// 程序名：tcp_v4_destroy_sock。
+pub const PROG_TCP_V4_DESTROY_SOCK: &str = "tcp_v4_destroy_sock";
+
+/// map 名：连接跟踪表。
+pub const MAP_TCP_LINK_MAP: &str = "tcp_link_map";
+/// map 名：ringbuf 输出。
+pub const MAP_TCP_OUTPUT: &str = "tcp_output";
+
+/// 程序规格（原 `bpfProgramSpecs` 的纯 Rust 描述）。
+#[derive(Debug, Clone)]
+pub struct ProgramSpec {
+    pub name: &'static str,
+    pub attached: bool,
+}
+
+/// 映射规格（原 `bpfMapSpecs`）。
+#[derive(Debug, Clone)]
+pub struct MapSpec {
+    pub name: &'static str,
+    pub map_type: &'static str,
+}
