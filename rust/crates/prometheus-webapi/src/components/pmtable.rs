@@ -48,3 +48,28 @@ impl Default for PageState {
             total: 0,
             current_page: 1,
             page_size: 20,
+            small: true,
+            background: true,
+        }
+    }
+}
+
+impl PageState {
+    /// 页大小选项（原 `:page-sizes="[20, 25, 50, 75, 100]"`）。
+    pub fn page_sizes() -> [i64; 5] {
+        [20, 25, 50, 75, 100]
+    }
+}
+
+/// 表格组件状态。
+#[derive(Debug, Clone)]
+pub struct PmTable {
+    pub show_check: bool,
+    pub show_search: bool,
+    pub loading: bool,
+    pub table_data: Vec<TableRow>,
+    pub all_hosts: Vec<TableRow>,
+    pub page: PageState,
+    pub key_word: String,
+    pub current_num: usize,
+    pub search_params: HashMap<String, Value>,
