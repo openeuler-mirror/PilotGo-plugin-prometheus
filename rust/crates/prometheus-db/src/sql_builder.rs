@@ -20,3 +20,25 @@ impl SqlOp {
     pub fn as_str(&self) -> &'static str {
         match self {
             SqlOp::Eq => "=",
+            SqlOp::Like => "LIKE",
+            SqlOp::NotEq => "!=",
+            SqlOp::Ge => ">=",
+            SqlOp::Le => "<=",
+        }
+    }
+}
+
+/// 单个 where 条件。
+#[derive(Debug, Clone)]
+pub struct WhereClause {
+    pub column: String,
+    pub op: SqlOp,
+    pub value: String,
+}
+
+impl WhereClause {
+    /// 构造条件。
+    pub fn new(column: &str, op: SqlOp, value: &str) -> Self {
+        Self {
+            column: column.to_string(),
+            op,
