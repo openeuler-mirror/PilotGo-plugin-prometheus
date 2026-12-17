@@ -84,3 +84,24 @@ impl Client {
         callback: CommandCallback,
     ) -> Result<()> {
         validate_batch(batch).map_err(prometheus_common::AppError::biz)?;
+        let results = stub_results(batch, command);
+        tracing::info!(
+            "run command async on {} machines: {}",
+            results.len(),
+            command
+        );
+        callback(results);
+        Ok(())
+    }
+}
+
+/// 全局客户端（原 `plugin.Client`）。
+static CLIENT: Lazy<RwLock<Option<Arc<Client>>>> = Lazy::new(|| RwLock::new(None));
+
+/// 设置全局客户端（原 `plugin.Client = client`）。
+pub fn set_client(client: Client) {
+    if let Ok(mut guard) = CLIENT.write() {
+        *guard = Some(Arc::new(client));
+    }
+}
+
