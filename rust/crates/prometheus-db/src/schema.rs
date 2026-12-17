@@ -115,3 +115,26 @@ pub fn create_table_sql(def: &TableDef) -> String {
         if c.nullable {
             line.push_str(" NULL");
         } else {
+            line.push_str(" NOT NULL");
+        }
+        if c.auto_increment {
+            line.push_str(" AUTO_INCREMENT");
+        }
+        cols.push(line);
+    }
+    if let Some(idx) = def.unique_index {
+        cols.push(format!(
+            "  PRIMARY KEY (id), UNIQUE KEY {} ({})",
+            idx,
+            def.unique_columns.join(",")
+        ));
+    } else {
+        cols.push("  PRIMARY KEY (id)".to_string());
+    }
+    format!("CREATE TABLE IF NOT EXISTS `{}` (\n{}\n)", def.name, cols.join(",\n"))
+}
+
+/// 返回 AutoMigrate 对应的建表语句列表。
+pub fn auto_migrate_sql() -> Vec<String> {
+    tables().iter().map(create_table_sql).collect()
+}
