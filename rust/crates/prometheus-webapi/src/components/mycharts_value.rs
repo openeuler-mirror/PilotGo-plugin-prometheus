@@ -79,3 +79,23 @@ pub fn convert_table_cell(item: &Value, value_expr: &str, value_type: &str) -> V
         .and_then(|arr| arr.get(1))
         .cloned()
         .unwrap_or(Value::Null);
+    match value_type {
+        "byte" => {
+            let text = match &raw {
+                Value::String(s) => s.clone(),
+                other => other.to_string(),
+            };
+            Value::String(handle_byte(&text, 2, "GB"))
+        }
+        "percent" => {
+            let n = raw.as_f64().unwrap_or_else(|| raw.as_str().and_then(|s| s.parse().ok()).unwrap_or(0.0));
+            Value::String(format!("{:.2}%", n * 100.0))
+        }
+        "float" => {
+            let n = raw.as_f64().unwrap_or_else(|| raw.as_str().and_then(|s| s.parse().ok()).unwrap_or(0.0));
+            Value::String(format!("{:.2}", n))
+        }
+        _ => get_value_from_path(&serde_json::json!({"item": item}), value_expr),
+    }
+}
+
