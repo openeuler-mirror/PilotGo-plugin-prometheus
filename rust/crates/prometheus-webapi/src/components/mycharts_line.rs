@@ -21,3 +21,25 @@ pub fn handle_line_data(values: &[Value], target: &str) -> Vec<LineDataPoint> {
         let ts_sec = ts as i64;
         let time_text = format_date(ts_sec, "YYYY-MM-DD HH:ii:ss");
         let raw = value_text(&pair[1]);
+        let item_value = match target {
+            "byte2GB_series" => handle_byte(&raw, 2, "GB"),
+            "byte2KB_series" => handle_byte(&raw, 2, "KB"),
+            "percent_series" => format!("{:.2}", raw.parse::<f64>().unwrap_or(0.0) * 100.0),
+            "speed_series" => format!("{:.2}", raw.parse::<f64>().unwrap_or(0.0)),
+            _ => format!("{:.2}", raw.parse::<f64>().unwrap_or(0.0)),
+        };
+        line_data.push(LineDataPoint {
+            time: ts_sec * 1000,
+            value: [time_text, item_value],
+        });
+    }
+    line_data
+}
+
+fn value_text(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Number(n) => n.to_string(),
+        _ => "0".to_string(),
+    }
+}
