@@ -14,3 +14,18 @@ pub fn shanghai_offset() -> FixedOffset {
 }
 
 /// 毫秒时间戳（字符串）转上海时间字符串 `YYYY-MM-DD HH:MM:SS`。
+pub fn unix_millis_to_shanghai(unix_millis: &str) -> Result<String> {
+    let unix_int: i64 = unix_millis
+        .parse()
+        .map_err(|e: std::num::ParseIntError| AppError::TimeParse(e.to_string()))?;
+    let seconds = unix_int / 1000;
+    let nanos = ((unix_int % 1000) * 1_000_000) as u32;
+    let utc = Utc
+        .timestamp_opt(seconds, nanos)
+        .single()
+        .ok_or_else(|| AppError::TimeParse(format!("invalid unix millis {}", unix_int)))?;
+    let cst = utc.with_timezone(&shanghai_offset());
+    Ok(cst.format("%Y-%m-%d %H:%M:%S").to_string())
+}
+
+/// 当前上海时间 `YYYY-MM-DD HH:MM:SS`。
