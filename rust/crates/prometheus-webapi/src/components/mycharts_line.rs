@@ -87,3 +87,25 @@ pub fn build_series_for_query(query: &ChartQuery, index: usize, line: &Value) ->
     let mut series_list = Vec::new();
     let legend_name = query
         .sqls
+        .get(index)
+        .and_then(|s| s.series_name.clone())
+        .unwrap_or_default();
+    match line {
+        Value::Array(items) => {
+            if items.is_empty() {
+                series_list.push(build_line_series(&format!("系列{}", index + 1), Vec::new()));
+            } else {
+                for item in items {
+                    let device = item
+                        .get("metric")
+                        .and_then(|m| m.get("device"))
+                        .and_then(|d| d.as_str())
+                        .unwrap_or("");
+                    let name = localize_device_name(device);
+                    let values = item
+                        .get("values")
+                        .and_then(|v| v.as_array())
+                        .cloned()
+                        .unwrap_or_default();
+                    series_list.push(build_line_series(
+                        &name,
