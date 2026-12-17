@@ -67,3 +67,26 @@ fn test_filter_prom_and_line_data() {
     assert!(filter_prom(&serde_json::json!({"status": "error"})).as_array().unwrap().is_empty());
     let values = vec![serde_json::json!([1704067200, "12.5"])];
     let points = handle_line_data(&values, "value_series");
+    assert_eq!(points.len(), 1);
+    assert_eq!(points[0].value[1], "12.50");
+    assert_eq!(localize_device_name("dm-0"), "/");
+    assert_eq!(localize_device_name("sda1"), "硬盘sda1");
+    assert_eq!(tooltip_width(5), 360);
+}
+
+#[test]
+fn test_value_helpers() {
+    let result = serde_json::json!({"value": [1704067200, "55"]});
+    assert_eq!(set_value_type("value_series", 1, &result), "55.0");
+    assert_eq!(set_value_type("num_series", 2, &serde_json::json!({"value": [1, "2500"]})), "2.50");
+    let (val, fmt) = set_gauge_type("percent_series", 2, "%", &result);
+    assert_eq!(val, "55.00");
+    assert_eq!(fmt, "{value}%");
+    let _ = ChartQuery::default();
+}
+
+#[test]
+fn test_components_and_views() {
+    let mut auto = AutoComplete::new("请输入关键字");
+    auto.set_all_data(vec![SearchItem::new("严重"), SearchItem::new("警告")]);
+    assert_eq!(auto.query_search("严").len(), 1);
