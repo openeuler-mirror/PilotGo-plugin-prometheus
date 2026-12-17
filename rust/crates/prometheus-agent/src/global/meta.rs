@@ -81,3 +81,23 @@ struct GlobalManagerHolder {
 /// 初始化全局管理器（原 `InitProcTcpManger`）。
 pub fn init_proc_tcp_manager() {
     let manager = Box::leak(Box::new(ProcTcpManager::new()));
+    if let Ok(mut guard) = GLOBAL_MANAGER.inner.write() {
+        *guard = Some(manager);
+    }
+}
+
+/// 获取全局管理器（未初始化时自动初始化）。
+///
+/// 返回静态引用，内部字段通过 `RwLock` 保护，可安全并发访问。
+pub fn global_proc_tcp_manager() -> &'static ProcTcpManager {
+    if let Ok(guard) = GLOBAL_MANAGER.inner.read() {
+        if let Some(m) = *guard {
+            return m;
+        }
+    }
+    let manager = Box::leak(Box::new(ProcTcpManager::new()));
+    if let Ok(mut guard) = GLOBAL_MANAGER.inner.write() {
+        *guard = Some(manager);
+    }
+    manager
+}
