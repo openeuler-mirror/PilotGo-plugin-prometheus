@@ -70,3 +70,27 @@ impl Default for MyEcharts {
             series_count: 0,
             search_step: 15,
             mac_ip: String::new(),
+        }
+    }
+}
+
+impl MyEcharts {
+    /// 计算区间查询步长（原 `getPromeData` 中 `search_step` 逻辑）。
+    pub fn compute_search_step(&self) -> i64 {
+        let new_step = (self.props.end_time - self.props.start_time) / 10000;
+        if new_step > 15 {
+            new_step
+        } else {
+            15
+        }
+    }
+
+    /// 将 `{macIp}` 占位符替换为当前主机地址。
+    pub fn render_sql(sql: &str, query_ip: &str) -> String {
+        sql.replace("{macIp}", query_ip)
+    }
+
+    /// 构造区间查询请求（原 `getPromeData` 中 `getPromeRange` 调用）。
+    pub fn range_request(&mut self, sql: &str, query_ip: &str) -> RequestConfig {
+        self.search_step = self.compute_search_step();
+        let params = serde_json::json!({
