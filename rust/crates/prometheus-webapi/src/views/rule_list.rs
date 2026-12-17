@@ -55,3 +55,22 @@ impl RuleListView {
         }
         Some(serde_json::json!({ "id": row.id }))
     }
+
+    /// 自动补全搜索（原 `handleSearch`）。
+    pub fn handle_search_params(&self, value_value: &str, level_key: &str) -> serde_json::Value {
+        let search_word = if level_key == value_value { level_key } else { "" };
+        serde_json::json!({ "search": search_word })
+    }
+
+    /// 回车搜索（原 `searchInputKey`）。
+    pub fn search_input_key_params(&self, level_key: &str) -> serde_json::Value {
+        serde_json::json!({ "search": level_key })
+    }
+
+    /// 刷新状态（原 `handleRefresh`）。
+    pub fn refresh(&mut self, is_first_page: bool) -> bool {
+        self.search_level.clear();
+        is_first_page
+    }
+
+    /// 设置规则级别选项（原 `getAllMetrics`）。
