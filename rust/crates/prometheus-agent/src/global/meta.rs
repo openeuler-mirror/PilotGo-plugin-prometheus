@@ -1,0 +1,21 @@
+//! TCP 指标全局管理器。
+//!
+//! 对应 `agent/probes/network/global/meta.go`：
+//! `TcpMetrics` / `ProcTcpMetrics` / `ProcTcpFlow` / `ProcTcpManager`
+//! 以及 `Global_ProcTcpManager` 与 `InitProcTcpManger`。
+
+use std::collections::{HashMap, HashSet};
+use std::sync::RwLock;
+
+/// 单条 TCP 连接的指标（原 `TcpMetrics`）。
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TcpMetrics {
+    pub pid: u32,
+    pub s_ip: String,
+    pub s_port: u16,
+    /// 客户端地址集合，key: "ip:port"（原 `Clients_addr_map sync.Map`）。
+    pub clients_addr_map: HashSet<String>,
+    pub family: u16,
+    pub role: String,
+    pub comm: String,
+    pub opt_family: u16,
