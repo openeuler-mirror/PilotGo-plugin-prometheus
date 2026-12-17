@@ -88,3 +88,25 @@ impl AlertFilter {
         }
         if !self.ip.is_empty() {
             segs.push(format!("ip LIKE '%{}%'", self.ip));
+        }
+        if !self.level.is_empty() {
+            segs.push(format!("alert_level = '{}'", self.level));
+        }
+        if !self.handle_state.is_empty() {
+            segs.push(format!("handle_state = '{}'", self.handle_state));
+        }
+        if self.alert_start.is_complete() {
+            segs.push("to_timestamp(alert_time, 'YYYY-MM-DD HH24:MI:SS') between start and end".to_string());
+        }
+        if self.alert_end.is_complete() {
+            segs.push("to_timestamp(alert_end_time, 'YYYY-MM-DD HH24:MI:SS') between start and end".to_string());
+        }
+        segs
+    }
+}
+
+/// 按 id 倒序排序。
+pub fn sorted_desc(mut items: Vec<Alert>) -> Vec<Alert> {
+    items.sort_by(|a, b| b.id.cmp(&a.id));
+    items
+}
