@@ -40,3 +40,24 @@ pub fn compute_flow_for_pid(pid: u32) -> Option<(u64, u64)> {
 
     let mut flow_map = manager.proc_tcp_flow_map.write().ok()?;
     if let Some(proc_flow) = flow_map.get_mut(&pid) {
+        proc_flow.tx_flow = tx_flow;
+        proc_flow.rx_flow = rx_flow;
+    }
+    Some((tx_flow, rx_flow))
+}
+
+/// 轮询主循环（原 `flow.TcpNetFlow`）。
+pub async fn tcp_net_flow(mut stop_ch: watch::Receiver<bool>) {
+    let mut ticker = tokio::time::interval(Duration::from_secs(1));
+    loop {
+        if *stop_ch.borrow() {
+            return;
+        }
+        tokio::select! {
+            changed = stop_ch.changed() => {
+                if changed.is_err() || *stop_ch.borrow() {
+                    return;
+                }
+            }
+            _ = ticker.tick() => {
+                let pids: Vec<u32> = match global_proc_tcp_manager().proc_tcp_metrics_map.read() {
