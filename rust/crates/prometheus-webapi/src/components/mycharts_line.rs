@@ -1,0 +1,23 @@
+//! MyEcharts 折线图数据处理（对应 `web/src/components/MyEcharts.vue` 的
+//! `handle_line_data` 与 `set_line_type` 逻辑）。
+
+use prometheus_model::web_chart::{ChartQuery, LineDataPoint, LineSeries};
+use serde_json::Value;
+
+use crate::utils::chart_data::handle_byte;
+use crate::utils::date_format::format_date;
+
+/// 折线数据点转换（原 `handle_line_data`）。
+///
+/// `values` 为 Prometheus range 查询的 `[[ts, "value"], ...]` 数组。
+pub fn handle_line_data(values: &[Value], target: &str) -> Vec<LineDataPoint> {
+    let mut line_data = Vec::new();
+    for value_item in values {
+        let pair = match value_item.as_array() {
+            Some(arr) if arr.len() >= 2 => arr,
+            _ => continue,
+        };
+        let ts = pair[0].as_f64().unwrap_or(0.0);
+        let ts_sec = ts as i64;
+        let time_text = format_date(ts_sec, "YYYY-MM-DD HH:ii:ss");
+        let raw = value_text(&pair[1]);
