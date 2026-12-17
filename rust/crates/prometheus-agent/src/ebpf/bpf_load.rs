@@ -70,3 +70,26 @@ pub fn load_bpf_objects() -> Result<BpfObjects> {
 }
 
 /// 聚合关闭多个可关闭项（原 `_BpfClose`）。
+pub fn bpf_close_all<K: Fn(&str) -> Result<()>>(
+    names: &[&str],
+    closer: K,
+) -> Result<()> {
+    for name in names {
+        closer(name)?;
+    }
+    Ok(())
+}
+
+/// 默认桩加载器：不加载真实 BPF，轮询返回空事件。
+pub struct StubEbpfLoader {
+    closed: AtomicBool,
+    objects: BpfObjects,
+}
+
+impl StubEbpfLoader {
+    /// 构造桩加载器。
+    pub fn new() -> Self {
+        Self {
+            closed: AtomicBool::new(false),
+            objects: BpfObjects::new(),
+        }
