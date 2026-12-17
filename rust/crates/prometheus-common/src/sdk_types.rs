@@ -64,3 +64,25 @@ pub struct CmdResult {
 }
 
 /// 批量执行参数（原 `common.Batch`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Batch {
+    #[serde(rename = "machineUUIDs", default)]
+    pub machine_uuids: Vec<String>,
+}
+
+/// 扩展类型。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ExtentionKind {
+    /// 机器扩展（原 `common.ExtentionMachine`）。
+    Machine,
+    /// 页面扩展（原 `common.ExtentionPage`）。
+    Page,
+}
+
+/// 扩展定义（原 `common.Extention`，机器/页面扩展的公共描述）。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Extention {
+    #[serde(rename = "type")]
+    pub kind: ExtentionKind,
+    #[serde(rename = "name")]
+    pub name: String,
