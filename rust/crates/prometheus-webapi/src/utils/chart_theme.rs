@@ -70,3 +70,27 @@ pub struct OpacityStyle {
 pub struct LineOpt {
     pub color: Vec<String>,
     pub tooltip: TooltipOption,
+    pub legend: Value,
+    #[serde(rename = "dataZoom")]
+    pub data_zoom: Vec<Value>,
+    pub grid: Value,
+    #[serde(rename = "xAxis")]
+    pub x_axis: AxisOption,
+    #[serde(rename = "yAxis")]
+    pub y_axis: AxisOption,
+    pub series: Vec<LineSeriesOption>,
+}
+
+/// 构造默认折线图配置（原 `line_opt` 常量）。
+pub fn line_opt() -> LineOpt {
+    LineOpt {
+        color: E_COLORS.iter().map(|s| s.to_string()).collect(),
+        tooltip: TooltipOption {
+            show: true,
+            trigger: "axis".to_string(),
+            confine: true,
+            background_color: "rgba(255,255,255,1)".to_string(),
+            extra_css_text: "min-height:130px;".to_string(),
+            transition_duration: 0.4,
+        },
+        legend: serde_json::json!({
