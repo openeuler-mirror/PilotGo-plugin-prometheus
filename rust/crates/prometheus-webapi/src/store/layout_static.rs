@@ -48,3 +48,28 @@ pub fn panel_cpu_cores() -> ChartPanel {
     ChartPanel {
         x: 2,
         y: 0,
+        w: 2,
+        h: 4,
+        id: "1".to_string(),
+        is_static: true,
+        display: true,
+        title: "CPU核数".to_string(),
+        query: ChartQuery {
+            sqls: vec![ChartSql {
+                sql: "count(count(node_cpu_seconds_total{group=\"\",instance=\"{macIp}\",mode=\"system\"}) by (cpu))".to_string(),
+                ..Default::default()
+            }],
+            chart_type: "value".to_string(),
+            is_value: true,
+            interval: Some(5),
+            target: "value_series".to_string(),
+            unit: "个".to_string(),
+            float: 0,
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 2：内存总量。
+pub fn panel_memory_total() -> ChartPanel {
