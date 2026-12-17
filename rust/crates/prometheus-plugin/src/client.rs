@@ -105,3 +105,24 @@ pub fn set_client(client: Client) {
     }
 }
 
+/// 获取全局客户端（原 `plugin.Client` 解引用）。
+pub fn client() -> Option<Arc<Client>> {
+    CLIENT.read().ok().and_then(|g| g.clone())
+}
+
+/// 同 [`client`]，语义化别名。
+pub fn get_client() -> Option<Arc<Client>> {
+    client()
+}
+
+/// 调用全局客户端下发命令。
+pub fn run_command_async(
+    batch: &Batch,
+    command: &str,
+    callback: CommandCallback,
+) -> Result<()> {
+    match client() {
+        Some(c) => c.run_command_async(batch, command, callback),
+        None => Err(prometheus_common::AppError::biz("plugin client not initialized")),
+    }
+}
