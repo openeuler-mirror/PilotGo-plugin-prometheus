@@ -59,3 +59,23 @@ pub struct AlertRule {
 impl AlertRule {
     /// 构造规则项。
     pub fn build(
+        alert_name: &str,
+        expression: &str,
+        forsearch: &str,
+        severity: &str,
+        metric: &str,
+        description: &str,
+        summary: &str,
+    ) -> Self {
+        Self {
+            alert_name: alert_name.to_string(),
+            expression: expression.to_string(),
+            forsearch: serde_json::Value::String(forsearch.to_string()),
+            labels: AlertRuleLabels {
+                severity: severity.to_string(),
+                metric: metric.to_string(),
+            },
+            annotations: AlertRuleAnnotations {
+                description: description.to_string(),
+                summary: summary.to_string(),
+            },
