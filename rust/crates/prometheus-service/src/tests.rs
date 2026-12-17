@@ -42,3 +42,25 @@ fn test_extentions_and_permissions() {
         vec!["monitor_operate/button".to_string(), "monitor/menu".to_string()]
     );
 }
+
+#[test]
+fn test_rule_levels_and_dedup() {
+    store().clear();
+    let levels = get_rule_levels();
+    assert_eq!(levels.len(), 4);
+    let merged = remove_duplicates(
+        &["a".to_string(), "b".to_string()],
+        &["b".to_string(), "c".to_string()],
+    );
+    assert_eq!(merged, vec!["a".to_string(), "b".to_string(), "c".to_string()]);
+}
+
+#[test]
+fn test_alert_keys_and_time() {
+    let time = utc_time_to_asia("2024-10-29T08:00:00Z").unwrap();
+    assert_eq!(time, "2024-10-29 16:00:00");
+    let rule = Rule {
+        alert_name: "cpu".to_string(),
+        monitor_metrics: METRIC_CPU.to_string(),
+        alarm_threshold: "80".to_string(),
+        forsearch: "15".to_string(),
