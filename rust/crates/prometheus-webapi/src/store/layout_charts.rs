@@ -187,3 +187,29 @@ pub fn panel_disk_avail() -> ChartPanel {
         column("avail", "可用空间(GB)"),
     ];
     sql1.column_value = vec![
+        column_value("filesystem", "item.metric.fstype", ""),
+        column_value("zone", "item.metric.mountpoint", ""),
+        column_value("avail", "item.value[1]", "byte"),
+    ];
+
+    let mut sql2 = range_sql(
+        "1-(node_filesystem_free_bytes{group=\"\",instance=\"{macIp}\",fstype=~\"ext4|xfs\"} / node_filesystem_size_bytes{group=\"\",instance=\"{macIp}\",fstype=~\"ext4|xfs\"})",
+        None,
+        "",
+    );
+    sql2.start = None;
+    sql2.end = None;
+    sql2.series_name = None;
+    sql2.column_list = vec![column("use", "使用率")];
+    sql2.column_value = vec![column_value("use", "item.value[1]", "percent")];
+
+    ChartPanel {
+        x: 8,
+        y: 18,
+        w: 8,
+        h: 7,
+        id: "12".to_string(),
+        is_static: false,
+        display: true,
+        title: "各分区可用空间".to_string(),
+        query: ChartQuery {
