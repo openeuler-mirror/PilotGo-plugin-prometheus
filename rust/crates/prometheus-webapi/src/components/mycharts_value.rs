@@ -99,3 +99,23 @@ pub fn convert_table_cell(item: &Value, value_expr: &str, value_type: &str) -> V
     }
 }
 
+/// 表格数据整理（原 `set_table_type` 中 `nestedArray` + rowData 合并）。
+///
+/// 返回按行索引合并后的表格行列表。
+pub fn build_table_rows(result: &[Value]) -> Vec<Value> {
+    let nested = nested_array(result);
+    let row_count = nested.first().map(|v| v.len()).unwrap_or(0);
+    let mut rows = Vec::new();
+    for index in 0..row_count {
+        let mut row = serde_json::Map::new();
+        for col in nested.iter() {
+            if let Some(Value::Object(map)) = col.get(index) {
+                for (k, v) in map {
+                    row.insert(k.clone(), v.clone());
+                }
+            }
+        }
+        rows.push(Value::Object(row));
+    }
+    rows
+}
