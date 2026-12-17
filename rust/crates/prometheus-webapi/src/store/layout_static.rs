@@ -217,3 +217,27 @@ pub fn static_panels() -> Vec<ChartPanel> {
         panel_uptime(),
         panel_cpu_cores(),
         panel_memory_total(),
+        panel_filefd(),
+        panel_cpu_usage(),
+        panel_cpu_iowait(),
+        panel_memory_usage(),
+        panel_root_usage(),
+    ]
+}
+
+/// 构造表格列定义（辅助用于动态面板）。
+pub fn column(prop: &str, label: &str) -> ChartColumn {
+    ChartColumn {
+        prop: prop.to_string(),
+        label: label.to_string(),
+    }
+}
+
+/// 构造表格列取值规则。
+pub fn column_value(prop: &str, value: &str, value_type: &str) -> ChartColumnValue {
+    ChartColumnValue {
+        prop: prop.to_string(),
+        value: value.to_string(),
+        value_type: value_type.to_string(),
+    }
+}
