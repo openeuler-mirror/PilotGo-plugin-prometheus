@@ -36,3 +36,22 @@ impl AlertListView {
                 self.unable_finish.push(item.clone());
             }
             if item.blocks_confirm() {
+                self.unable_confirm.push(item.clone());
+            }
+        }
+        self.checked_count = self.checked_ids.len();
+    }
+
+    /// 全选回调（原 `handleAllCheckHost`）。
+    pub fn handle_all_check_host(&mut self, checked_rows: &[WebAlert]) {
+        self.handle_select(checked_rows);
+    }
+
+    /// 构造状态变更请求体（原 `changeAlertState`）。
+    pub fn build_state_change_body(&self, state: &str) -> serde_json::Value {
+        serde_json::json!({
+            "ids": self.checked_ids,
+            "state": state
+        })
+    }
+
