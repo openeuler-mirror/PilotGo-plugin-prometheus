@@ -85,3 +85,24 @@ fn test_runresult_processing() {
         stdout: "安装成功".to_string(),
         ..Default::default()
     };
+    assert!(result_opt_stdout(&res));
+    process_result(&res, "install").unwrap();
+    let objects = prometheus_targets_update().unwrap();
+    assert!(!objects.is_empty());
+
+    let search = search_alerts("", "", "", "", "活跃", AlertTime::default(), AlertTime::default());
+    assert!(search.is_ok());
+
+    let rule = Rule {
+        id: 99,
+        alert_name: "r".to_string(),
+        alert_label: "l".to_string(),
+        alert_targets: vec![RuleTarget {
+            ip: "10.0.0.9".to_string(),
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let _ = rule.target_ips();
+    let _ = get_extentions();
+}
