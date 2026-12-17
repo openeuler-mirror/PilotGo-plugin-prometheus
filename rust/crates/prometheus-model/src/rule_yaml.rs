@@ -79,3 +79,23 @@ impl AlertRule {
                 description: description.to_string(),
                 summary: summary.to_string(),
             },
+        }
+    }
+}
+
+impl AlertRuleYaml {
+    /// 构造单个 group 的 rules 文件。
+    pub fn single_group(rule_name: &str, alert_rules: Vec<AlertRule>) -> Self {
+        Self {
+            groups: vec![AlertRules {
+                rule_name: rule_name.to_string(),
+                alert_rules,
+            }],
+        }
+    }
+
+    /// 序列化为 yaml 文本。
+    pub fn to_yaml_string(&self) -> Result<String, serde_yaml::Error> {
+        serde_yaml::to_string(self)
+    }
+}
