@@ -17,3 +17,22 @@ pub fn start_time() -> i64 {
 pub fn end_time() -> i64 {
     chrono::Utc::now().timestamp()
 }
+
+/// 过滤 Prometheus 接口返回的数据（原 `filterProm`）。
+///
+/// 若 `status == success` 且 `result` 非空：
+/// - result 长度为 1 时返回单个对象；
+/// - 否则返回数组；
+/// - 否则返回空数组。
+pub fn filter_prom(res: &Value) -> Value {
+    let status_ok = res
+        .get("data")
+        .and_then(|d| d.get("status"))
+        .and_then(|s| s.as_str())
+        .map(|s| s == "success")
+        .unwrap_or(false);
+    if !status_ok {
+        return Value::Array(Vec::new());
+    }
+    let result = res
+        .get("data")
