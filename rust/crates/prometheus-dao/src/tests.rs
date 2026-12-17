@@ -70,3 +70,26 @@ fn test_alert_dao_flow() {
 
 #[test]
 fn test_rule_dao_flow() {
+    reset_store();
+    let rule = Rule {
+        alert_name: "cpu high".to_string(),
+        custom_desc: "desc".to_string(),
+        monitor_metrics: "cpu使用率".to_string(),
+        alarm_threshold: "80".to_string(),
+        forsearch: "15".to_string(),
+        severity: "严重".to_string(),
+        alert_label: "label-1".to_string(),
+        alert_targets: vec![RuleTarget {
+            ip: "10.0.0.1".to_string(),
+            uuid: "u1".to_string(),
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    save_rule_list(&rule).unwrap();
+    assert!(save_rule_list(&rule).is_err());
+
+    let mut q = PaginationQ::new(1, 10);
+    q.normalize();
+    let (page, total) = query_rules_page(&q).unwrap();
+    assert_eq!(total, 1);
