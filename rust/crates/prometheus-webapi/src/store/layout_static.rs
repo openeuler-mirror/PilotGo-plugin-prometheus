@@ -23,3 +23,28 @@ pub fn panel_uptime() -> ChartPanel {
         id: "0".to_string(),
         is_static: true,
         display: true,
+        title: "运行时间".to_string(),
+        query: ChartQuery {
+            sqls: vec![ChartSql {
+                sql: "(time()-node_boot_time_seconds{group=\"\",instance=\"{macIp}\"})/(60*60*24)".to_string(),
+                ..Default::default()
+            }],
+            chart_type: "value".to_string(),
+            range: false,
+            is_value: true,
+            is_chart: false,
+            interval: Some(5),
+            target: "value_series".to_string(),
+            unit: "天".to_string(),
+            float: 2,
+            ..Default::default()
+        },
+        value: None,
+    }
+}
+
+/// 面板 1：CPU 核数。
+pub fn panel_cpu_cores() -> ChartPanel {
+    ChartPanel {
+        x: 2,
+        y: 0,
