@@ -82,3 +82,23 @@ pub struct ActiveTarget {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct TargetLabels {
     #[serde(default)]
+    pub instance: String,
+    #[serde(rename = "job", default)]
+    pub job: String,
+}
+
+/// `/api/v1/targets` 响应 data。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TargetsData {
+    #[serde(rename = "activeTargets", default)]
+    pub active_targets: Vec<ActiveTarget>,
+}
+
+/// `/api/v1/targets` 顶层响应。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TargetsResponse {
+    #[serde(default)]
+    pub status: String,
+    #[serde(default)]
+    pub data: TargetsData,
+}
