@@ -50,3 +50,20 @@ pub struct Etcd {
     #[serde(rename = "menu_name", default)]
     pub menu_name: String,
     #[serde(default)]
+    pub icon: String,
+}
+
+/// 服务端总配置（原 `ServerConfig`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ServerConfig {
+    #[serde(rename = "prometheus_server", default)]
+    pub prometheus_server: PrometheusServer,
+    #[serde(rename = "http_server", default)]
+    pub http_server: HttpServer,
+    #[serde(rename = "log", default)]
+    pub logopts: crate::log_opts::LogOpts,
+    #[serde(rename = "mysql", default)]
+    pub mysql: MysqlDBInfo,
+    #[serde(rename = "etcd", default)]
+    pub etcd: Etcd,
+}
