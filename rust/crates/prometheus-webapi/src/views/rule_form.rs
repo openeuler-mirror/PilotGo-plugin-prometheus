@@ -85,3 +85,24 @@ impl RuleFormView {
         crate::views::rule_form_validate::validate_form_fields(
             &self.form.alert_name,
             &self.form.metrics,
+            &self.form.severity,
+            self.form.input_severity.as_deref().unwrap_or(""),
+            self.show_level_input,
+            &self.form.threshold_text(),
+            &self.form.duration_text(),
+            &self.form.desc,
+            self.form.ips.as_deref().unwrap_or(&[]),
+        )?;
+        self.isLoading = true;
+        Ok(())
+    }
+
+    /// 是否为更新提交（原 `props.isUpdate ? updateRule() : addRule()`）。
+    pub fn submit_kind(&self) -> &'static str {
+        if self.is_update {
+            "update"
+        } else {
+            "add"
+        }
+    }
+}
