@@ -120,3 +120,27 @@ fn query_response(
     } else {
         match query_alerts() {
             Ok((data, total)) => finish(data, total as i64, pq, do_paging),
+            Err(e) => fail_json(&e.to_string()),
+        }
+    }
+}
+
+fn finish<T: serde::Serialize>(
+    data: T,
+    total: i64,
+    pq: &mut PaginationQ,
+    do_paging: bool,
+) -> Json<Value> {
+    if !do_paging {
+        return page_json(data, total, pq.page, pq.page_size);
+    }
+    match data_paging(pq, &[data], total as usize) {
+        Ok(lists) => page_json(lists, total, pq.page, pq.page_size),
+        Err(e) => fail_json(&e.to_string()),
+    }
+}
+
+/// 告警状态候选值（与 `GetMonitorMetricsAndAlertLevel` 一致）。
+pub fn alert_state_options() -> Vec<String> {
+    ALERT_STATES.iter().map(|s| s.to_string()).collect()
+}
