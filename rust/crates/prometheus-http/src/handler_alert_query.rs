@@ -23,3 +23,28 @@ pub fn parse_alert_time_range(raw: &Option<String>) -> Result<AlertTime, String>
 }
 
 /// 告警查询（原 `QuerySearchAlerts`），返回统一 JSON 结果。
+pub async fn query_search_alerts(Query(q): Query<AlertQuery>) -> Json<Value> {
+    let mut pq = PaginationQ {
+        page: q.page.unwrap_or(0),
+        page_size: q.page_size.unwrap_or(0),
+        ..Default::default()
+    };
+
+    let name_filter = q.alert_name.clone().unwrap_or_default();
+    let ip_filter = q.ip.clone().unwrap_or_default();
+    let level_filter = q.level.clone().unwrap_or_default();
+    let state_filter = q.handle_state.clone().unwrap_or_default();
+    let alert_status = q.state.clone().unwrap_or_default();
+    let search_args = q.search.clone().unwrap_or_default();
+
+    let as_time = match parse_alert_time_range(&q.alert_start) {
+        Ok(v) => v,
+        Err(e) => return clean_json(fail(&e)),
+    };
+    let ae_time = match parse_alert_time_range(&q.alert_end) {
+        Ok(v) => v,
+        Err(e) => return clean_json(fail(&e)),
+    };
+
+    let paged = q.paged.clone().unwrap_or_default();
+    let searching = search_args == "true";
