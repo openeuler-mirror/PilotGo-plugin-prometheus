@@ -40,3 +40,24 @@ pub fn process_alerts_db(old: Vec<Alert>, new: &[AlertResponse]) -> Result<()> {
 /// 以上一次远端告警为基准同步（轮询阶段，原 `processAlerts(prevAlerts, alertList)`）。
 pub fn process_alerts_remote(old: &[AlertResponse], new: &[AlertResponse]) -> Result<()> {
     let mut old_map: HashMap<String, Alert> = HashMap::new();
+    for item in old {
+        let pseudo = Alert {
+            alert_name: item.labels.alert_name.clone(),
+            group_id: item.labels.group.clone(),
+            ip: item.instance_ip(),
+            ..Default::default()
+        };
+        old_map.insert(get_alert_key(item), pseudo);
+    }
+    sync_alerts(old_map, new)
+}
+
+/// 通用增量同步。
+pub fn sync_alerts(old_map: HashMap<String, Alert>, new: &[AlertResponse]) -> Result<()> {
+    let mut new_map: HashMap<String, AlertResponse> = HashMap::new();
+    for item in new {
+        new_map.insert(get_alert_key(item), item.clone());
+    }
+
+    for (item_key, prev_alert) in old_map.iter() {
+        if new_map.contains_key(item_key) {
