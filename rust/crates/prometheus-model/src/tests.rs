@@ -78,3 +78,23 @@ fn test_alert_rule_yaml_roundtrip() {
 }
 
 #[test]
+fn test_web_config_rule_default() {
+    let form = WebConfigRule::form_default();
+    assert_eq!(form.duration_text(), "15");
+    let rule = form.to_rule();
+    assert_eq!(rule.forsearch, "15");
+    let rule2 = Rule {
+        alert_targets: vec![
+            crate::rule::RuleTarget {
+                ip: "1.1.1.1".to_string(),
+                ..Default::default()
+            },
+            crate::rule::RuleTarget {
+                ip: "1.1.1.1".to_string(),
+                ..Default::default()
+            },
+        ],
+        ..Default::default()
+    };
+    assert_eq!(rule2.target_ips().len(), 1);
+}
