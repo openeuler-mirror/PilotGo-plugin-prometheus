@@ -22,3 +22,27 @@ pub struct MyEchartsProps {
     pub query: ChartQuery,
     pub time_change: f64,
     pub start_time: i64,
+    pub end_time: i64,
+    pub is_new_time: bool,
+}
+
+impl Default for MyEchartsProps {
+    fn default() -> Self {
+        Self {
+            query: ChartQuery::default(),
+            time_change: 0.0,
+            start_time: 0,
+            end_time: 0,
+            is_new_time: false,
+        }
+    }
+}
+
+impl MyEchartsProps {
+    /// 从大屏面板构造。
+    pub fn from_panel(panel: &ChartPanel) -> Self {
+        Self {
+            query: panel.query.clone(),
+            ..Default::default()
+        }
+    }
