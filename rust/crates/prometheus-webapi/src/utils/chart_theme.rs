@@ -94,3 +94,27 @@ pub fn line_opt() -> LineOpt {
             transition_duration: 0.4,
         },
         legend: serde_json::json!({
+            "show": true,
+            "orient": "horizontal",
+            "right": 10,
+            "top": 0,
+            "textStyle": {"color": "#888"},
+            "icon": "circle"
+        }),
+        data_zoom: vec![serde_json::json!({
+            "show": true,
+            "type": "slider",
+            "realtime": true,
+            "start": 65,
+            "end": 100,
+            "height": 18,
+            "showDetail": false,
+            "backgroundColor": "#fff",
+            "borderColor": "#DDE0E7",
+            "brushSelect": false,
+            "handleSize": "90%",
+            "handleIcon": "path://M306.1,413c0,2.2-1.8,4-4,4h-59.8c-2.2,0-4-1.8-4-4V200.8c0-2.2,1.8-4,4-4h59.8c2.2,0,4,1.8,4,4V413z"
+        })],
+        grid: serde_json::json!({
+            "top": "12%",
+            "left": "2%",
