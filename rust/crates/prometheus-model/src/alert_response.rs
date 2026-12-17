@@ -18,3 +18,23 @@ pub struct AlertLabels {
     #[serde(rename = "instance", default)]
     pub instance: String,
     #[serde(rename = "job", default)]
+    pub job: String,
+    #[serde(rename = "severity", default)]
+    pub severity: String,
+    #[serde(rename = "metric", default)]
+    pub metric: String,
+}
+
+/// 告警注解。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct AlertAnnotations {
+    #[serde(rename = "description", default)]
+    pub description: String,
+    #[serde(rename = "summary", default)]
+    pub summary: String,
+}
+
+/// 单条 Prometheus 告警（原 `model.AlertResponse`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct AlertResponse {
+    #[serde(default)]
