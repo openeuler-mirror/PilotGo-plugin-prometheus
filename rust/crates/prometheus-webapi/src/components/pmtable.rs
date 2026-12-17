@@ -123,3 +123,27 @@ impl PmTable {
         self.page.total = total;
     }
 
+    /// 模糊搜索过滤（原 `querySearch` / `createFilter`，忽略大小写前缀匹配 ip）。
+    pub fn query_search(&self, query_string: &str) -> Vec<TableRow> {
+        if query_string.is_empty() {
+            return self.all_hosts.clone();
+        }
+        let lower = query_string.to_lowercase();
+        self.all_hosts
+            .iter()
+            .filter(|host| host.ip.to_lowercase().starts_with(&lower))
+            .cloned()
+            .collect()
+    }
+
+    /// 搜索事件（原 `handleSearch`）：重置页码、清空选择、记录参数。
+    pub fn handle_search(&mut self, params: HashMap<String, Value>) {
+        self.page.current_page = 1;
+        self.selection.reset_all();
+        self.table_data.clear();
+        self.all_hosts.clear();
+        self.search_params = params;
+        self.loading = true;
+    }
+
+    /// IP 搜索（原 `handleIpSearch`）。
