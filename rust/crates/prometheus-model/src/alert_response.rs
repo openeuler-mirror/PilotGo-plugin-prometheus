@@ -58,3 +58,23 @@ impl AlertResponse {
     /// 提取 instance 中冒号前的 IP。
     pub fn instance_ip(&self) -> String {
         self.labels
+            .instance
+            .split(':')
+            .next()
+            .unwrap_or("")
+            .to_string()
+    }
+}
+
+/// 响应 data 段（原匿名 struct `Data`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct AlertsData {
+    #[serde(default)]
+    pub alerts: Vec<AlertResponse>,
+}
+
+/// `/api/v1/alerts` 顶层响应（原 `model.AlertsResponse`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct AlertsResponse {
+    #[serde(default)]
+    pub status: String,
