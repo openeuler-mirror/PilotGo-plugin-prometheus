@@ -37,3 +37,22 @@ pub struct AlertSearchQuery {
 
 impl AlertSearchQuery {
     /// search 参数是否等于 "true"（原 `searchArgs == "true"`）。
+    pub fn is_searching(&self) -> bool {
+        self.search == "true"
+    }
+
+    /// paged 参数是否等于 "false"（原 `Ifpage == "false"`）。
+    pub fn is_not_paged(&self) -> bool {
+        self.paged == "false"
+    }
+}
+
+/// 处理状态批量更新请求体（原 `UpdateHandleState` 匿名 struct）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct UpdateStateBody {
+    #[serde(default)]
+    pub ids: Vec<i32>,
+    #[serde(default)]
+    pub state: String,
+}
+
