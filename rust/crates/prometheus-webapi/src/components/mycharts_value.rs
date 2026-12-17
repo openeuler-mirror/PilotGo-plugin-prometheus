@@ -59,3 +59,23 @@ pub fn set_gauge_type(target: &str, float: i32, unit: &str, result: &Value) -> (
     (value, formatter)
 }
 
+/// 读取对象路径（原 `getValueFromPath`）。
+pub fn get_value_from_path(obj: &Value, path: &str) -> Value {
+    let mut cur = obj;
+    for part in path.split('.') {
+        match cur.get(part) {
+            Some(next) => cur = next,
+            None => return Value::Null,
+        }
+    }
+    cur.clone()
+}
+
+/// 表格单元格值转换（原 `set_table_type` 中 switch）。
+pub fn convert_table_cell(item: &Value, value_expr: &str, value_type: &str) -> Value {
+    let raw = item
+        .get("value")
+        .and_then(|v| v.as_array())
+        .and_then(|arr| arr.get(1))
+        .cloned()
+        .unwrap_or(Value::Null);
