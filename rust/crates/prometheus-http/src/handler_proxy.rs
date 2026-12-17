@@ -39,3 +39,23 @@ pub async fn proxy_request(
 pub fn encode_query(map: &std::collections::HashMap<String, String>) -> String {
     let mut pairs: Vec<String> = map
         .iter()
+        .map(|(k, v)| format!("{}={}", k, v))
+        .collect();
+    pairs.sort();
+    pairs.join("&")
+}
+
+/// `GET /query`（原 `Query`）。
+pub async fn query(
+    State(state): State<AppState>,
+    Query(params): Query<std::collections::HashMap<String, String>>,
+) -> Json<Value> {
+    let qs = encode_query(&params);
+    let qs = if qs.is_empty() { None } else { Some(qs.as_str()) };
+    Json(proxy_request(&state, PromEndpoint::Query, qs).await)
+}
+
+/// `GET /query_range`（原 `QueryRange`）。
+pub async fn query_range(
+    State(state): State<AppState>,
+    Query(params): Query<std::collections::HashMap<String, String>>,
