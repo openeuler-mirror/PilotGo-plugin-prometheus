@@ -42,3 +42,25 @@ pub struct MapSpec {
     pub name: &'static str,
     pub map_type: &'static str,
 }
+
+/// 完整 BPF 规格（原 `bpfSpecs`：组合程序与映射）。
+#[derive(Debug, Clone)]
+pub struct BpfSpecs {
+    pub programs: Vec<ProgramSpec>,
+    pub maps: Vec<MapSpec>,
+}
+
+/// 返回全部程序名。
+pub fn bpf_program_names() -> Vec<&'static str> {
+    vec![
+        PROG_BPF_RAW_TRACE_TCP_DESTROY_SOCK,
+        PROG_BPF_TRACE_TCP_DESTROY_SOCK_FUNC,
+        PROG_INET_CSK_ACCEPT_EXIT,
+        PROG_TCP_CLEANUP_RBUF,
+        PROG_TCP_SENDMSG,
+        PROG_TCP_SENDMSG_EXIT,
+        PROG_TCP_SET_STATE,
+        PROG_TCP_V4_CONNECT,
+        PROG_TCP_V4_DESTROY_SOCK,
+    ]
+}
