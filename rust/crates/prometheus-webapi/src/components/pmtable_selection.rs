@@ -48,3 +48,28 @@ impl SelectionState {
                 self.checked_rows.retain(|r| r.id != row.id);
             }
             return SelectEvent {
+                rows: self.checked_rows.iter().map(|r| r.id).collect(),
+                select_type: "全选".to_string(),
+            };
+        }
+        if self.is_check_current {
+            if is_selected {
+                self.checked_current_rows.push(row.clone());
+            } else {
+                self.checked_current_rows.retain(|r| r.id != row.id);
+            }
+            return SelectEvent {
+                rows: self.checked_current_rows.iter().map(|r| r.id).collect(),
+                select_type: "全选".to_string(),
+            };
+        }
+        SelectEvent {
+            rows: selected.iter().map(|r| r.id).collect(),
+            select_type: "单行复选框".to_string(),
+        }
+    }
+
+    /// 全局选择框处理（原 `handleCheckChange`）。
+    pub fn handle_check_change(
+        &mut self,
+        val: &str,
