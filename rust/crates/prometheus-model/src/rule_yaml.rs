@@ -19,3 +19,23 @@ pub struct AlertRules {
     #[serde(rename = "rules", default)]
     pub alert_rules: Vec<AlertRule>,
 }
+
+/// labels 字段（原匿名 struct `{Severity, Metric}`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct AlertRuleLabels {
+    #[serde(rename = "severity", default)]
+    pub severity: String,
+    #[serde(rename = "metric", default)]
+    pub metric: String,
+}
+
+/// annotations 字段（原匿名 struct `{Description, Summary}`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct AlertRuleAnnotations {
+    #[serde(rename = "description", default)]
+    pub description: String,
+    #[serde(rename = "summary", default)]
+    pub summary: String,
+}
+
+/// rules 文件中一条规则（原 `model.AlertRule`）。
