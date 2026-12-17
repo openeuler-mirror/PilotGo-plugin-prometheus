@@ -48,3 +48,28 @@ pub struct ChartColumnValue {
 /// 渐变色节点（`{offset, color}`）。
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 pub struct ColorStop {
+    #[serde(default)]
+    pub offset: f64,
+    #[serde(default)]
+    pub color: String,
+}
+
+/// 面板查询配置（对应 `query` 对象）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct ChartQuery {
+    #[serde(default)]
+    pub sqls: Vec<ChartSql>,
+    #[serde(rename = "type", default)]
+    pub chart_type: String,
+    #[serde(default)]
+    pub range: bool,
+    #[serde(rename = "isValue", default)]
+    pub is_value: bool,
+    #[serde(rename = "isChart", default)]
+    pub is_chart: bool,
+    #[serde(default)]
+    pub interval: Option<i64>,
+    #[serde(default)]
+    pub target: String,
+    #[serde(default)]
+    pub unit: String,
