@@ -116,3 +116,26 @@ fn test_rule_dao_flow() {
     .unwrap();
     let updated = query_rules().unwrap();
     assert_eq!(updated[0].alert_name, "mem high");
+    assert_eq!(updated[0].alert_targets[0].ip, "10.0.0.2");
+
+    delete_rule(&updated[0].id.to_string()).unwrap();
+    assert!(query_rules().unwrap().is_empty());
+}
+
+#[test]
+fn test_target_dao_flow() {
+    reset_store();
+    assert!(get_prometheus_target().is_err());
+    let target = PrometheusTarget {
+        uuid: "u1".to_string(),
+        target_ip: "10.0.0.1".to_string(),
+        port: "9100".to_string(),
+        ..Default::default()
+    };
+    add_prometheus_target(&target).unwrap();
+    assert!(is_exist_target_uuid("u1").unwrap());
+    assert_eq!(get_prometheus_target().unwrap(), vec!["10.0.0.1:9100"]);
+    assert_eq!(query_prometheus_targets().unwrap().len(), 1);
+    delete_prometheus_target(&target).unwrap();
+    assert!(!is_exist_target_uuid("u1").unwrap());
+}
