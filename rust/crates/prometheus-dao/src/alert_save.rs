@@ -40,3 +40,23 @@ pub fn merge_nonzero(dst: &mut Alert, patch: &Alert) {
     }
     if !patch.metric.is_empty() {
         dst.metric = patch.metric.clone();
+    }
+    if !patch.description.is_empty() {
+        dst.description = patch.description.clone();
+    }
+    if !patch.alert_time.is_empty() {
+        dst.alert_time = patch.alert_time.clone();
+    }
+    if !patch.alert_end_time.is_empty() {
+        dst.alert_end_time = patch.alert_end_time.clone();
+    }
+    if !patch.confirm_time.is_empty() {
+        dst.confirm_time = patch.confirm_time.clone();
+    }
+    if !patch.complete_time.is_empty() {
+        dst.complete_time = patch.complete_time.clone();
+    }
+    if !patch.handle_state.is_empty() {
+        dst.handle_state = patch.handle_state.clone();
+    }
+}
