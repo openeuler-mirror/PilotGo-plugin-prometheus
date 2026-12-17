@@ -16,3 +16,20 @@ pub fn normalize_targets(rules: &mut [Rule]) {
 }
 
 /// 分页查询规则（原 `dao.QueryRulesPage`）。
+pub fn query_rules_page(query_str: &PaginationQ) -> Result<(Vec<Rule>, i64)> {
+    let db = store();
+    let rules = db.rules.read().unwrap();
+    let mut items: Vec<Rule> = rules.clone();
+    items.sort_by(|a, b| b.id.cmp(&a.id));
+    let total = items.len() as i64;
+    let mut page = paginate(&items, query_str.page, query_str.page_size);
+    normalize_targets(&mut page);
+    Ok((page, total))
+}
+
+/// 按级别搜索规则并分页（原 `dao.SearchRules`）。
+pub fn search_rules(search_args: &str, query_str: &PaginationQ) -> Result<(Vec<Rule>, i64)> {
+    let db = store();
+    let rules = db.rules.read().unwrap();
+    let mut items: Vec<Rule> = rules
+        .iter()
