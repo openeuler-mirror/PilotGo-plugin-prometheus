@@ -93,3 +93,26 @@ impl StubEbpfLoader {
             closed: AtomicBool::new(false),
             objects: BpfObjects::new(),
         }
+    }
+
+    /// 读取已加载对象。
+    pub fn objects(&self) -> &BpfObjects {
+        &self.objects
+    }
+}
+
+impl Default for StubEbpfLoader {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// eBPF 加载器接口（原 `Netflow` 中 rlimit/link/ringbuf 操作抽象）。
+pub trait EbpfLoader: Send {
+    /// 移除 memlock 限制（对应 `rlimit.RemoveMemlock`）。
+    fn remove_memlock(&self) -> Result<()> {
+        Ok(())
+    }
+
+    /// 轮询下一条事件；`Ok(None)` 表示暂无事件。
+    fn poll_event(&mut self) -> Result<Option<BpfTcpMetrics>>;
