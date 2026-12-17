@@ -19,3 +19,23 @@ pub fn extract_value(result: &Value) -> String {
 }
 
 /// 设置数值类型数据（原 `set_value_type`）返回展示值文本。
+pub fn set_value_type(target: &str, float: i32, result: &Value) -> String {
+    let raw = extract_value(result);
+    let parsed = raw.trim().parse::<f64>().unwrap_or(0.0);
+    match target {
+        "value_series" => format!("{:.*}", float.max(0) as usize, parsed),
+        "byte2GB_series" => handle_byte(&raw, float.max(0) as usize, "GB"),
+        "byte2KB_series" => handle_byte(&raw, float.max(0) as usize, "KB"),
+        "num_series" => {
+            let num = parsed / 1000.0;
+            if num <= 1.0 {
+                format!("{}", num * 1000.0)
+            } else {
+                format!("{:.*}", float.max(0) as usize, num)
+            }
+        }
+        _ => String::new(),
+    }
+}
+
+/// 设置仪表盘数据（原 `set_gauge_type`），返回仪表盘值与 formatter 后缀。
