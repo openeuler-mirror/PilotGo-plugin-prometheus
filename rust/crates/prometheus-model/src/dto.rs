@@ -56,3 +56,22 @@ pub struct UpdateStateBody {
     pub state: String,
 }
 
+/// 远程安装/卸载 exporter 请求体（原 `RunCommand` 匿名 struct）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct RunCommandBody {
+    #[serde(rename = "uuids", default)]
+    pub machine_uuids: Vec<String>,
+}
+
+/// 指标与级别响应（原 `GetMonitorMetricsAndAlertLevel` 匿名 struct）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct RuleMetricsData {
+    #[serde(default)]
+    pub metrics: Vec<String>,
+    #[serde(rename = "ruleLevel", default)]
+    pub rule_level: Vec<String>,
+    #[serde(rename = "alertState", default)]
+    pub alert_state: Vec<String>,
+    #[serde(rename = "alertLevel", default)]
+    pub alert_level: Vec<String>,
+}
