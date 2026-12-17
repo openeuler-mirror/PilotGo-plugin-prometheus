@@ -94,3 +94,27 @@ impl MyEcharts {
     pub fn range_request(&mut self, sql: &str, query_ip: &str) -> RequestConfig {
         self.search_step = self.compute_search_step();
         let params = serde_json::json!({
+            "query": Self::render_sql(sql, query_ip),
+            "start": self.props.start_time,
+            "end": self.props.end_time,
+            "step": self.search_step,
+        });
+        build_request(
+            "/plugin/prometheus/api/query_range",
+            HttpMethod::Get,
+            Some(params),
+            None,
+        )
+    }
+
+    /// 构造瞬时查询请求（原 `getPromeData` 中 `getPromeCurrent` 调用）。
+    pub fn current_request(&self, sql: &str, query_ip: &str) -> RequestConfig {
+        let params = serde_json::json!({
+            "query": Self::render_sql(sql, query_ip)
+        });
+        build_request(
+            "/plugin/prometheus/api/query",
+            HttpMethod::Get,
+            Some(params),
+            None,
+        )
