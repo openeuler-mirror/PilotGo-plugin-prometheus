@@ -44,3 +44,26 @@ fn test_stores() {
     assert!(layout.visible_count() == 16);
 }
 
+#[test]
+fn test_router_and_utils() {
+    assert_eq!(find_route_by_name("rule").unwrap().path, "/rule");
+    assert_eq!(build_base_route(true, Some("/sub"), "/"), "/sub");
+    assert_eq!(build_base_route(false, None, "/base/"), "/base/");
+    let router = create_router("/base/");
+    assert!(router.resolve("/alert").is_some());
+    assert_eq!(picker_options().len(), 4);
+    assert_eq!(format_date(1704067200, "YYYY-MM-DD HH:ii:ss"), "2024-01-01 08:00:00");
+    assert_eq!(handle_byte("1073741824", 2, "GB"), "1.00");
+}
+
+#[test]
+fn test_filter_prom_and_line_data() {
+    let resp = serde_json::json!({
+        "status": "success",
+        "data": {"status": "success", "data": {"result": [{"metric": {}, "value": [1, "2"]}]}}
+    });
+    let filtered = filter_prom(&resp);
+    assert!(filtered.is_object());
+    assert!(filter_prom(&serde_json::json!({"status": "error"})).as_array().unwrap().is_empty());
+    let values = vec![serde_json::json!([1704067200, "12.5"])];
+    let points = handle_line_data(&values, "value_series");
