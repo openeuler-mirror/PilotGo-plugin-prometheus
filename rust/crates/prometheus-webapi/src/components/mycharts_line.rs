@@ -109,3 +109,25 @@ pub fn build_series_for_query(query: &ChartQuery, index: usize, line: &Value) ->
                         .unwrap_or_default();
                     series_list.push(build_line_series(
                         &name,
+                        handle_line_data(&values, &query.target),
+                    ));
+                }
+            }
+        }
+        Value::Object(_) => {
+            let values = line
+                .get("values")
+                .and_then(|v| v.as_array())
+                .cloned()
+                .unwrap_or_default();
+            if !values.is_empty() {
+                series_list.push(build_line_series(
+                    &legend_name,
+                    handle_line_data(&values, &query.target),
+                ));
+            }
+        }
+        _ => {}
+    }
+    series_list
+}
