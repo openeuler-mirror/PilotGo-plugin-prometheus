@@ -90,3 +90,25 @@ impl HomeView {
                 self.start_time = start_ms / 1000;
                 self.end_time = end_ms / 1000;
             }
+            None => {
+                let now = chrono::Utc::now().timestamp();
+                self.start_time = now - 3600 * 2;
+                self.end_time = now;
+            }
+        }
+    }
+
+    /// 图表尺寸自动调整（原 `SizeAutoChange`）。
+    pub fn size_auto_change(&self, index: usize, is_chart: bool) -> Option<usize> {
+        if is_chart {
+            Some(index)
+        } else {
+            None
+        }
+    }
+
+    /// 当前图表面板数量。
+    pub fn chart_count(&self) -> usize {
+        self.layout.layout_option().len()
+    }
+}
