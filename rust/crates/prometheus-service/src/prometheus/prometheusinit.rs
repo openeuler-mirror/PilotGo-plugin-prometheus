@@ -47,3 +47,19 @@ pub fn backup() -> Result<()> {
     let out = run_command(&cmd_line)?;
     if out.is_clean_success() {
         return Ok(());
+    }
+    Err(AppError::biz(format!("backup prometheus yml failed: {}", out.stderr)))
+}
+
+/// 执行初始化脚本（原 `initYml`）。
+pub fn init_yml(httaddr: &str) -> Result<()> {
+    let cmd_line = format!(
+        "sh {} {} {}",
+        PROMETHEUS_YML_INIT_SCRIPT, httaddr, PROMETHEUS_CONFIG_PATH
+    );
+    let out = run_command(&cmd_line)?;
+    if out.is_clean_success() {
+        return Ok(());
+    }
+    Err(AppError::biz(out.stderr))
+}
