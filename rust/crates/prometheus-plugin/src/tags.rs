@@ -23,3 +23,28 @@ pub fn collect_tags_by_uuids(uuids: &[String]) -> Vec<Tag> {
         } else {
             tag_list.push(Tag {
                 uuid: uuid_str.clone(),
+                tag_type: TagType::Error,
+                data: String::new(),
+            });
+        }
+    }
+    tag_list
+}
+
+/// 向全局客户端注册 tag 回调（原 `plugin.GetTags`）。
+pub fn get_tags() {
+    if let Some(c) = client() {
+        c.on_get_tags(Box::new(collect_tags_by_uuids));
+        tracing::info!("prometheus plugin tags callback registered");
+    } else {
+        tracing::warn!("plugin client not set, skip GetTags registration");
+    }
+}
+
+/// 显式触发 tag 收集（供测试或 API 调用）。
+pub fn query_tags(uuids: Vec<String>) -> Vec<Tag> {
+    match client() {
+        Some(c) => c.collect_tags(uuids),
+        None => collect_tags_by_uuids(&uuids),
+    }
+}
