@@ -1,0 +1,16 @@
+//! 告警拉取与周期同步。
+//!
+//! 对应 `server/service/alertservice.go` 的 `PullAlert` 与 `pullAlert`：
+//! 启动时以数据库旧告警为基准同步一次，随后每 30 秒拉取 Prometheus 告警并增量同步。
+//! `ruleyaml::SetDelayTicker` 为 true 时跳过一次轮询（重启 prometheus 后等待恢复）。
+
+use std::sync::atomic::Ordering;
+use std::time::Duration;
+
+use prometheus_common::{AppError, Result};
+use prometheus_config::config;
+use prometheus_dao::alert_save::query_complete_alerts;
+use prometheus_model::{AlertResponse, AlertsResponse};
+
+use crate::alert_sync::{process_alerts_db, process_alerts_remote};
+use crate::prometheus::ruleyaml::SET_DELAY_TICKER;
