@@ -17,3 +17,22 @@ pub struct BpfTcpMetrics {
     pub c_port: u16,
     pub family: u16,
     pub role: u16,
+    pub comm: [u8; 16],
+    pub opt_family: u16,
+    pub _pad_opt: [u8; 2],
+    pub opt_c_ip: u32,
+    pub _pad_opt_ip: [u8; 12],
+    pub rx: u64,
+    pub tx: u64,
+}
+
+impl BpfTcpMetrics {
+    /// 结构体字节大小（与 `binary.Size` 对齐）。
+    pub fn encoded_len() -> usize {
+        std::mem::size_of::<BpfTcpMetrics>()
+    }
+
+    /// 从 ringbuf 原始样本解析事件，长度不足返回 None。
+    pub fn parse_from_bytes(bytes: &[u8]) -> Option<Self> {
+        if bytes.len() < std::mem::size_of::<BpfTcpMetrics>() {
+            return None;
