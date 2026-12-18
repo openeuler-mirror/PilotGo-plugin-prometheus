@@ -38,3 +38,22 @@ impl AppError {
     }
 
     /// 是否为重复键（唯一约束）错误。
+    pub fn is_duplicate_key(&self) -> bool {
+        self.to_string().contains("重复键违反唯一约束")
+    }
+}
+
+impl From<String> for AppError {
+    fn from(value: String) -> Self {
+        AppError::Biz(value)
+    }
+}
+
+impl From<&str> for AppError {
+    fn from(value: &str) -> Self {
+        AppError::Biz(value.to_string())
+    }
+}
+
+/// 公共结果别名。
+pub type Result<T> = std::result::Result<T, AppError>;
