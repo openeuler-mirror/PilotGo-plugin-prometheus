@@ -18,3 +18,23 @@ rule_files:
 scrape_configs:
   - job_name: node_exporter
     http_sd_configs:
+    - url: http://$1/plugin/prometheus/api/target
+      refresh_interval: 60s
+EOF
+cat>/etc/prometheus/rules.yaml<<EOF
+groups:
+- name: node
+  rules:
+EOF
+echo "初始化"
+# restart
+systemctl restart prometheus;
+
+}
+
+main(){
+	inityml $1 $2
+}
+main $1 $2
+"#;
+
