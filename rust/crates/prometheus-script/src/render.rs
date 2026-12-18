@@ -34,3 +34,20 @@ pub struct RenderedConfigs {
     pub prometheus_yml: String,
     pub rules_yaml: String,
 }
+
+/// 渲染三份文件。
+pub fn render_configs(cfg: &RenderConfig) -> RenderedConfigs {
+    let rendered_yml = render_prometheus_yml(&cfg.http_addr);
+    let script_yml = render_init_prometheus_yml_sh(&cfg.http_addr);
+    debug_assert_eq!(rendered_yml.lines().count(), script_yml.lines().count());
+    RenderedConfigs {
+        init_script: render_init_script(&cfg.http_addr, &cfg.prometheus_yml_path),
+        prometheus_yml: rendered_yml,
+        rules_yaml: render_rules_yaml(),
+    }
+}
+
+/// 返回规则文件初始内容（带路径注释）。
+pub fn render_rules_file_with_comment() -> String {
+    format!("# {}\n{}", PROMETHEUS_RULES_PATH, initial_rules_yaml())
+}
