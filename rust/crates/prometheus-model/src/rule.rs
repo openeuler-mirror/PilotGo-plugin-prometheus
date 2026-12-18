@@ -56,3 +56,22 @@ impl Rule {
         let mut ips = Vec::new();
         for t in &self.alert_targets {
             if !ips.contains(&t.ip) {
+                ips.push(t.ip.clone());
+            }
+        }
+        ips
+    }
+}
+
+/// 规则-机器关联表（原 `model.RuleTarget`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct RuleTarget {
+    #[serde(rename = "id", default)]
+    pub id: i32,
+    #[serde(rename = "ruleId", default)]
+    pub rule_id: i32,
+    #[serde(rename = "ip", default)]
+    pub ip: String,
+    #[serde(rename = "uuid", default)]
+    pub uuid: String,
+}
