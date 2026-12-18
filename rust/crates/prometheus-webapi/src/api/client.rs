@@ -30,3 +30,18 @@ pub trait ApiClient: Send + Sync {
     /// 发送 GET 请求并返回 JSON 文本。
     fn get(&self, url: &str, params: Option<&serde_json::Value>) -> Result<serde_json::Value>;
     /// 发送 POST 请求并返回 JSON 文本。
+    fn post(&self, url: &str, data: Option<&serde_json::Value>) -> Result<serde_json::Value>;
+}
+
+/// 默认桩客户端：校验 URL 合法后返回空成功响应。
+#[derive(Debug, Default)]
+pub struct StubApiClient;
+
+impl ApiClient for StubApiClient {
+    fn get(&self, url: &str, _params: Option<&serde_json::Value>) -> Result<serde_json::Value> {
+        if !url.starts_with('/') {
+            return Err(AppError::biz(format!("invalid url: {}", url)));
+        }
+        Ok(serde_json::json!({"code": 200, "msg": "ok", "data": null}))
+    }
+
