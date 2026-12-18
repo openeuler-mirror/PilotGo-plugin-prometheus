@@ -40,3 +40,23 @@ pub struct AxiosDefaults {
     #[serde(rename = "baseURL")]
     pub base_url: String,
     pub timeout: u64,
+    pub headers: RequestHeaders,
+}
+
+impl Default for AxiosDefaults {
+    fn default() -> Self {
+        Self {
+            base_url: String::new(),
+            timeout: 5000,
+            headers: RequestHeaders {
+                content_type: "application/json".to_string(),
+                token: String::new(),
+                x_requested_with: "XMLHttpRequest".to_string(),
+            },
+        }
+    }
+}
+
+/// 默认请求头。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RequestHeaders {
