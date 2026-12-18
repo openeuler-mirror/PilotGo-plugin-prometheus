@@ -30,3 +30,18 @@ pub fn testing_update_rule(rule_yaml: &AlertRuleYaml) -> Result<()> {
 
 /// 更新正式 rules.yaml 并重载 Prometheus（原 `UpdateAlertYml`）。
 pub fn update_alert_yml(rule_yaml: &AlertRuleYaml) -> Result<()> {
+    backup_prom_alert_rule_yaml()?;
+    if let Err(e) = update_alert_rule_yaml(PROMETHEUS_RULES_PATH, rule_yaml) {
+        tracing::error!("update alert rule yaml failed: {}", e);
+        let _ = roll_back_prom_alert_rule_yaml();
+        return Err(e);
+    }
+    if let Err(e) = reload_prometheus() {
+        let _ = roll_back_prom_alert_rule_yaml();
+        return Err(e);
+    }
+    Ok(())
+}
+
+/// 将规则结构序列化为 yaml 并写入指定文件，再做合规校验（原 `updateAlertRuleYaml`）。
+pub fn update_alert_rule_yaml(rule_yaml_text: &str, rule_yaml: &AlertRuleYaml) -> Result<()> {
