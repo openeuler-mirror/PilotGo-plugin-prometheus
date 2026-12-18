@@ -1,0 +1,18 @@
+//! ECharts 按需引入配置（对应 `web/src/utils/echarts.ts`）。
+//!
+//! 原文件从 `echarts/core`、`echarts/charts`、`echarts/components`、
+//! `echarts/features`、`echarts/renderers` 引入并 `echarts.use([...])`；
+//! Rust 侧以组件注册清单表达同等信息。
+
+/// ECharts 模块类别。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EChartsModuleKind {
+    Chart,
+    Component,
+    Feature,
+    Renderer,
+}
+
+/// 注册项。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct EChartsModule {
