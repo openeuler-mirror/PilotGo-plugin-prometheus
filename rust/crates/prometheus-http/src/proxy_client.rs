@@ -51,3 +51,20 @@ pub fn parse_remote_addr(remote_addr: &str) -> Result<String> {
 }
 
 /// 计算目标转发 URL（保留查询串）。
+pub fn build_proxy_url(
+    state: &AppState,
+    endpoint: PromEndpoint,
+    query_string: Option<&str>,
+) -> Result<String> {
+    let base = parse_remote_addr(&state.prometheus_base)?;
+    let path = format!("{}/{}", base, endpoint.api_path());
+    match query_string {
+        Some(qs) if !qs.is_empty() => Ok(format!("{}?{}", path, qs)),
+        _ => Ok(path),
+    }
+}
+
+/// 将代理响应体解析为 JSON（对应转发后的透传响应）。
+pub fn parse_prometheus_body(body: &str) -> Result<serde_json::Value> {
+    serde_json::from_str(body).map_err(AppError::from)
+}
