@@ -23,3 +23,27 @@ pub fn search_rules_service(search_args: &str, query_str: &PaginationQ) -> Resul
 pub fn get_rule_levels() -> Vec<String> {
     let level_list: Vec<String> = DEFAULT_RULE_LEVELS
         .iter()
+        .map(|s| s.to_string())
+        .collect();
+    match get_rule_level() {
+        Ok(query_result) => remove_duplicates(&level_list, &query_result),
+        Err(_) => level_list,
+    }
+}
+
+/// 去重合并（保持 item 优先、顺序稳定）（原 `removeDuplicates`）。
+pub fn remove_duplicates(item: &[String], b: &[String]) -> Vec<String> {
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut query_result = Vec::new();
+    for s in item {
+        if seen.insert(s.clone()) {
+            query_result.push(s.clone());
+        }
+    }
+    for s in b {
+        if seen.insert(s.clone()) {
+            query_result.push(s.clone());
+        }
+    }
+    query_result
+}
