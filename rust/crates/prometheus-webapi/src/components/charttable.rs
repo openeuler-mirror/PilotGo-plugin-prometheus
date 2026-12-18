@@ -30,3 +30,19 @@ impl ChartTable {
     }
 
     /// 监听 tableData 变化（原 `watch(() => props.tableData)`）。
+    pub fn watch_table_data(&mut self, new_data: Vec<Value>) {
+        self.table_data = new_data;
+    }
+
+    /// 监听 columnList 变化（原 `watch(() => props.columnList)`）。
+    pub fn watch_column_list(&mut self, new_columns: Vec<TableColumn>) {
+        self.column_list = new_columns;
+    }
+
+    /// 按列定义提取某行的展示值。
+    pub fn cell_text(&self, row: &Value, column: &TableColumn) -> String {
+        match row.get(&column.prop) {
+            Some(Value::String(s)) => s.clone(),
+            Some(Value::Number(n)) => n.to_string(),
+            Some(Value::Bool(b)) => b.to_string(),
+            _ => String::new(),
