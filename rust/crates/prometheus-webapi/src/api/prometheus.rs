@@ -41,3 +41,24 @@ pub fn update_config_rule(data: serde_json::Value) -> RequestConfig {
     build_request(" /plugin/prometheus/api/ruleUpdate", HttpMethod::Post, None, Some(data))
 }
 
+/// 删除告警规则（原 `delConfigRule`）。
+pub fn del_config_rule(data: serde_json::Value) -> RequestConfig {
+    build_request("/plugin/prometheus/api/ruleDelete", HttpMethod::Get, Some(data), None)
+}
+
+/// 获取所有监控指标（原 `getMetrics`）。
+pub fn get_metrics() -> RequestConfig {
+    build_request("/plugin/prometheus/api/ruleMetrics", HttpMethod::Get, None, None)
+}
+
+/// 已安装监控组件的主机列表（原 `getExporterList`）。
+pub fn get_exporter_list(data: serde_json::Value) -> RequestConfig {
+    build_request("/plugin/prometheus/api/monitorlist", HttpMethod::Get, Some(data), None)
+}
+
+/// 获取所有历史告警（原 `getHistoryAlerts`）。
+pub fn get_history_alerts(data: serde_json::Value) -> RequestConfig {
+    build_request("/plugin/prometheus/api/alertQuery", HttpMethod::Get, Some(data), None)
+}
+
+/// 变更告警状态（原 `updateAlertState`）。
