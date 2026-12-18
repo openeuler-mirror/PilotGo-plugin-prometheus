@@ -36,3 +36,21 @@ fn test_parse_alert_time_range() {
 fn test_resolve_command() {
     assert!(resolve_command("install").unwrap().contains("node_exporter"));
     assert!(resolve_command("uninstall").unwrap().contains("yum remove"));
+    assert!(resolve_command("other").is_err());
+}
+
+#[test]
+fn test_routes_metadata() {
+    assert_eq!(api_paths().len(), 9);
+    assert_eq!(proxy_route_paths().len(), 4);
+    assert!(is_api_request("/plugin/prometheus/api/ruleQuery"));
+    assert!(!is_api_request("/plugin/prometheus/rule"));
+}
+
+#[test]
+fn test_query_param_defaults() {
+    let q = AlertQuery::default();
+    assert!(q.alert_name.is_none());
+    let r = RuleQuery::default();
+    assert!(r.search.is_none());
+}
