@@ -19,3 +19,24 @@ pub struct WebHost {
     pub operating_system: String,
     #[serde(rename = "monitorAgentStatus", default)]
     pub monitor_agent_status: String,
+    #[serde(default)]
+    pub version: String,
+    #[serde(rename = "monitorVersion", default)]
+    pub monitor_version: String,
+    #[serde(default)]
+    pub architecture: String,
+    #[serde(rename = "registTime", default)]
+    pub regist_time: String,
+}
+
+impl WebHost {
+    /// 转换为规则表单中的告警机器项（`{hostId, ip}`）。
+    pub fn to_rule_target(&self) -> crate::rule::RuleTarget {
+        crate::rule::RuleTarget {
+            id: 0,
+            rule_id: 0,
+            ip: self.target_ip.clone(),
+            uuid: self.host_id.to_string(),
+        }
+    }
+}
