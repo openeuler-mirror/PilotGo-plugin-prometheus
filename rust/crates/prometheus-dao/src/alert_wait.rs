@@ -17,3 +17,21 @@ pub fn matches_part_a(a: &Alert, filter: &AlertFilter) -> Result<bool> {
         return Ok(false);
     }
     filter.matches(a, true)
+}
+
+/// 匹配分支 B。
+pub fn matches_part_b(a: &Alert, filter: &AlertFilter) -> Result<bool> {
+    if a.alert_end_time.is_empty() {
+        return Ok(false);
+    }
+    let state_ok = if filter.handle_state.is_empty() {
+        a.handle_state == "待确认"
+    } else {
+        a.handle_state == filter.handle_state
+    };
+    if !state_ok {
+        return Ok(false);
+    }
+    filter.matches(a, false)
+}
+
