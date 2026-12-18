@@ -49,3 +49,20 @@ pub fn build_base_route(is_micro_app: bool, micro_app_base_route: Option<&str>, 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WebRouter {
     pub base: String,
+    pub records: Vec<RouteRecord>,
+}
+
+impl WebRouter {
+    /// 解析当前 path 对应的记录。
+    pub fn resolve(&self, path: &str) -> Option<RouteRecord> {
+        self.records.iter().find(|r| r.path == path).cloned()
+    }
+}
+
+/// 创建路由（原 `createRouter` + `createWebHistory(baseRoute)`）。
+pub fn create_router(base: &str) -> WebRouter {
+    WebRouter {
+        base: base.to_string(),
+        records: routes(),
+    }
+}
