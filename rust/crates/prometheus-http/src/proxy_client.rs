@@ -34,3 +34,20 @@ impl PromEndpoint {
             PromEndpoint::Query => "api/v1/query",
             PromEndpoint::QueryRange => "api/v1/query_range",
             PromEndpoint::Targets => "api/v1/targets",
+            PromEndpoint::Alerts => "api/v1/alerts",
+        }
+    }
+}
+
+/// 解析代理目标地址（原 `url.Parse(remoteAddr)`）。
+pub fn parse_remote_addr(remote_addr: &str) -> Result<String> {
+    if remote_addr.is_empty() {
+        return Err(AppError::biz("get reverse dest failed!"));
+    }
+    if !remote_addr.starts_with("http://") && !remote_addr.starts_with("https://") {
+        return Err(AppError::biz(format!("invalid remote addr: {}", remote_addr)));
+    }
+    Ok(remote_addr.trim_end_matches('/').to_string())
+}
+
+/// 计算目标转发 URL（保留查询串）。
