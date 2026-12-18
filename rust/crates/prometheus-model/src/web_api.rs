@@ -60,3 +60,23 @@ impl Default for AxiosDefaults {
 /// 默认请求头。
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RequestHeaders {
+    #[serde(rename = "Content-Type")]
+    pub content_type: String,
+    #[serde(rename = "token")]
+    pub token: String,
+    #[serde(rename = "X-Requested-With")]
+    pub x_requested_with: String,
+}
+
+/// 后端统一响应包装（前端读取 `res.data.code/msg/data/total`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct WebApiResponse<T> {
+    #[serde(default)]
+    pub code: i32,
+    #[serde(default)]
+    pub msg: String,
+    #[serde(default)]
+    pub data: Option<T>,
+    #[serde(default)]
+    pub total: Option<i64>,
+}
