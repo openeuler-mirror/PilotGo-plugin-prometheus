@@ -15,3 +15,19 @@ use prometheus_model::PrometheusTarget;
 /// 命令处理上下文（便于测试注入）。
 #[derive(Debug, Clone)]
 pub struct ProcessResultContext {
+    pub command_kind: String,
+}
+
+impl ProcessResultContext {
+    /// 构造上下文。
+    pub fn new(command_kind: &str) -> Self {
+        Self {
+            command_kind: command_kind.to_string(),
+        }
+    }
+}
+
+/// 判断命令输出是否包含成功关键字（原 `ResultOptStdout`）。
+pub fn result_opt_stdout(result: &CmdResult) -> bool {
+    RESULT_OK_MSG
+        .iter()
