@@ -40,3 +40,24 @@ impl MysqlManager {
         user_name: &str,
         pass_word: &str,
         db_name: &str,
+        db: Arc<Store>,
+    ) -> Self {
+        Self {
+            ip: ip.to_string(),
+            port,
+            user_name: user_name.to_string(),
+            pass_word: pass_word.to_string(),
+            db_name: db_name.to_string(),
+            db,
+            max_idle_conns: MYSQL_MAX_IDLE_CONNS,
+            max_open_conns: MYSQL_MAX_OPEN_CONNS,
+        }
+    }
+
+    /// 从配置构造连接串（原 `mysqlInit` 中的 `Url = fmt.Sprintf(...)`）。
+    pub fn build_url(&self) -> String {
+        format!(
+            "{}:{}@({}:{})/{}?charset=utf8mb4&parseTime=true",
+            self.user_name, self.pass_word, self.ip, self.port, self.db_name
+        )
+    }
