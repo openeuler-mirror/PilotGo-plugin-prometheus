@@ -22,3 +22,27 @@ pub fn rule_target_cascade_constraint() -> String {
         "ALTER TABLE `{}` ADD CONSTRAINT fk_rule_target_rule FOREIGN KEY (rule_id) REFERENCES `{}` (id) ON DELETE CASCADE",
         TABLE_RULE_TARGET, TABLE_RULE
     )
+}
+
+/// 删除告警的 SQL 模板（用于运维清理）。
+pub fn delete_alert_sql(id: i32) -> String {
+    format!("DELETE FROM `{}` WHERE id = {}", TABLE_ALERT, id)
+}
+
+/// 删除监控目标的 SQL 模板。
+pub fn delete_target_by_uuid_sql(uuid: &str) -> String {
+    format!(
+        "DELETE FROM `{}` WHERE uuid = '{}'",
+        TABLE_PROMETHEUS_TARGET, uuid
+    )
+}
+
+/// 列出四张表名。
+pub fn table_names() -> [&'static str; 4] {
+    [
+        TABLE_PROMETHEUS_TARGET,
+        TABLE_RULE,
+        TABLE_RULE_TARGET,
+        TABLE_ALERT,
+    ]
+}
