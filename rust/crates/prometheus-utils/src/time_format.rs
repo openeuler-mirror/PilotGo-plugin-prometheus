@@ -35,3 +35,21 @@ pub struct TimeParts {
     pub hour: u32,
     pub minute: u32,
     pub second: u32,
+    /// 0=周日, 1=周一 ... 6=周六。
+    pub weekday: u32,
+}
+
+/// 补零（原 `$addZero`）。
+pub fn add_zero(v: i32, size: usize) -> String {
+    let mut s = v.to_string();
+    while s.len() < size {
+        s = format!("0{}", s);
+    }
+    s
+}
+
+/// 格式化时间（模拟原 `formatDate(date, formatStr)`）。
+pub fn format_date(parts: &TimeParts, format_str: &str) -> String {
+    let week = ["日", "一", "二", "三", "四", "五", "六"];
+    let w = (parts.weekday as usize) % 7;
+    let mut out = format_str.to_string();
