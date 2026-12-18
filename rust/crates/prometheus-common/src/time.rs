@@ -44,3 +44,18 @@ pub fn date_text_to_unix_millis(date_text: &str) -> i64 {
             let dt: DateTime<FixedOffset> =
                 shanghai_offset().from_local_datetime(&naive).single().unwrap_or_else(|| {
                     shanghai_offset()
+                        .from_utc_datetime(&naive)
+                });
+            dt.timestamp() * 1000 + dt.timestamp_subsec_millis() as i64
+        }
+        Err(_) => 0,
+    }
+}
+
+/// RFC3339（含纳秒）时间转上海时间字符串（原 `utcTimeToAsia`）。
+pub fn rfc3339_to_shanghai(utc_time_text: &str) -> Result<String> {
+    let parsed = DateTime::parse_from_rfc3339(utc_time_text)
+        .map_err(|e| AppError::TimeParse(format!("parse activeAt `{}` failed: {}", utc_time_text, e)))?;
+    let cst = parsed.with_timezone(&shanghai_offset());
+    Ok(cst.format("%Y-%m-%d %H:%M:%S").to_string())
+}
