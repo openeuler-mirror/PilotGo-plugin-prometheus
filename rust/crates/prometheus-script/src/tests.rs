@@ -35,3 +35,21 @@ fn test_render_configs() {
     let cfg = RenderConfig::new("127.0.0.1:8090");
     let rendered = render_configs(&cfg);
     assert!(rendered.prometheus_yml.contains("127.0.0.1:8090"));
+    assert!(rendered.init_script.contains("#!/bin/bash"));
+    assert!(rendered.rules_yaml.contains("name: node"));
+}
+
+#[test]
+fn test_parse_args() {
+    let args = vec![
+        "init_prometheus_yml.sh".to_string(),
+        "127.0.0.1:8090".to_string(),
+        "/tmp/prometheus.yml".to_string(),
+    ];
+    let parsed = parse_script_args(&args).unwrap();
+    assert_eq!(parsed.http_addr, "127.0.0.1:8090");
+    assert_eq!(parsed.prometheus_yml_path, "/tmp/prometheus.yml");
+    assert!(parse_script_args(&["only-name".to_string()]).is_err());
+    let cmd = build_script_command("scripts/init.sh", &ScriptArgs::default());
+    assert!(cmd.starts_with("sh scripts/init.sh"));
+}
