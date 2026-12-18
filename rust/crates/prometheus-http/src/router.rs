@@ -33,3 +33,20 @@ pub async fn start_http_server() -> Result<()> {
     Ok(())
 }
 
+/// 构建带状态的 API 路由（原 `initRouter`）。
+pub fn build_router(state: AppState) -> Router {
+    let router = Router::<AppState>::new();
+    let router = register_static_router(router);
+    let router = register_apis(router);
+    router.with_state(state)
+}
+
+/// 使用全局配置状态构建路由（原 `initRouter`）。
+pub fn init_router() -> Router {
+    build_router(AppState::from_config())
+}
+
+/// 使用指定 Prometheus 地址构建路由（测试用）。
+pub fn init_router_with_prometheus(prometheus_base: &str) -> Router {
+    build_router(AppState::new(prometheus_base))
+}
