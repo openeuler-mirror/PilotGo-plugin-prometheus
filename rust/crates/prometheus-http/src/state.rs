@@ -16,3 +16,20 @@ impl AppState {
     /// 从全局配置构造。
     pub fn from_config() -> Self {
         Self {
+            prometheus_base: config().prometheus_base_url(),
+        }
+    }
+
+    /// 使用指定基础地址构造。
+    pub fn new(prometheus_base: &str) -> Self {
+        Self {
+            prometheus_base: prometheus_base.to_string(),
+        }
+    }
+
+    /// 拼接 Prometheus API 路径。
+    pub fn api_url(&self, path: &str) -> String {
+        let trimmed = path.trim_start_matches('/');
+        format!("{}/{}", self.prometheus_base.trim_end_matches('/'), trimmed)
+    }
+}
