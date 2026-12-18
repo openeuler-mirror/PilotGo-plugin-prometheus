@@ -19,3 +19,24 @@ impl HttpMethod {
         match self {
             HttpMethod::Get => "GET",
             HttpMethod::Post => "POST",
+        }
+    }
+}
+
+/// 请求配置（对应 axios `request({url, method, params, data})`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct RequestConfig {
+    pub url: String,
+    pub method: Option<HttpMethod>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub params: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub data: Option<Value>,
+}
+
+/// axios 实例默认配置（原 `axios.create({...})`）。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AxiosDefaults {
+    #[serde(rename = "baseURL")]
+    pub base_url: String,
+    pub timeout: u64,
