@@ -58,3 +58,22 @@ impl AxiosInstance {
         }
     }
 
+    /// 错误状态码拦截器（原 `switch (error.response.status) { case 401: router.push("/home") }`）。
+    pub fn error_interceptor(&self, status: u16) -> Option<String> {
+        if status == 401 {
+            Some(self.base_route.clone())
+        } else {
+            None
+        }
+    }
+}
+
+/// 快捷构造请求配置。
+pub fn build_request(url: &str, method: HttpMethod, params: Option<serde_json::Value>, data: Option<serde_json::Value>) -> RequestConfig {
+    AxiosInstance::create().build(url, method, params, data)
+}
+
+/// 便捷响应拦截函数。
+pub fn response_interceptor(body: &serde_json::Value) -> Option<String> {
+    AxiosInstance::create().response_interceptor(body)
+}
