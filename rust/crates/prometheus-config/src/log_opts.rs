@@ -16,3 +16,20 @@ pub struct LogOpts {
     /// 单个日志文件大小上限（MB）。
     #[serde(default = "default_max_size")]
     pub max_size: u32,
+}
+
+fn default_level() -> String {
+    "info".to_string()
+}
+
+fn default_path() -> String {
+    "./log".to_string()
+}
+
+fn default_max_size() -> u32 {
+    100
+}
+
+impl Default for LogOpts {
+    fn default() -> Self {
+        Self {
