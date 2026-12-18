@@ -15,3 +15,20 @@ pub struct RouteRecord {
 pub fn routes() -> Vec<RouteRecord> {
     vec![
         RouteRecord { path: "/", name: "home", component: "HomeView" },
+        RouteRecord { path: "/rule", name: "rule", component: "RuleList" },
+        RouteRecord { path: "/alert", name: "alert", component: "AlertList" },
+    ]
+}
+
+/// 根据路由名查找路由。
+pub fn find_route_by_name(name: &str) -> Option<RouteRecord> {
+    routes().into_iter().find(|r| r.name == name)
+}
+
+/// 根据路径查找路由。
+pub fn find_route_by_path(path: &str) -> Option<RouteRecord> {
+    routes().into_iter().find(|r| r.path == path)
+}
+
+/// 计算路由 base（原 `baseRoute` 逻辑）。
+///
