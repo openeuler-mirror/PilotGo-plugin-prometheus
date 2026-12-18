@@ -38,3 +38,22 @@ pub async fn serve_index() -> Response {
 
 /// 返回静态资源文件。
 pub async fn serve_asset(Path(path): Path<String>) -> Response {
+    let file = format!("{}/{}", WEB_ASSETS_DIR, path);
+    match tokio::fs::read(&file).await {
+        Ok(bytes) => (StatusCode::OK, bytes).into_response(),
+        Err(_) => (StatusCode::NOT_FOUND, "asset not found").into_response(),
+    }
+}
+
+/// SPA 回退（原 `NoRoute`）。
+pub async fn no_route(uri: Uri) -> Response {
+    if !uri.path().starts_with(API_PREFIX) {
+        return serve_index().await;
+    }
+    (StatusCode::NOT_FOUND, "404 page not found").into_response()
+}
+
+/// 判断 URI 是否需要按 API 处理（非 SPA 回退）。
+pub fn is_api_request(uri: &str) -> bool {
+    uri.starts_with(API_PREFIX)
+}
