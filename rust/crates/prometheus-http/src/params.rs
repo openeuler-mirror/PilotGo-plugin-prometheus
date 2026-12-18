@@ -32,3 +32,20 @@ pub struct AlertQuery {
 }
 
 /// 规则查询参数（对应 `QueryRules`）。
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct RuleQuery {
+    #[serde(default)]
+    pub page: Option<i32>,
+    #[serde(default, alias = "size", alias = "pageSize")]
+    pub page_size: Option<i32>,
+    #[serde(default)]
+    pub search: Option<String>,
+}
+
+/// 规则删除参数。
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct RuleDeleteQuery {
+    #[serde(default)]
+    pub id: String,
+}
+
