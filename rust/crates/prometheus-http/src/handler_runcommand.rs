@@ -49,3 +49,19 @@ pub async fn run_command(
         handle_command_results(result, &kind_for_cb);
     });
 
+    match run_command_async(&batch, command_str, callback) {
+        Ok(()) => Json(ApiResponse::success(
+            serde_json::Value::Null,
+            "指令下发完成",
+        )),
+        Err(e) => {
+            tracing::error!("远程调用失败：{}", e);
+            Json(ApiResponse::fail(&e.to_string()))
+        }
+    }
+}
+
+/// 构造批量参数（原匿名 struct 转换）。
+pub fn make_batch(machine_uuids: Vec<String>) -> Batch {
+    Batch { machine_uuids }
+}
