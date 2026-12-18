@@ -22,3 +22,27 @@ impl ServerConfig {
     }
 
     /// 构造 Prometheus 基础 URL。
+    pub fn prometheus_base_url(&self) -> String {
+        format!("http://{}", self.prometheus_server.addr)
+    }
+
+    /// 构造 prometheus alerts 拉取地址。
+    pub fn alerts_url(&self) -> String {
+        format!("http://{}/api/v1/alerts", self.prometheus_server.addr)
+    }
+
+    /// 构造目标服务发现 URL。
+    pub fn target_url(&self) -> String {
+        format!("http://{}/plugin/prometheus/api/target", self.http_server.addr)
+    }
+
+    /// MySQL 配置引用。
+    pub fn mysql_conf(&self) -> &crate::server_config::MysqlDBInfo {
+        &self.mysql
+    }
+
+    /// Etcd endpoints。
+    pub fn etcd_endpoints(&self) -> &[String] {
+        &self.etcd.endpoints
+    }
+}
