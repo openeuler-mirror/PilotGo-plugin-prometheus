@@ -14,3 +14,19 @@ use prometheus_model::{AlertResponse, AlertsResponse};
 
 use crate::alert_sync::{process_alerts_db, process_alerts_remote};
 use crate::prometheus::ruleyaml::SET_DELAY_TICKER;
+
+/// 从 Prometheus 拉取告警并启动 30s 轮询任务（原 `service.PullAlert`）。
+pub async fn pull_alert() -> Result<()> {
+    let alert_dao = query_complete_alerts()?;
+    let prev_alerts = pull_alert_once().await?;
+    process_alerts_db(alert_dao, &prev_alerts)?;
+
+    tokio::spawn(async move {
+        let mut prev = prev_alerts;
+        let mut ticker = tokio::time::interval(Duration::from_secs(30));
+        loop {
+            ticker.tick().await;
+            if SET_DELAY_TICKER.load(Ordering::SeqCst) {
+                SET_DELAY_TICKER.store(false, Ordering::SeqCst);
+                continue;
+            }
