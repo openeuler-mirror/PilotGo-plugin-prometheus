@@ -17,3 +17,21 @@ pub async fn update_rule_handler(Json(item): Json<Rule>) -> Json<ApiResponse> {
         return Json(ApiResponse::fail("请选择监控机器"));
     }
     match update_rule(&item) {
+        Ok(()) => Json(ApiResponse::success(
+            serde_json::Value::Null,
+            "已更新告警配置",
+        )),
+        Err(e) => Json(ApiResponse::fail(&e.to_string())),
+    }
+}
+
+/// 分页查询规则（原 `QueryRules`）。
+pub async fn query_rules_handler(Query(q): Query<RuleQuery>) -> Json<Value> {
+    let mut pq = PaginationQ {
+        page: q.page.unwrap_or(0),
+        page_size: q.page_size.unwrap_or(0),
+        ..Default::default()
+    };
+    let search_args = q.search.clone().unwrap_or_default();
+    match search_rules_service(&search_args, &pq) {
+        Ok((resp_data, total_count)) => {
