@@ -46,3 +46,19 @@ pub fn handle_alert_level(form: &mut WebConfigRule, value: &str) -> String {
     }
     if value == "TCP连接数" {
         unit = "个".to_string();
+    }
+    if value == "服务器宕机" {
+        unit = "0".to_string();
+        form.threshold = Value::String("0".to_string());
+    }
+    unit
+}
+
+/// 切换自定义级别开关（原 `showLevelInput.value = true/false`）。
+pub fn toggle_custom_level(show: bool) -> &'static str {
+    if show {
+        "input"
+    } else {
+        "select"
+    }
+}
