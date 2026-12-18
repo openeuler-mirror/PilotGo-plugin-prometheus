@@ -46,3 +46,18 @@ pub fn delete_rule_list(record_id: &str) -> Result<()> {
 }
 
 /// 更新规则（原 `service.UpdateRule`）。
+pub fn update_rule(item: &Rule) -> Result<()> {
+    // 验证编辑的配置是否有误。
+    ruleyaml::testing_update_rule(&test_data_join_to_yaml(item, &item.alert_label))?;
+
+    let yaml_content = update_rule_data_join_to_yaml(item)?;
+    ruleyaml::update_alert_yml(&yaml_content)?;
+
+    if let Err(err) = rule_mutate::update_rule(item.id, item) {
+        if err.is_duplicate_key() {
+            return Err(AppError::biz("请确认该规则是否存在或已做修改"));
+        }
+        return Err(err);
+    }
+    Ok(())
+}
