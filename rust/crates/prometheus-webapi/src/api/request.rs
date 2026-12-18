@@ -38,3 +38,23 @@ impl AxiosInstance {
         RequestConfig {
             url: url.to_string(),
             method: Some(method),
+            params,
+            data,
+        }
+    }
+
+    /// 响应拦截器：检查 `code == '401'` 并返回跳转目标。
+    pub fn response_interceptor(&self, body: &serde_json::Value) -> Option<String> {
+        let code = body.get("code");
+        let is_401 = match code {
+            Some(serde_json::Value::String(s)) => s == "401",
+            Some(serde_json::Value::Number(n)) => n.as_i64() == Some(401),
+            _ => false,
+        };
+        if is_401 {
+            Some(self.base_route.clone())
+        } else {
+            None
+        }
+    }
+
