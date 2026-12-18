@@ -62,3 +62,24 @@ pub fn get_history_alerts(data: serde_json::Value) -> RequestConfig {
 }
 
 /// 变更告警状态（原 `updateAlertState`）。
+pub fn update_alert_state(data: serde_json::Value) -> RequestConfig {
+    build_request("/plugin/prometheus/api/alertUpdateState", HttpMethod::Post, None, Some(data))
+}
+
+/// 返回全部前端接口路径（用于校验/文档）。
+pub fn all_api_urls() -> Vec<&'static str> {
+    vec![
+        "/plugin/prometheus/api/targets",
+        "/plugin/prometheus/api/query",
+        "/plugin/prometheus/api/query_range",
+        "/plugin_manage/info",
+        "/plugin/prometheus/api/ruleQuery",
+        "/plugin/prometheus/api/ruleAdd",
+        "/plugin/prometheus/api/ruleUpdate",
+        "/plugin/prometheus/api/ruleDelete",
+        "/plugin/prometheus/api/ruleMetrics",
+        "/plugin/prometheus/api/monitorlist",
+        "/plugin/prometheus/api/alertQuery",
+        "/plugin/prometheus/api/alertUpdateState",
+    ]
+}
