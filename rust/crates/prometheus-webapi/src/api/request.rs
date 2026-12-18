@@ -18,3 +18,23 @@ impl Default for AxiosInstance {
         Self {
             defaults: AxiosDefaults::default(),
             base_route: "/home".to_string(),
+        }
+    }
+}
+
+impl AxiosInstance {
+    /// 创建实例（原 `axios.create({...})`）。
+    pub fn create() -> Self {
+        Self::default()
+    }
+
+    /// 请求拦截器：直接返回 config（原 `request.interceptors.request.use(config => config)`）。
+    pub fn request_interceptor(&self, config: RequestConfig) -> RequestConfig {
+        config
+    }
+
+    /// 构造带默认 method 的请求。
+    pub fn build(&self, url: &str, method: HttpMethod, params: Option<serde_json::Value>, data: Option<serde_json::Value>) -> RequestConfig {
+        RequestConfig {
+            url: url.to_string(),
+            method: Some(method),
