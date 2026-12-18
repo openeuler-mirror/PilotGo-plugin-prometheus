@@ -49,3 +49,20 @@ pub fn roll_back_prom_alert_rule_yaml() -> Result<()> {
     if !out.stderr.is_empty() {
         return Err(AppError::biz(format!("恢复规则配置文件有误:{}", out.stderr)));
     }
+    Ok(())
+}
+
+/// 重启 prometheus 并打上延迟标记（原 `reloadPrometheus`）。
+pub fn reload_prometheus() -> Result<()> {
+    let out = run_command(SYSTEMCTL_RESTART_PROMETHEUS)?;
+    if !out.stderr.is_empty() {
+        return Err(AppError::biz(format!("重启prometheus失败:{}", out.stderr)));
+    }
+    SET_DELAY_TICKER.store(true, std::sync::atomic::Ordering::SeqCst);
+    Ok(())
+}
+
+/// 构造 promtool 规则检查命令。
+pub fn promtool_check_rules_cmd(rule_yaml_text: &str) -> String {
+    format!("promtool check rules {}", rule_yaml_text)
+}
