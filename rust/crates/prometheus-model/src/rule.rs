@@ -37,3 +37,22 @@ pub struct Rule {
 
 impl Rule {
     /// 清空 id 与机器列表，保留规则字段（用于新增/测试 yaml 构建）。
+    pub fn fields_only(&self) -> Rule {
+        Rule {
+            id: 0,
+            alert_name: self.alert_name.clone(),
+            custom_desc: self.custom_desc.clone(),
+            monitor_metrics: self.monitor_metrics.clone(),
+            alarm_threshold: self.alarm_threshold.clone(),
+            forsearch: self.forsearch.clone(),
+            severity: self.severity.clone(),
+            alert_label: self.alert_label.clone(),
+            alert_targets: Vec::new(),
+        }
+    }
+
+    /// 规则对应的监控机器 IP 列表（去重保持顺序）。
+    pub fn target_ips(&self) -> Vec<String> {
+        let mut ips = Vec::new();
+        for t in &self.alert_targets {
+            if !ips.contains(&t.ip) {
