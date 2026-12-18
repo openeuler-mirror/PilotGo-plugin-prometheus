@@ -18,3 +18,23 @@ impl SearchItem {
     pub fn new(value: &str) -> Self {
         Self {
             value: value.to_string(),
+            extra: std::collections::HashMap::new(),
+        }
+    }
+}
+
+/// 自动补全组件状态。
+#[derive(Debug, Clone, Default)]
+pub struct AutoComplete {
+    pub search_key: String,
+    pub all_data: Vec<SearchItem>,
+    pub placeholder: String,
+    pub blurred: bool,
+}
+
+impl AutoComplete {
+    /// 创建组件（默认 placeholder "请输入关键字"）。
+    pub fn new(placeholder: &str) -> Self {
+        Self {
+            search_key: String::new(),
+            all_data: Vec::new(),
