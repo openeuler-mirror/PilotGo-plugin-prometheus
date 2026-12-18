@@ -17,3 +17,22 @@ fn test_batch_validation() {
 
 #[test]
 fn test_stub_results() {
+    let batch = build_batch(vec!["u1".to_string(), "u2".to_string()]);
+    let results = stub_results(&batch, "yum install -y node_exporter");
+    assert_eq!(results.len(), 2);
+    assert!(results[0].stdout.contains("安装成功"));
+}
+
+#[test]
+fn test_client_handlers_and_tags() {
+    let client = Client::new("prometheus", "127.0.0.1:2379");
+    assert_eq!(client.service_name(), "prometheus");
+    assert!(client.register_handlers(14).is_ok());
+    client.on_get_tags(Box::new(collect_tags_by_uuids));
+    let tags = client.collect_tags(vec!["u1".to_string()]);
+    assert_eq!(tags.len(), 1);
+}
+
+#[test]
+fn test_registrar() {
+    let options = ServiceRegistryOptions {
