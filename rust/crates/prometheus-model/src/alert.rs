@@ -62,3 +62,24 @@ impl Alert {
 
 /// 告警时间范围（原 `model.AlertTime`）。
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct AlertTime {
+    #[serde(default)]
+    pub start: String,
+    #[serde(default)]
+    pub end: String,
+}
+
+impl AlertTime {
+    /// 起止时间是否均已填写。
+    pub fn is_complete(&self) -> bool {
+        !self.start.is_empty() && !self.end.is_empty()
+    }
+
+    /// 构造时间范围。
+    pub fn new(start: &str, end: &str) -> Self {
+        Self {
+            start: start.to_string(),
+            end: end.to_string(),
+        }
+    }
+}
