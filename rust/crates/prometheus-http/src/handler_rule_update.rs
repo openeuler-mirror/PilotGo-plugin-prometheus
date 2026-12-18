@@ -35,3 +35,21 @@ pub async fn query_rules_handler(Query(q): Query<RuleQuery>) -> Json<Value> {
     let search_args = q.search.clone().unwrap_or_default();
     match search_rules_service(&search_args, &pq) {
         Ok((resp_data, total_count)) => {
+            let lists = match prometheus_utils::page::data_paging(&mut pq, &resp_data, total_count as usize) {
+                Ok(v) => v,
+                Err(e) => return clean(ApiResponse::fail(&e.to_string())),
+            };
+            clean(PaginatedResponse::new(
+                to_value(&lists),
+                total_count as i64,
+                pq.page,
+                pq.page_size,
+            ))
+        }
+        Err(e) => clean(ApiResponse::fail(&e.to_string())),
+    }
+}
+
+fn clean<T: serde::Serialize>(v: T) -> Json<Value> {
+    Json(serde_json::to_value(v).unwrap_or(Value::Null))
+}
