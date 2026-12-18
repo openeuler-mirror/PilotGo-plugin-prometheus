@@ -31,3 +31,19 @@ pub fn detect_prometheus_minor_version() -> i32 {
             0
         }
     }
+}
+
+/// 备份并初始化 prometheus.yml（原 `initPrometheusYml`）。
+pub fn init_prometheus_yml(http_listen_addr: &str) -> Result<()> {
+    backup()?;
+    init_yml(http_listen_addr)?;
+    tracing::debug!("prometheus init success");
+    Ok(())
+}
+
+/// 备份现有 prometheus.yml（原 `backup`）。
+pub fn backup() -> Result<()> {
+    let cmd_line = format!("cp {} {}", PROMETHEUS_CONFIG_PATH, PROMETHEUS_YML_BAK);
+    let out = run_command(&cmd_line)?;
+    if out.is_clean_success() {
+        return Ok(());
