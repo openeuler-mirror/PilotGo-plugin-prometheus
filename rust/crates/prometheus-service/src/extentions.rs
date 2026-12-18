@@ -14,3 +14,19 @@ pub fn machine_extention_install() -> MachineExtention {
         url: format!("/plugin/prometheus/api/run?type={}", COMMAND_INSTALL_TYPE),
         permission: "plugin.prometheus.agent/install".to_string(),
     }
+}
+
+/// 卸载 exporter 扩展（原 `me2`）。
+pub fn machine_extention_remove() -> MachineExtention {
+    MachineExtention {
+        kind: ExtentionKind::Machine,
+        name: "卸载exporter".to_string(),
+        url: format!("/plugin/prometheus/api/run?type={}", COMMAND_REMOVE_TYPE),
+        permission: "plugin.prometheus.agent/uninstall".to_string(),
+    }
+}
+
+/// 页面扩展列表（原 `pe1`~`pe3`）。
+pub fn page_extentions() -> Vec<PageExtention> {
+    vec![
+        PageExtention {
