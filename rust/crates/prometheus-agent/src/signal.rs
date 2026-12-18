@@ -16,3 +16,21 @@ pub fn create_stop_channel() -> (StopSender, StopReceiver) {
 }
 
 /// 发送停止信号。
+pub fn send_stop(sender: &StopSender) {
+    let _ = sender.send(true);
+}
+
+/// 等待 Ctrl-C 或 SIGTERM 后发送停止信号。
+pub async fn wait_for_signal(sender: StopSender) {
+    if let Err(e) = tokio::signal::ctrl_c().await {
+        tracing::error!("listen ctrl-c failed: {}", e);
+        return;
+    }
+    tracing::info!("received signal, sending stop to probes");
+    let _ = sender.send(true);
+}
+
+/// 判断是否已收到停止信号。
+pub fn is_stopped(receiver: &StopReceiver) -> bool {
+    *receiver.borrow()
+}
