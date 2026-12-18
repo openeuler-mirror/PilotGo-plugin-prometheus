@@ -14,3 +14,18 @@ pub struct WebAlert {
     #[serde(rename = "alertName", default)]
     pub alert_name: String,
     #[serde(default)]
+    pub level: String,
+    #[serde(rename = "alertTime", default)]
+    pub alert_time: String,
+    #[serde(rename = "alertEndTime", default)]
+    pub alert_end_time: String,
+    #[serde(rename = "handleState", default)]
+    pub handle_state: String,
+    #[serde(default)]
+    pub summary: String,
+    #[serde(default)]
+    pub description: String,
+}
+
+impl WebAlert {
+    /// 是否活跃（alertEndTime 为空，对应 `alertList.vue` 的 success tag）。
