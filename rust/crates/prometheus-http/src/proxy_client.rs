@@ -16,3 +16,21 @@ pub enum PromEndpoint {
     Targets,
     Alerts,
 }
+
+impl PromEndpoint {
+    /// gin Context 中保存代理地址的 key（原 `c.Set("query", ...)`）。
+    pub fn context_key(&self) -> &'static str {
+        match self {
+            PromEndpoint::Query => "query",
+            PromEndpoint::QueryRange => "query_range",
+            PromEndpoint::Targets => "targets",
+            PromEndpoint::Alerts => "alerts",
+        }
+    }
+
+    /// 转发路径（原 `curr.Request.URL.Path = "api/v1/..."`）。
+    pub fn api_path(&self) -> &'static str {
+        match self {
+            PromEndpoint::Query => "api/v1/query",
+            PromEndpoint::QueryRange => "api/v1/query_range",
+            PromEndpoint::Targets => "api/v1/targets",
