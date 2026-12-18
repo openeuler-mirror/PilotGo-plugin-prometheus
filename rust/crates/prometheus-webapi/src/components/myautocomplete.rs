@@ -38,3 +38,23 @@ impl AutoComplete {
         Self {
             search_key: String::new(),
             all_data: Vec::new(),
+            placeholder: placeholder.to_string(),
+            blurred: false,
+        }
+    }
+
+    /// 更新数据源（原 `watch(() => props.all_data)`）。
+    pub fn set_all_data(&mut self, data: Vec<SearchItem>) {
+        self.all_data = data;
+    }
+
+    /// 前缀过滤（原 `createFilter` + `querySearch`）。
+    pub fn query_search(&self, query_string: &str) -> Vec<SearchItem> {
+        if query_string.is_empty() {
+            return self.all_data.clone();
+        }
+        self.all_data
+            .iter()
+            .filter(|item| item.value.starts_with(query_string))
+            .cloned()
+            .collect()
