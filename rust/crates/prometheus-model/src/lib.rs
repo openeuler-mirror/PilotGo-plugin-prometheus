@@ -18,3 +18,22 @@ pub mod rule;
 pub mod rule_yaml;
 pub mod web_alert;
 pub mod web_api;
+pub mod web_chart;
+pub mod web_host;
+pub mod web_rule;
+
+pub use alert::{Alert, AlertTime};
+pub use alert_response::{
+    AlertAnnotations, AlertLabels, AlertResponse, AlertsData, AlertsResponse,
+};
+pub use common::{ObjectLabels, PaginationQ, PrometheusObject, PrometheusTarget};
+pub use dto::{
+    AlertSearchQuery, RuleMetricsData, RunCommandBody, SearchItem, UpdateStateBody,
+};
+pub use rule::{Rule, RuleTarget};
+pub use rule_yaml::{
+    AlertRule, AlertRuleAnnotations, AlertRuleLabels, AlertRuleYaml, AlertRules,
+};
+
+#[cfg(test)]
+mod tests;
