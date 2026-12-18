@@ -35,3 +35,21 @@ impl From<&Rule> for AlertRule {
             &r.severity,
             &r.monitor_metrics,
             &r.custom_desc,
+            "",
+        )
+    }
+}
+
+impl Rule {
+    /// 构造规则对应的 alert key，用于同步去重。
+    pub fn alert_key(&self) -> String {
+        format!("{}--{}", self.alert_name, self.alert_label)
+    }
+}
+
+impl AlertResponse {
+    /// 构造远端告警 key（原 `getAlertKey`）。
+    pub fn alert_key(&self) -> String {
+        format!(
+            "{}--{}--{}",
+            self.labels.alert_name,
