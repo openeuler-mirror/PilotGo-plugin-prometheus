@@ -15,3 +15,20 @@ pub struct RouteSpec {
 pub const ROUTES: [RouteSpec; 13] = [
     RouteSpec { method: "GET", path: "/plugin/prometheus/api/query", desc: "Prometheus 瞬时查询代理" },
     RouteSpec { method: "GET", path: "/plugin/prometheus/api/query_range", desc: "Prometheus 区间查询代理" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/targets", desc: "Prometheus targets 代理" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/alerts", desc: "Prometheus alerts 代理" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/target", desc: "HTTP 服务发现目标" },
+    RouteSpec { method: "POST", path: "/plugin/prometheus/api/run", desc: "安装/卸载 exporter" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/monitorlist", desc: "监控目标列表" },
+    RouteSpec { method: "POST", path: "/plugin/prometheus/api/ruleAdd", desc: "新增告警规则" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/ruleQuery", desc: "查询告警规则" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/ruleDelete", desc: "删除告警规则" },
+    RouteSpec { method: "POST", path: "/plugin/prometheus/api/ruleUpdate", desc: "更新告警规则" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/ruleMetrics", desc: "指标与级别列表" },
+    RouteSpec { method: "GET", path: "/plugin/prometheus/api/alertQuery", desc: "告警查询" },
+];
+
+/// 额外路由（POST alertUpdateState）。
+pub const ALERT_UPDATE_STATE_ROUTE: RouteSpec = RouteSpec {
+    method: "POST",
+    path: "/plugin/prometheus/api/alertUpdateState",
