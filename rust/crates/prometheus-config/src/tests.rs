@@ -20,3 +20,25 @@ fn test_apply_defaults() {
     assert_eq!(cfg.prometheus_addr(), "127.0.0.1:9090");
     assert_eq!(cfg.log_level(), "info");
     assert!(cfg.validate().is_ok());
+}
+
+#[test]
+fn test_validate_host_port() {
+    assert!(validate_host_port("127.0.0.1:9090", "addr").is_ok());
+    assert!(validate_host_port("127.0.0.1", "addr").is_err());
+    assert!(validate_host_port(":9090", "addr").is_err());
+}
+
+#[test]
+fn test_parse_invalid_yaml() {
+    let bad = b"prometheus_server: [";
+    assert!(parse_config_bytes(bad).is_err());
+}
+
+#[test]
+fn test_render_template() {
+    let mut params = ConfigTemplateParams::default();
+    params.http_addr = "0.0.0.0:9000".to_string();
+    let text = render_config_template(&params);
+    assert!(text.contains("0.0.0.0:9000"));
+}
