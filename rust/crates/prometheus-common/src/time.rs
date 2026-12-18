@@ -29,3 +29,18 @@ pub fn unix_millis_to_shanghai(unix_millis: &str) -> Result<String> {
 }
 
 /// 当前上海时间 `YYYY-MM-DD HH:MM:SS`。
+pub fn now_shanghai_string() -> String {
+    let now = Utc::now().with_timezone(&shanghai_offset());
+    now.format("%Y-%m-%d %H:%M:%S").to_string()
+}
+
+/// 解析日期 `YYYY-MM-DD` 并返回对应 UTC 毫秒时间戳（原 `ShanghaiTimeToUnixMillis`）。
+pub fn date_text_to_unix_millis(date_text: &str) -> i64 {
+    match NaiveDateTime::parse_from_str(
+        &format!("{} 00:00:00", date_text),
+        "%Y-%m-%d %H:%M:%S",
+    ) {
+        Ok(naive) => {
+            let dt: DateTime<FixedOffset> =
+                shanghai_offset().from_local_datetime(&naive).single().unwrap_or_else(|| {
+                    shanghai_offset()
