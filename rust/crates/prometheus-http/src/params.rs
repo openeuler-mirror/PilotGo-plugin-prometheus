@@ -49,3 +49,20 @@ pub struct RuleDeleteQuery {
     pub id: String,
 }
 
+/// 远程命令查询参数（对应 `RunCommand` 的 `type`）。
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct RunCommandQuery {
+    #[serde(rename = "type", default)]
+    pub command_kind: String,
+}
+
+/// 通用分页参数（对应 `monitorlist` / `ruleMetrics` 等）。
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct PagedQuery {
+    #[serde(default)]
+    pub paged: Option<String>,
+    #[serde(default)]
+    pub page: Option<i32>,
+    #[serde(default, alias = "size", alias = "pageSize")]
+    pub page_size: Option<i32>,
+}
