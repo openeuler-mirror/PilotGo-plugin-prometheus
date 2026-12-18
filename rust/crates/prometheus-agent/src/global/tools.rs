@@ -16,3 +16,20 @@ pub fn int_to_ip(ip_num: u32) -> String {
 pub fn is_addr_valid(addr: &str) -> bool {
     let socket_addr: SocketAddr = match addr.parse() {
         Ok(a) => a,
+        Err(_) => return false,
+    };
+    match TcpStream::connect_timeout(&socket_addr, Duration::from_millis(200)) {
+        Ok(_) => true,
+        Err(_) => false,
+    }
+}
+
+/// 判断端口是否在合法范围。
+pub fn is_port_valid(port: u16) -> bool {
+    port > 0
+}
+
+/// 拼接 `ip:port`。
+pub fn format_addr(ip: IpAddr, port: u16) -> String {
+    format!("{}:{}", ip, port)
+}
