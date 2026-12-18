@@ -30,3 +30,19 @@ pub fn change_level(form: &mut WebConfigRule) {
 pub fn change_host_type(form: &mut WebConfigRule) {
     form.batches.clear();
     form.ips = Some(Vec::new());
+}
+
+/// 根据监控指标更新阈值单位与默认阈值（原 `handleAlertLevel`）。
+///
+/// 返回更新后的 unit。
+pub fn handle_alert_level(form: &mut WebConfigRule, value: &str) -> String {
+    form.threshold = Value::String(String::new());
+    let mut unit = String::from("%");
+    if matches!(value, "cpu使用率" | "内存使用率" | "磁盘容量" | "") {
+        unit = "%".to_string();
+    }
+    if matches!(value, "网络流入" | "网络流出") {
+        unit = "KB".to_string();
+    }
+    if value == "TCP连接数" {
+        unit = "个".to_string();
