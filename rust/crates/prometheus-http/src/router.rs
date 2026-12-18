@@ -1,0 +1,18 @@
+//! HTTP 服务启动与路由组装（对应 `server/router/router.go`）。
+
+use std::net::SocketAddr;
+
+use axum::Router;
+use prometheus_common::Result;
+use prometheus_config::config;
+
+use crate::router_api::register_apis;
+use crate::router_static::register_static_router;
+use crate::state::AppState;
+
+/// 启动 HTTP 服务（原 `StartHttpServer`）。
+pub async fn start_http_server() -> Result<()> {
+    let server = init_router();
+
+    // 对应 `plugin.Client.RegisterHandlers(server)` 与 `plugin.GetTags()`。
+    if let Some(client) = prometheus_plugin::get_client() {
