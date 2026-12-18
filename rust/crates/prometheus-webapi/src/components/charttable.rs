@@ -46,3 +46,19 @@ impl ChartTable {
             Some(Value::Number(n)) => n.to_string(),
             Some(Value::Bool(b)) => b.to_string(),
             _ => String::new(),
+        }
+    }
+
+    /// 渲染全部单元格为二维文本。
+    pub fn render_rows(&self) -> Vec<Vec<String>> {
+        self.table_data
+            .iter()
+            .map(|row| {
+                self.column_list
+                    .iter()
+                    .map(|c| self.cell_text(row, c))
+                    .collect()
+            })
+            .collect()
+    }
+}
