@@ -44,3 +44,18 @@ impl WebAlert {
             "活跃"
         } else if self.is_completed() {
             "已处理"
+        } else {
+            "待处理"
+        }
+    }
+
+    /// 是否禁止「已完成」操作（`alertEndTime == "" || handleState === "已完成"`）。
+    pub fn blocks_finish(&self) -> bool {
+        self.is_firing() || self.is_completed()
+    }
+
+    /// 是否禁止「已确认」操作（handleState 为 已确认/已完成）。
+    pub fn blocks_confirm(&self) -> bool {
+        self.handle_state == "已确认" || self.handle_state == "已完成"
+    }
+}
