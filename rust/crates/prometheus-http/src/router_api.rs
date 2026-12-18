@@ -15,3 +15,20 @@ use crate::state::AppState;
 
 /// 注册 `/plugin/prometheus/api` 下全部路由（原 `registerAPIs`）。
 pub fn register_apis(router: Router<AppState>) -> Router<AppState> {
+    tracing::info!("router register");
+
+    // prometheus api 代理。
+    let api = register_prometheus_proxy(Router::new());
+
+    // prometheus 配置文件 http 方式获取监控 target。
+    let db_target = Router::new().route("/target", get(db_targets));
+
+    // prometheus target crud。
+    let mgr_instance = Router::new()
+        .route("/run", post(run_command))
+        .route("/monitorlist", get(monitor_targets));
+
+    // prometheus alert rule manager。
+    let rule_manager = Router::new()
+        .route("/ruleAdd", post(add_rule_handler))
+        .route("/ruleQuery", get(query_rules_handler))
