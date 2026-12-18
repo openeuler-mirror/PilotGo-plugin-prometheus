@@ -21,3 +21,26 @@ pub fn data_paging<T: Clone>(
         page.total_size = 0;
     }
 
+    let total = total_count as i64;
+    let page_size = page.page_size as i64;
+    let current = page.page as i64;
+    let num = page_size * (current - 1);
+    if num > total {
+        return Err(AppError::biz("页码超出"));
+    }
+    let start = num as usize;
+    let end_limit = page_size * current;
+    if end_limit > total {
+        return Ok(item_list[start..].to_vec());
+    }
+    if end_limit < num {
+        return Err(AppError::biz("读取错误"));
+    }
+    if end_limit == 0 {
+        return Ok(item_list.to_vec());
+    }
+    let end = end_limit as usize;
+    let end = end.min(item_list.len());
+    let start = start.min(end);
+    Ok(item_list[start..end].to_vec())
+}
