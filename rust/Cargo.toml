@@ -1,0 +1,25 @@
+# Copyright (c) KylinSoft Co., Ltd. 2024. All rights reserved.
+# PilotGo-plugin-prometheus (Rust rewrite) licensed under the Mulan Permissive Software License, Version 2.
+#
+# Cargo workspace：把 Go 版 PilotGo-plugin-prometheus 服务端、eBPF agent 与 Vue 前端逻辑层
+# 完整重构为多 crate Rust workspace。
+[workspace]
+resolver = "2"
+members = [
+    "crates/prometheus-common",
+    "crates/prometheus-config",
+    "crates/prometheus-model",
+    "crates/prometheus-db",
+    "crates/prometheus-dao",
+    "crates/prometheus-service",
+    "crates/prometheus-http",
+    "crates/prometheus-plugin",
+    "crates/prometheus-utils",
+    "crates/prometheus-agent",
+    "crates/prometheus-script",
+    "crates/prometheus-webapi",
+    "crates/prometheus-bin",
+]
+
+[workspace.package]
+version = "0.1.0"
