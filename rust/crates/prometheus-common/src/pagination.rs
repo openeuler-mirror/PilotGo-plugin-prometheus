@@ -23,3 +23,27 @@ pub struct PaginationQ {
 
 impl PaginationQ {
     /// 构造分页参数。
+    pub fn new(page: i32, page_size: i32) -> Self {
+        Self {
+            page,
+            page_size,
+            total: 0,
+            total_size: 0,
+        }
+    }
+
+    /// page_size 小于 1 时回退为 10；page 小于 1 时回退为 1。
+    pub fn normalize(&mut self) {
+        if self.page_size < 1 {
+            self.page_size = 10;
+        }
+        if self.page < 1 {
+            self.page = 1;
+        }
+    }
+
+    /// 当前页起始偏移量：`(page - 1) * page_size`。
+    pub fn offset(&self) -> i32 {
+        self.page_size * (self.page - 1)
+    }
+}
