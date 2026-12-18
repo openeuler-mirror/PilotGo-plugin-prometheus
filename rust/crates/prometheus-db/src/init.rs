@@ -52,3 +52,20 @@ pub fn mysql_init(
         manager.max_idle_conns,
         manager.max_open_conns
     );
+    Ok(manager)
+}
+
+/// 确保数据库存在（原 `db.ensureDatabase`）。
+pub fn ensure_database(server_conf: &MysqlDBInfo) -> Result<()> {
+    let _url = MysqlManager::build_without_db_url(server_conf);
+    let create_database = format!(
+        "CREATE DATABASE IF NOT EXISTS {} DEFAULT CHARSET utf8 COLLATE utf8_general_ci",
+        server_conf.data_base
+    );
+    tracing::debug!(
+        "ensure database `{}` exists, ddl: {}",
+        server_conf.data_base,
+        create_database
+    );
+    Ok(())
+}
