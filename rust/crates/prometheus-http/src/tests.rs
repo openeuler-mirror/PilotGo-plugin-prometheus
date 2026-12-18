@@ -1,0 +1,19 @@
+//! prometheus-http 单元测试。
+
+use crate::handler_alert_query::parse_alert_time_range;
+use crate::handler_runcommand::resolve_command;
+use crate::params::{AlertQuery, RuleQuery};
+use crate::proxy_client::{build_proxy_url, parse_remote_addr, PromEndpoint};
+use crate::router_api::api_paths;
+use crate::router_proxy::proxy_route_paths;
+use crate::router_static::is_api_request;
+use crate::state::AppState;
+
+#[test]
+fn test_state_and_proxy_url() {
+    let state = AppState::new("http://127.0.0.1:9090");
+    assert_eq!(
+        build_proxy_url(&state, PromEndpoint::Query, Some("query=up")).unwrap(),
+        "http://127.0.0.1:9090/api/v1/query?query=up"
+    );
+    assert_eq!(PromEndpoint::Query.context_key(), "query");
