@@ -16,3 +16,20 @@ fn test_tables_definition() {
     assert_eq!(stmts.len(), 4);
     assert!(stmts[0].contains("prometheus_target"));
 }
+
+#[test]
+fn test_unique_index_render() {
+    let defs = tables();
+    let alert = defs.iter().find(|d| d.name == "alert").unwrap();
+    let sql = create_table_sql(alert);
+    assert!(sql.contains("UNIQUE KEY idx_alerts"));
+    assert!(sql.contains("alert_end_time"));
+}
+
+#[test]
+fn test_create_database_sql() {
+    let sql = create_database_sql("prometheus");
+    assert_eq!(
+        sql,
+        "CREATE DATABASE IF NOT EXISTS prometheus DEFAULT CHARSET utf8 COLLATE utf8_general_ci"
+    );
