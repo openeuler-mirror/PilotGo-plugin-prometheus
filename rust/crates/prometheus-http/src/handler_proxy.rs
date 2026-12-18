@@ -59,3 +59,23 @@ pub async fn query(
 pub async fn query_range(
     State(state): State<AppState>,
     Query(params): Query<std::collections::HashMap<String, String>>,
+) -> Json<Value> {
+    let qs = encode_query(&params);
+    let qs = if qs.is_empty() { None } else { Some(qs.as_str()) };
+    Json(proxy_request(&state, PromEndpoint::QueryRange, qs).await)
+}
+
+/// `GET /targets`（原 `Targets`）。
+pub async fn targets(State(state): State<AppState>) -> Json<Value> {
+    Json(proxy_request(&state, PromEndpoint::Targets, None).await)
+}
+
+/// `GET /alerts`（原 `Alerts`）。
+pub async fn alerts(State(state): State<AppState>) -> Json<Value> {
+    Json(proxy_request(&state, PromEndpoint::Alerts, None).await)
+}
+
+/// 代理失败时的统一包装（辅助）。
+pub fn proxy_error_response(msg: &str) -> Json<ApiResponse> {
+    Json(ApiResponse::fail(msg))
+}
