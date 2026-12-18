@@ -48,3 +48,19 @@ pub fn register_apis(router: Router<AppState>) -> Router<AppState> {
         .merge(mgr_alert);
 
     router.nest("/plugin/prometheus/api", merged)
+}
+
+/// 返回 API 路径列表（用于测试/文档）。
+pub fn api_paths() -> Vec<&'static str> {
+    vec![
+        "/plugin/prometheus/api/run",
+        "/plugin/prometheus/api/monitorlist",
+        "/plugin/prometheus/api/ruleAdd",
+        "/plugin/prometheus/api/ruleQuery",
+        "/plugin/prometheus/api/ruleDelete",
+        "/plugin/prometheus/api/ruleUpdate",
+        "/plugin/prometheus/api/ruleMetrics",
+        "/plugin/prometheus/api/alertQuery",
+        "/plugin/prometheus/api/alertUpdateState",
+    ]
+}
