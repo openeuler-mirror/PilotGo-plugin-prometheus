@@ -21,3 +21,25 @@ pub fn build_rule_item(alert_name: &str, metrics: &str, threshold: &str, label_k
 }
 
 /// 从数据库 `Rule` 构建 YAML 规则项（使用 rule.alert_label 作为 group）。
+pub fn build_rule_item_from_db(rule: &Rule) -> AlertRule {
+    build_rule_item(
+        &rule.alert_name,
+        &rule.monitor_metrics,
+        &rule.alarm_threshold,
+        &rule.alert_label,
+        &rule.forsearch,
+        &rule.severity,
+    )
+}
+
+/// 从待新增/待更新规则与指定 label 构建 YAML 规则项。
+pub fn build_rule_item_for_alert(rule: &Rule, label_key: &str) -> AlertRule {
+    build_rule_item(
+        &rule.alert_name,
+        &rule.monitor_metrics,
+        &rule.alarm_threshold,
+        label_key,
+        &rule.forsearch,
+        &rule.severity,
+    )
+}
