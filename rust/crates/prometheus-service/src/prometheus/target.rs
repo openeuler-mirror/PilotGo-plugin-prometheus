@@ -19,3 +19,24 @@ pub fn prometheus_targets_update() -> Result<Vec<PrometheusObject>> {
         labels: ObjectLabels::default(),
     });
 
+    let rule_list = query_rules()?;
+    for rule_info in &rule_list {
+        let mut query_result: Vec<String> = Vec::new();
+        for target_addr in &rule_info.alert_targets {
+            query_result.push(format!("{}:9100", target_addr.ip));
+        }
+        objects.push(PrometheusObject {
+            targets: query_result,
+            labels: ObjectLabels {
+                group: rule_info.alert_label.clone(),
+            },
+        });
+    }
+
+    Ok(objects)
+}
+
+/// 统计规则组数量（第一组为全局目标）。
+pub fn target_group_count(objects: &[PrometheusObject]) -> usize {
+    objects.len()
+}
