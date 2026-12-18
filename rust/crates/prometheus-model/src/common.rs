@@ -44,3 +44,18 @@ pub struct ObjectLabels {
 pub struct PrometheusObject {
     #[serde(rename = "targets", default)]
     pub targets: Vec<String>,
+    #[serde(rename = "labels", default)]
+    pub labels: ObjectLabels,
+}
+
+impl PrometheusObject {
+    /// 构造带分组的服务发现对象。
+    pub fn with_group(targets: Vec<String>, group: &str) -> Self {
+        Self {
+            targets,
+            labels: ObjectLabels {
+                group: group.to_string(),
+            },
+        }
+    }
+}
