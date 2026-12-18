@@ -17,3 +17,22 @@ fn test_state_and_proxy_url() {
         "http://127.0.0.1:9090/api/v1/query?query=up"
     );
     assert_eq!(PromEndpoint::Query.context_key(), "query");
+    assert!(parse_remote_addr("").is_err());
+    assert!(parse_remote_addr("http://x:9090").is_ok());
+}
+
+#[test]
+fn test_parse_alert_time_range() {
+    let raw = Some("{\"start\":\"1\",\"end\":\"2\"}".to_string());
+    let range = parse_alert_time_range(&raw).unwrap();
+    assert_eq!(range.start, "1");
+    assert_eq!(range.end, "2");
+    let none = parse_alert_time_range(&None).unwrap();
+    assert!(none.start.is_empty());
+    assert!(parse_alert_time_range(&Some("bad".to_string())).is_err());
+}
+
+#[test]
+fn test_resolve_command() {
+    assert!(resolve_command("install").unwrap().contains("node_exporter"));
+    assert!(resolve_command("uninstall").unwrap().contains("yum remove"));
