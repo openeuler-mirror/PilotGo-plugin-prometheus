@@ -33,3 +33,20 @@ fn test_create_database_sql() {
         sql,
         "CREATE DATABASE IF NOT EXISTS prometheus DEFAULT CHARSET utf8 COLLATE utf8_general_ci"
     );
+}
+
+#[test]
+fn test_where_clause_sql() {
+    let c = WhereClause::new("alert_level", SqlOp::Eq, "严重");
+    assert_eq!(c.to_sql(), "alert_level = '严重'");
+    let clauses = build_alert_where_clauses(
+        "cpu",
+        "10.0",
+        "严重",
+        "已确认",
+        &AlertTime::new("1", "2"),
+        &AlertTime::default(),
+    );
+    assert_eq!(clauses.len(), 5);
+    assert!(render_where(&clauses).contains("to_timestamp"));
+}
