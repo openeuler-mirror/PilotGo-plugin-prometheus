@@ -19,3 +19,24 @@ pub struct AlertInfo {
 }
 
 /// 根据指标、阈值与分组标签生成 PromQL 模板（原 `alertTemplate`）。
+pub fn alert_template(metric_list: &str, threshold: &str, label_key: &str) -> AlertInfo {
+    match metric_list {
+        METRIC_CPU => AlertInfo {
+            expression: format!(
+                "100 - (avg by (instance,group)(irate(node_cpu_seconds_total{{mode='idle',group='{}'}}[5m])) * 100) > {}",
+                label_key, threshold
+            ),
+            description: format!("CPU使用大于{}%，当前使用率{{{{ $value }}}}%. ", threshold),
+            summary: "CPU使用率过高,请尽快处理!".to_string(),
+        },
+        METRIC_MEMORY => AlertInfo {
+            expression: format!(
+                "(node_memory_MemFree_bytes{{group='{}''}}+node_memory_Cached_bytes{{group='{}'}}+node_memory_Buffers_bytes{{group='{}'}}) / node_memory_MemTotal_bytes{{group='{}'}} * 100 > {}",
+                label_key, label_key, label_key, label_key, threshold
+            ),
+            summary: "内存使用率过高，请尽快处理!".to_string(),
+            description: format!("内存使用率超过{}%,当前使用率{{{{ $value }}}}%.", threshold),
+        },
+        METRIC_NETWORK_RECEIVE => AlertInfo {
+            expression: format!(
+                "((sum(rate (node_network_receive_bytes_total{{device!~'tap.*|veth.*|br.*|docker.*|virbr*|lo*',group='{}'}}[5m])) by (instance,group,userName,departmentName)) / 100) > {}",
