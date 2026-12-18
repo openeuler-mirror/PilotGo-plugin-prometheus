@@ -1,0 +1,19 @@
+//! prometheus-script 单元测试。
+
+use crate::args::{build_script_command, parse_script_args, ScriptArgs};
+use crate::init_script::INIT_PROMETHEUS_YML_SH;
+use crate::prometheus_yml::{extract_sd_url, render_prometheus_yml, PROMETHEUS_YML_TEMPLATE};
+use crate::render::{render_configs, RenderConfig};
+use crate::rules_yaml::{is_valid_rules_yaml, render_rules_yaml, RULES_YAML_TEMPLATE};
+
+#[test]
+fn test_render_prometheus_yml() {
+    let text = render_prometheus_yml("10.0.0.1:8090");
+    assert!(text.contains("url: http://10.0.0.1:8090/plugin/prometheus/api/target"));
+    assert_eq!(
+        extract_sd_url(&text).unwrap(),
+        "http://10.0.0.1:8090/plugin/prometheus/api/target"
+    );
+    assert!(extract_sd_url(PROMETHEUS_YML_TEMPLATE).unwrap().contains("localhost:8090"));
+}
+
