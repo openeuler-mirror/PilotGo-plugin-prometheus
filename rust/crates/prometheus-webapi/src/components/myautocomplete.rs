@@ -58,3 +58,23 @@ impl AutoComplete {
             .filter(|item| item.value.starts_with(query_string))
             .cloned()
             .collect()
+    }
+
+    /// 搜索事件（原 `handleChange`），返回 `(选中项, 输入关键字)`。
+    pub fn handle_change(&mut self, value: Option<SearchItem>) -> (Option<SearchItem>, String) {
+        if value.is_none() {
+            self.blur();
+        }
+        (value, self.search_key.clone())
+    }
+
+    /// 失焦（原 `$blur`）。
+    pub fn blur(&mut self) {
+        self.blurred = true;
+    }
+
+    /// 回车输入事件（原 `searchInputKey`）。
+    pub fn search_input_key(&self) -> String {
+        self.search_key.clone()
+    }
+}
