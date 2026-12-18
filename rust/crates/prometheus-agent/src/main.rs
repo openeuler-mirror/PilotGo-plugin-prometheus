@@ -15,3 +15,20 @@ async fn main() {
     let (stop_tx, stop_rx) = create_stop_channel();
     init_proc_tcp_manager();
 
+    let flow_stop = stop_rx.clone();
+    tokio::spawn(async move {
+        tcp_net_flow(flow_stop).await;
+    });
+
+    let signal_tx = stop_tx.clone();
+    tokio::spawn(async move {
+        wait_for_signal(signal_tx).await;
+    });
+
+    let loader = Box::new(StubEbpfLoader::new());
+    netflow(stop_rx, loader).await;
+
+    if is_stopped(&stop_rx) {
+        tracing::info!("agent stopped");
+    }
+}
