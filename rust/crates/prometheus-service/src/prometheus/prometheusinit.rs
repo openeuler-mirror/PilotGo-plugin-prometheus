@@ -15,3 +15,19 @@ pub fn init(http_listen_addr: &str) -> Result<()> {
     if version <= 28 {
         return Err(AppError::biz("please install prometheus greater than 2.28"));
     }
+    let ok = check_prometheus_yml_consistency(http_listen_addr)?;
+    if ok {
+        init_prometheus_yml(http_listen_addr)?;
+    }
+    Ok(())
+}
+
+/// 执行版本探测命令并解析次版本号（原 `Init` 中的 grep/awk）。
+pub fn detect_prometheus_minor_version() -> i32 {
+    match run_command(PROMETHEUS_VERSION_CMD) {
+        Ok(out) => out.stdout.trim().parse::<i32>().unwrap_or(0),
+        Err(e) => {
+            tracing::error!("check prometheus version failed: {}", e);
+            0
+        }
+    }
