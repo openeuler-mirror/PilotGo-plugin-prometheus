@@ -20,3 +20,24 @@ fn test_api_response_success() {
     assert_eq!(resp.code, 200);
     assert_eq!(resp.msg, "done");
 }
+
+#[test]
+fn test_unix_millis_to_shanghai() {
+    // 2024-01-01 00:00:00 UTC == 2024-01-01 08:00:00 +08:00
+    let text = unix_millis_to_shanghai("1704067200000").unwrap();
+    assert_eq!(text, "2024-01-01 08:00:00");
+}
+
+#[test]
+fn test_date_text_to_unix_millis() {
+    let millis = date_text_to_unix_millis("2024-01-01");
+    assert!(millis > 0);
+}
+
+#[test]
+fn test_validation_helpers() {
+    assert!(check_threshold("50").is_ok());
+    assert!(check_threshold("101").is_err());
+    assert!(check_duration("15").is_ok());
+    assert!(check_duration("-1").is_err());
+}
