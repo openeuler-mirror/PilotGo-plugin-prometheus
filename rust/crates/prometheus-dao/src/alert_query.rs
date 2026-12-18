@@ -37,3 +37,22 @@ pub fn search_alerts_completed(filter: &AlertFilter) -> Result<(Vec<Alert>, i64)
     for a in list.iter().filter(|a| a.handle_state == "已完成") {
         if filter.matches(a, true)? {
             result.push(a.clone());
+        }
+    }
+    let total = result.len() as i64;
+    Ok((sorted_desc(result), total))
+}
+
+/// 搜索全部告警（无状态基条件）（原 `dao.SearchAlerts`）。
+pub fn search_alerts(filter: &AlertFilter) -> Result<(Vec<Alert>, i64)> {
+    let db = store();
+    let list = db.alerts.read().unwrap();
+    let mut result = Vec::new();
+    for a in list.iter() {
+        if filter.matches(a, true)? {
+            result.push(a.clone());
+        }
+    }
+    let total = result.len() as i64;
+    Ok((sorted_desc(result), total))
+}
