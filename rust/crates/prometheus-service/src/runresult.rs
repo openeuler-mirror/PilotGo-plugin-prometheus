@@ -31,3 +31,19 @@ impl ProcessResultContext {
 pub fn result_opt_stdout(result: &CmdResult) -> bool {
     RESULT_OK_MSG
         .iter()
+        .any(|message| result.stdout.contains(message))
+}
+
+/// 处理单台机器的命令结果（原 `service.ProcessResult`）。
+pub fn process_result(res: &CmdResult, command_kind: &str) -> Result<()> {
+    let ctx = ProcessResultContext::new(command_kind);
+    process_result_with_context(res, &ctx)
+}
+
+/// 带上下文处理命令结果。
+pub fn process_result_with_context(res: &CmdResult, ctx: &ProcessResultContext) -> Result<()> {
+    let query_result = PrometheusTarget {
+        uuid: res.machine_uuid.clone(),
+        target_ip: res.machine_ip.clone(),
+        port: NODE_EXPORTER_PORT.to_string(),
+        ..Default::default()
