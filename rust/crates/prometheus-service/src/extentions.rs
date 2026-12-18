@@ -45,3 +45,18 @@ pub fn page_extentions() -> Vec<PageExtention> {
             kind: ExtentionKind::Page,
             name: "告警列表".to_string(),
             url: "/alert".to_string(),
+            permission: "plugin.prometheus.page/menu".to_string(),
+        },
+    ]
+}
+
+/// 获取全部扩展（原 `service.GetExtentions`）。
+pub fn get_extentions() -> Vec<Extention> {
+    let mut ex_val: Vec<Extention> = Vec::new();
+    ex_val.push(machine_extention_install().into_extention());
+    ex_val.push(machine_extention_remove().into_extention());
+    for p in page_extentions() {
+        ex_val.push(p.into_extention());
+    }
+    ex_val
+}
