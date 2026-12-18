@@ -1,0 +1,19 @@
+//! 待处理告警搜索（对应 `server/dao/alert.go` 的 `SearchAlertsWaitProcess`）。
+//!
+//! 原 SQL 采用两段查询再 `Or` 合并：
+//! - 分支 A：`alert_end_time != '' AND handle_state = '已确认'` + 通用过滤（含 stateFilter）
+//! - 分支 B：`alert_end_time != '' AND handle_state = '待确认'` + name/ip/level/time 过滤
+//!   （若提供 stateFilter 则用 stateFilter 覆盖 '待确认'）
+
+use prometheus_common::Result;
+use prometheus_db::store;
+use prometheus_model::Alert;
+
+use crate::alert_filter::{sorted_desc, AlertFilter};
+
+/// 匹配分支 A。
+pub fn matches_part_a(a: &Alert, filter: &AlertFilter) -> Result<bool> {
+    if a.alert_end_time.is_empty() || a.handle_state != "已确认" {
+        return Ok(false);
+    }
+    filter.matches(a, true)
