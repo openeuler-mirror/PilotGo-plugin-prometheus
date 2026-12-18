@@ -16,3 +16,20 @@ pub async fn start_http_server() -> Result<()> {
 
     // 对应 `plugin.Client.RegisterHandlers(server)` 与 `plugin.GetTags()`。
     if let Some(client) = prometheus_plugin::get_client() {
+        let routes = prometheus_plugin::routes::all_routes().len();
+        client.register_handlers(routes)?;
+    }
+    prometheus_plugin::get_tags();
+
+    let addr: SocketAddr = config()
+        .http_addr()
+        .parse()
+        .map_err(|e: std::net::AddrParseError| prometheus_common::AppError::biz(e.to_string()))?;
+    tracing::info!("listening on {}", addr);
+    axum::Server::bind(&addr)
+        .serve(server.into_make_service())
+        .await
+        .map_err(|e| prometheus_common::AppError::biz(e.to_string()))?;
+    Ok(())
+}
+
