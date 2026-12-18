@@ -17,3 +17,21 @@ fn test_render_prometheus_yml() {
     assert!(extract_sd_url(PROMETHEUS_YML_TEMPLATE).unwrap().contains("localhost:8090"));
 }
 
+#[test]
+fn test_init_script_constants() {
+    assert!(INIT_PROMETHEUS_YML_SH.contains("inityml $1 $2"));
+    assert!(INIT_PROMETHEUS_YML_SH.contains("systemctl restart prometheus"));
+}
+
+#[test]
+fn test_rules_yaml() {
+    assert_eq!(render_rules_yaml(), RULES_YAML_TEMPLATE);
+    assert!(is_valid_rules_yaml(RULES_YAML_TEMPLATE));
+    assert!(!is_valid_rules_yaml("groups: ["));
+}
+
+#[test]
+fn test_render_configs() {
+    let cfg = RenderConfig::new("127.0.0.1:8090");
+    let rendered = render_configs(&cfg);
+    assert!(rendered.prometheus_yml.contains("127.0.0.1:8090"));
