@@ -32,3 +32,20 @@ pub const ROUTES: [RouteSpec; 13] = [
 pub const ALERT_UPDATE_STATE_ROUTE: RouteSpec = RouteSpec {
     method: "POST",
     path: "/plugin/prometheus/api/alertUpdateState",
+    desc: "更新告警处理状态",
+};
+
+/// 返回全部路由（含 alertUpdateState），供注册与统计使用。
+pub fn all_routes() -> Vec<RouteSpec> {
+    let mut list = ROUTES.to_vec();
+    list.push(ALERT_UPDATE_STATE_ROUTE);
+    list
+}
+
+/// 生成注册到 plugin client 的路由描述。
+pub fn route_signatures() -> Vec<String> {
+    all_routes()
+        .into_iter()
+        .map(|r| format!("{} {}", r.method, r.path))
+        .collect()
+}
