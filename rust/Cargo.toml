@@ -23,3 +23,27 @@ members = [
 
 [workspace.package]
 version = "0.1.0"
+edition = "2021"
+license = "MulanPSL-2.0"
+authors = ["zhanghan2021 <zhanghan@kylinos.cn>", "Wangjunqi123 <wangjunqi@kylinos.cn>"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+thiserror = "1"
+once_cell = "1"
+regex = "1"
+chrono = { version = "0.4", features = ["serde"] }
+tokio = { version = "1", features = ["full"] }
+axum = "0.6"
+tower = "0.4"
+tower-http = { version = "0.4", features = ["fs", "trace", "cors"] }
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+reqwest = { version = "0.11", features = ["json", "rustls-tls"], default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = true
