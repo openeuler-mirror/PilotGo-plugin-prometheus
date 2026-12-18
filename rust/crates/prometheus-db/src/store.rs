@@ -56,3 +56,22 @@ impl Store {
     pub fn clear(&self) {
         if let Ok(mut a) = self.alerts.write() {
             a.clear();
+        }
+        if let Ok(mut r) = self.rules.write() {
+            r.clear();
+        }
+        if let Ok(mut t) = self.targets.write() {
+            t.clear();
+        }
+    }
+}
+
+/// 获取全局仓储（等价 Go 中直接访问 `db.MySQL`）。
+pub fn store() -> &'static Arc<Store> {
+    &MYSQL
+}
+
+/// 尝试获取全局仓储（始终存在）。
+pub fn try_store() -> Option<&'static Arc<Store>> {
+    Some(&MYSQL)
+}
