@@ -16,3 +16,21 @@ mysql:
   port: 3306
   user: root
   password: 123456
+  database: prometheus
+etcd:
+  endpoints:
+    - 127.0.0.1:2379
+  service_name: prometheus
+  version: 0.0.1
+  dialTimeout: 5
+  menu_name: 监控
+  icon: icon-monitor
+"#;
+
+/// 模板渲染参数。
+#[derive(Debug, Clone)]
+pub struct ConfigTemplateParams {
+    pub prometheus_addr: String,
+    pub http_addr: String,
+    pub mysql_host: String,
+    pub mysql_port: i32,
