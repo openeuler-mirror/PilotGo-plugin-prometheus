@@ -32,3 +32,19 @@ pub fn register_apis(router: Router<AppState>) -> Router<AppState> {
     let rule_manager = Router::new()
         .route("/ruleAdd", post(add_rule_handler))
         .route("/ruleQuery", get(query_rules_handler))
+        .route("/ruleDelete", get(delete_rule_list_handler))
+        .route("/ruleUpdate", post(update_rule_handler))
+        .route("/ruleMetrics", get(get_monitor_metrics_and_alert_level));
+
+    // prometheus alert manager。
+    let mgr_alert = Router::new()
+        .route("/alertQuery", get(query_search_alerts))
+        .route("/alertUpdateState", post(update_handle_state_handler));
+
+    let merged = api
+        .merge(db_target)
+        .merge(mgr_instance)
+        .merge(rule_manager)
+        .merge(mgr_alert);
+
+    router.nest("/plugin/prometheus/api", merged)
