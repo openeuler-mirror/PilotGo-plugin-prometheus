@@ -14,3 +14,19 @@ use crate::rule_yaml_add::add_rule_data_join_to_yaml;
 use crate::rule_yaml_delete::delete_rule_data_join_to_yaml;
 use crate::rule_yaml_test::test_data_join_to_yaml;
 use crate::rule_yaml_update::update_rule_data_join_to_yaml;
+
+/// 新增规则（原 `service.AddRule`）。
+pub fn add_rule(alert_item: &Rule) -> Result<()> {
+    let alert_label = new_uuid_like();
+
+    // 验证新增配置是否有误。
+    ruleyaml::testing_update_rule(&test_data_join_to_yaml(alert_item, &alert_label))?;
+
+    // 更新 yaml 文件。
+    let yaml_content = add_rule_data_join_to_yaml(alert_item, &alert_label)?;
+    ruleyaml::update_alert_yml(&yaml_content)?;
+
+    let mut save = alert_item.clone();
+    save.alert_label = alert_label;
+    if let Err(err) = save_rule_list(&save) {
+        if err.is_duplicate_key() {
