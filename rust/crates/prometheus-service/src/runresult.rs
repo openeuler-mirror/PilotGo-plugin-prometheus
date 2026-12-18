@@ -47,3 +47,19 @@ pub fn process_result_with_context(res: &CmdResult, ctx: &ProcessResultContext) 
         target_ip: res.machine_ip.clone(),
         port: NODE_EXPORTER_PORT.to_string(),
         ..Default::default()
+    };
+    tracing::info!("node-exporter安装状态:\n{:?}", res);
+    let ok = is_exist_target_uuid(&res.machine_uuid)?;
+
+    if !ok && ctx.command_kind == COMMAND_INSTALL_TYPE && result_opt_stdout(res) {
+        if let Err(e) = add_prometheus_target(&query_result) {
+            return Err(AppError::biz(format!("保存结果失败：{}", e)));
+        }
+    }
+    if ok && ctx.command_kind == COMMAND_REMOVE_TYPE && result_opt_stdout(res) {
+        if let Err(e) = delete_prometheus_target(&query_result) {
+            return Err(AppError::biz(format!("删除prometheus target失败: {}", e)));
+        }
+    }
+    Ok(())
+}
