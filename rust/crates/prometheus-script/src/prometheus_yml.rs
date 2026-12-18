@@ -34,3 +34,20 @@ pub fn render_prometheus_yml(http_addr: &str) -> String {
         "global:\n  scrape_interval: {scrape}\n  evaluation_interval: {eval}\nrule_files:\n  - /etc/prometheus/rules.yaml\nscrape_configs:\n  - job_name: {job}\n    http_sd_configs:\n    - url: http://{addr}{path}\n      refresh_interval: {refresh}\n",
         scrape = SCRAPE_INTERVAL,
         eval = EVALUATION_INTERVAL,
+        job = JOB_NAME,
+        addr = http_addr,
+        path = SD_TARGET_PATH,
+        refresh = REFRESH_INTERVAL,
+    )
+}
+
+/// 解析模板中的服务发现 URL（便于一致性检查）。
+pub fn extract_sd_url(yaml_text: &str) -> Option<String> {
+    for line in yaml_text.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("- url:") {
+            return Some(trimmed.trim_start_matches("- url:").trim().to_string());
+        }
+    }
+    None
+}
