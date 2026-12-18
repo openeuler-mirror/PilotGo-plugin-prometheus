@@ -38,3 +38,23 @@ main(){
 main $1 $2
 "#;
 
+/// 空规则文件内容（脚本中写入 `/etc/prometheus/rules.yaml`）。
+pub const EMPTY_RULES_YAML: &str = "groups:\n- name: node\n  rules:\n";
+
+/// 渲染初始化脚本（保持 shell 结构，仅注入参数说明注释）。
+pub fn render_init_script(http_addr: &str, prometheus_yml_path: &str) -> String {
+    format!(
+        "#!/bin/bash\n# rendered by prometheus-script: http_addr={} prometheus_yml={}\n{}",
+        http_addr, prometheus_yml_path, INIT_PROMETHEUS_YML_SH
+    )
+}
+
+/// 直接生成要写入 `/etc/prometheus/prometheus.yml` 的内容（脚本等价逻辑）。
+pub fn render_init_prometheus_yml_sh(http_addr: &str) -> String {
+    render_prometheus_yml(http_addr)
+}
+
+/// 生成初始化后 rules.yaml 的初始内容。
+pub fn initial_rules_yaml() -> String {
+    format!("# {}\n{}", PROMETHEUS_RULES_PATH, EMPTY_RULES_YAML)
+}
