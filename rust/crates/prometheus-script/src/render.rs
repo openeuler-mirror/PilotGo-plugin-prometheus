@@ -16,3 +16,21 @@ pub struct RenderConfig {
     /// prometheus.yml 目标路径。
     pub prometheus_yml_path: String,
 }
+
+impl RenderConfig {
+    /// 使用默认路径构造。
+    pub fn new(http_addr: &str) -> Self {
+        Self {
+            http_addr: http_addr.to_string(),
+            prometheus_yml_path: PROMETHEUS_CONFIG_PATH.to_string(),
+        }
+    }
+}
+
+/// 渲染结果集合。
+#[derive(Debug, Clone)]
+pub struct RenderedConfigs {
+    pub init_script: String,
+    pub prometheus_yml: String,
+    pub rules_yaml: String,
+}
