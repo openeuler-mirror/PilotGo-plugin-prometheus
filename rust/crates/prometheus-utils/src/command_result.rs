@@ -23,3 +23,28 @@ impl CommandOutput {
         }
     }
 
+    /// 是否成功退出（exit_code == 0）。
+    pub fn is_success(&self) -> bool {
+        self.exit_code == 0
+    }
+
+    /// 是否成功且 stderr 为空（对应 Go 侧 `exitStatus == 0 && stderrBuf == ""`）。
+    pub fn is_clean_success(&self) -> bool {
+        self.exit_code == 0 && self.stderr.is_empty()
+    }
+
+    /// 去除首尾空白后的 stdout。
+    pub fn stdout_trimmed(&self) -> &str {
+        self.stdout.trim()
+    }
+}
+
+impl fmt::Display for CommandOutput {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "exit={} stdout={} stderr={}",
+            self.exit_code, self.stdout, self.stderr
+        )
+    }
+}
