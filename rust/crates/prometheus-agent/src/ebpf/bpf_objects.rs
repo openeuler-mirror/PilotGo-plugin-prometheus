@@ -36,3 +36,21 @@ impl BpfTcpMetrics {
     pub fn parse_from_bytes(bytes: &[u8]) -> Option<Self> {
         if bytes.len() < std::mem::size_of::<BpfTcpMetrics>() {
             return None;
+        }
+        // SAFETY: 已校验长度，且结构体为 repr(C) POD。
+        Some(unsafe { std::ptr::read_unaligned(bytes.as_ptr() as *const BpfTcpMetrics) })
+    }
+
+    /// 构造测试事件。
+    pub fn sample(pid: u32, c_ip: u32, s_ip: u32, s_port: u16, rx: u64, tx: u64) -> Self {
+        Self {
+            pid,
+            c_ip,
+            s_ip,
+            s_port,
+            rx,
+            tx,
+            ..Default::default()
+        }
+    }
+}
