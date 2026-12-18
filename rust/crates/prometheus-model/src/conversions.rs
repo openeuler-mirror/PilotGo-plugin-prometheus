@@ -53,3 +53,21 @@ impl AlertResponse {
         format!(
             "{}--{}--{}",
             self.labels.alert_name,
+            self.labels.group,
+            self.instance_ip()
+        )
+    }
+}
+
+impl Alert {
+    /// 构造数据库告警 key（原 `getDBAlertKey`）。
+    pub fn db_key(&self) -> String {
+        format!("{}--{}--{}", self.alert_name, self.group_id, self.ip)
+    }
+}
+
+impl From<&WebHost> for crate::rule::RuleTarget {
+    fn from(h: &WebHost) -> Self {
+        h.to_rule_target()
+    }
+}
