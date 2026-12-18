@@ -30,3 +30,18 @@ pub fn machine_extention_remove() -> MachineExtention {
 pub fn page_extentions() -> Vec<PageExtention> {
     vec![
         PageExtention {
+            kind: ExtentionKind::Page,
+            name: "监控大屏".to_string(),
+            url: "/".to_string(),
+            permission: "plugin.prometheus.page/menu".to_string(),
+        },
+        PageExtention {
+            kind: ExtentionKind::Page,
+            name: "告警配置".to_string(),
+            url: "/rule".to_string(),
+            permission: "plugin.prometheus.page/menu".to_string(),
+        },
+        PageExtention {
+            kind: ExtentionKind::Page,
+            name: "告警列表".to_string(),
+            url: "/alert".to_string(),
