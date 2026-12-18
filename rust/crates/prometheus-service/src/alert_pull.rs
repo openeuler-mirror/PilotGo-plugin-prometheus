@@ -46,3 +46,18 @@ pub async fn pull_alert() -> Result<()> {
     Ok(())
 }
 
+/// 单次请求 Prometheus `/api/v1/alerts` 并过滤 firing 告警（原 `service.pullAlert`）。
+pub async fn pull_alert_once() -> Result<Vec<AlertResponse>> {
+    let remote_addr = format!("http://{}/api/v1/alerts", config().prometheus_addr());
+    let client = reqwest::Client::new();
+    let resp = client.get(&remote_addr).send().await?;
+    let body = resp.bytes().await?;
+    let alert_list: AlertsResponse = serde_json::from_slice(&body)?;
+    if !alert_list.is_success() {
+        return Err(AppError::biz(format!(
+            "prometheus alerts response status = {}",
+            alert_list.status
+        )));
+    }
+    Ok(alert_list.firing_alerts())
+}
