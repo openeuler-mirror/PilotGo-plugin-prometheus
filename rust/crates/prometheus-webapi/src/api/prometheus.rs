@@ -20,3 +20,24 @@ pub fn get_prome_current(data: serde_json::Value) -> RequestConfig {
 pub fn get_prome_range(data: serde_json::Value) -> RequestConfig {
     build_request("/plugin/prometheus/api/query_range", HttpMethod::Get, Some(data), None)
 }
+
+/// 获取监控主机 ip（原 `getMacIp`）。
+pub fn get_mac_ip() -> RequestConfig {
+    build_request("/plugin_manage/info", HttpMethod::Get, None, None)
+}
+
+/// 获取全部配置规则（原 `getRuleList`）。
+pub fn get_rule_list(data: serde_json::Value) -> RequestConfig {
+    build_request("/plugin/prometheus/api/ruleQuery", HttpMethod::Get, Some(data), None)
+}
+
+/// 添加告警规则（原 `addConfigRule`）。
+pub fn add_config_rule(data: serde_json::Value) -> RequestConfig {
+    build_request("/plugin/prometheus/api/ruleAdd", HttpMethod::Post, None, Some(data))
+}
+
+/// 编辑告警规则（原 `updateConfigRule`，注意源码 url 前有多余空格）。
+pub fn update_config_rule(data: serde_json::Value) -> RequestConfig {
+    build_request(" /plugin/prometheus/api/ruleUpdate", HttpMethod::Post, None, Some(data))
+}
+
