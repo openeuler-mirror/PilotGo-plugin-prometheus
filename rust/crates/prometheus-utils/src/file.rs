@@ -33,3 +33,20 @@ pub fn file_save_string(abs_path: &str, resp_data: &str) -> std::io::Result<()> 
         .write(true)
         .create(true)
         .truncate(true)
+        .open(abs_path)?;
+    let bytes = resp_data.as_bytes();
+    let mut written = 0usize;
+    while written < bytes.len() {
+        let n = file.write(&bytes[written..])?;
+        if n == 0 {
+            break;
+        }
+        written += n;
+    }
+    Ok(())
+}
+
+/// 删除文件（原 `os.Remove`）。
+pub fn remove_file(abs_path: &str) -> std::io::Result<()> {
+    std::fs::remove_file(abs_path)
+}
