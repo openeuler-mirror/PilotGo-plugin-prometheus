@@ -29,3 +29,18 @@ impl PrometheusTarget {
     /// 生成 `ip:9100` 地址（规则机器默认 node_exporter 端口）。
     pub fn exporter_addr(&self) -> String {
         format!("{}:9100", self.target_ip)
+    }
+}
+
+/// Prometheus 服务发现对象 labels（原匿名 struct `{ Group string }`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct ObjectLabels {
+    #[serde(rename = "group", default)]
+    pub group: String,
+}
+
+/// http_sd_configs 返回对象（原 `model.PrometheusObject`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct PrometheusObject {
+    #[serde(rename = "targets", default)]
+    pub targets: Vec<String>,
