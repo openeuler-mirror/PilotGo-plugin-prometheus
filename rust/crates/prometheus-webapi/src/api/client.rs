@@ -14,3 +14,19 @@ pub struct Endpoint {
 }
 
 impl Endpoint {
+    /// 转为请求配置。
+    pub fn to_request(&self) -> RequestConfig {
+        RequestConfig {
+            url: self.url.to_string(),
+            method: Some(self.method),
+            params: None,
+            data: None,
+        }
+    }
+}
+
+/// API 客户端 trait。
+pub trait ApiClient: Send + Sync {
+    /// 发送 GET 请求并返回 JSON 文本。
+    fn get(&self, url: &str, params: Option<&serde_json::Value>) -> Result<serde_json::Value>;
+    /// 发送 POST 请求并返回 JSON 文本。
