@@ -22,3 +22,26 @@ pub fn validate_config(cfg: &ServerConfig) -> Result<()> {
     Ok(())
 }
 
+impl ServerConfig {
+    /// 对自身执行校验。
+    pub fn validate(&self) -> Result<()> {
+        validate_config(self)
+    }
+}
+
+/// 校验 `host:port` 形式地址。
+pub fn validate_host_port(addr: &str, field: &str) -> Result<()> {
+    if addr.is_empty() {
+        return Err(AppError::biz(format!("{} is empty", field)));
+    }
+    let mut parts = addr.rsplitn(2, ':');
+    let port_text = parts.next().unwrap_or("");
+    let host = parts.next().unwrap_or("");
+    if host.is_empty() {
+        return Err(AppError::biz(format!("{} missing host: {}", field, addr)));
+    }
+    match port_text.parse::<u16>() {
+        Ok(port) if port > 0 => Ok(()),
+        _ => Err(AppError::biz(format!("{} invalid port: {}", field, addr))),
+    }
+}
