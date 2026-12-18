@@ -34,3 +34,21 @@ pub const REGISTERED_MODULES: [EChartsModule; 10] = [
     EChartsModule { name: "CanvasRenderer", kind: EChartsModuleKind::Renderer },
 ];
 
+/// 返回已注册组件名列表。
+pub fn ec_option_components() -> Vec<&'static str> {
+    REGISTERED_MODULES.iter().map(|m| m.name).collect()
+}
+
+/// 判断某模块是否已注册。
+pub fn is_module_registered(name: &str) -> bool {
+    REGISTERED_MODULES.iter().any(|m| m.name == name)
+}
+
+/// 返回指定类别的模块。
+pub fn modules_by_kind(kind: EChartsModuleKind) -> Vec<&'static str> {
+    REGISTERED_MODULES
+        .iter()
+        .filter(|m| m.kind == kind)
+        .map(|m| m.name)
+        .collect()
+}
