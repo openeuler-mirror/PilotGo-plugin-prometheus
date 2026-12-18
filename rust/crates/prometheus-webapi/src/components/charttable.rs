@@ -14,3 +14,19 @@ pub struct TableColumn {
 }
 
 /// 表格组件状态。
+#[derive(Debug, Clone, Default)]
+pub struct ChartTable {
+    pub table_data: Vec<Value>,
+    pub column_list: Vec<TableColumn>,
+}
+
+impl ChartTable {
+    /// 创建组件时同步 props（原 `onMounted`）。
+    pub fn new(table_data: Vec<Value>, column_list: Vec<TableColumn>) -> Self {
+        Self {
+            table_data,
+            column_list,
+        }
+    }
+
+    /// 监听 tableData 变化（原 `watch(() => props.tableData)`）。
