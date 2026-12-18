@@ -32,3 +32,20 @@ pub fn find_route_by_path(path: &str) -> Option<RouteRecord> {
 
 /// 计算路由 base（原 `baseRoute` 逻辑）。
 ///
+/// - 微前端环境：`micro_app_base_route` 非空取之，否则 `/`
+/// - 普通环境：`base_url`（对应 `import.meta.env.BASE_URL`）
+pub fn build_base_route(is_micro_app: bool, micro_app_base_route: Option<&str>, base_url: &str) -> String {
+    if is_micro_app {
+        match micro_app_base_route {
+            Some(route) if !route.is_empty() => route.to_string(),
+            _ => "/".to_string(),
+        }
+    } else {
+        base_url.to_string()
+    }
+}
+
+/// 路由实例描述（原 `createRouter({history, routes})`）。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WebRouter {
+    pub base: String,
