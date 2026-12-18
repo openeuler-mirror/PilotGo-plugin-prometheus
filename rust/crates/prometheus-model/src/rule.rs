@@ -18,3 +18,22 @@ pub struct Rule {
     /// 监控指标（原字段 MonitorMetrics，json: metrics）。
     #[serde(rename = "metrics", default)]
     pub monitor_metrics: String,
+    /// 告警阈值（原字段 AlarmThreshold，json: threshold）。
+    #[serde(rename = "threshold", default)]
+    pub alarm_threshold: String,
+    /// 触发时长（原字段 Forsearch，json: duration）。
+    #[serde(rename = "duration", default)]
+    pub forsearch: String,
+    /// 告警级别。
+    #[serde(rename = "severity", default)]
+    pub severity: String,
+    /// 告警标签（uuid，写入 yaml 的 group label）。
+    #[serde(rename = "alertLabel", default)]
+    pub alert_label: String,
+    /// 告警机器（外键 RuleId，约束 OnDelete:CASCADE）。
+    #[serde(rename = "alertTargets", default)]
+    pub alert_targets: Vec<RuleTarget>,
+}
+
+impl Rule {
+    /// 清空 id 与机器列表，保留规则字段（用于新增/测试 yaml 构建）。
