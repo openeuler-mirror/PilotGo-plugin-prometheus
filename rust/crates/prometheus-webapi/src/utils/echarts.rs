@@ -16,3 +16,21 @@ pub enum EChartsModuleKind {
 /// 注册项。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EChartsModule {
+    pub name: &'static str,
+    pub kind: EChartsModuleKind,
+}
+
+/// 已注册模块清单（原 `echarts.use([...])`）。
+pub const REGISTERED_MODULES: [EChartsModule; 10] = [
+    EChartsModule { name: "TitleComponent", kind: EChartsModuleKind::Component },
+    EChartsModule { name: "TooltipComponent", kind: EChartsModuleKind::Component },
+    EChartsModule { name: "GridComponent", kind: EChartsModuleKind::Component },
+    EChartsModule { name: "DatasetComponent", kind: EChartsModuleKind::Component },
+    EChartsModule { name: "TransformComponent", kind: EChartsModuleKind::Component },
+    EChartsModule { name: "BarChart", kind: EChartsModuleKind::Chart },
+    EChartsModule { name: "LineChart", kind: EChartsModuleKind::Chart },
+    EChartsModule { name: "LabelLayout", kind: EChartsModuleKind::Feature },
+    EChartsModule { name: "UniversalTransition", kind: EChartsModuleKind::Feature },
+    EChartsModule { name: "CanvasRenderer", kind: EChartsModuleKind::Renderer },
+];
+
