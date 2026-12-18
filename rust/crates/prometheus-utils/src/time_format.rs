@@ -53,3 +53,21 @@ pub fn format_date(parts: &TimeParts, format_str: &str) -> String {
     let week = ["日", "一", "二", "三", "四", "五", "六"];
     let w = (parts.weekday as usize) % 7;
     let mut out = format_str.to_string();
+    out = out.replace("yyyy", &parts.year.to_string());
+    out = out.replace("YYYY", &parts.year.to_string());
+    out = out.replace("yy", &add_zero(parts.year % 100, 2));
+    out = out.replace("YY", &add_zero(parts.year % 100, 2));
+    out = out.replace("mm", &add_zero(parts.month as i32, 2));
+    out = out.replace("MM", &add_zero(parts.month as i32, 2));
+    out = out.replace("dd", &add_zero(parts.day as i32, 2));
+    out = out.replace("DD", &add_zero(parts.day as i32, 2));
+    out = out.replace("hh", &add_zero(parts.hour as i32, 2));
+    out = out.replace("HH", &add_zero(parts.hour as i32, 2));
+    out = out.replace("ii", &add_zero(parts.minute as i32, 2));
+    out = out.replace("II", &add_zero(parts.minute as i32, 2));
+    out = out.replace("ss", &add_zero(parts.second as i32, 2));
+    out = out.replace("SS", &add_zero(parts.second as i32, 2));
+    out = out.replace('W', week[w]);
+    out = out.replace('w', &parts.weekday.to_string());
+    out
+}
