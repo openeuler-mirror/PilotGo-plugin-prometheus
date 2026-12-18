@@ -17,3 +17,21 @@ impl From<&Alert> for WebAlert {
             ip: a.ip.clone(),
             alert_name: a.alert_name.clone(),
             level: a.alert_level.clone(),
+            alert_time: a.alert_time.clone(),
+            alert_end_time: a.alert_end_time.clone(),
+            handle_state: a.handle_state.clone(),
+            summary: a.summary.clone(),
+            description: a.description.clone(),
+        }
+    }
+}
+
+impl From<&Rule> for AlertRule {
+    fn from(r: &Rule) -> Self {
+        AlertRule::build(
+            &r.alert_name,
+            "",
+            &format!("{}s", r.forsearch),
+            &r.severity,
+            &r.monitor_metrics,
+            &r.custom_desc,
