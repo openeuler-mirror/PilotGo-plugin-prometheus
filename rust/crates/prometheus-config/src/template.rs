@@ -34,3 +34,21 @@ pub struct ConfigTemplateParams {
     pub http_addr: String,
     pub mysql_host: String,
     pub mysql_port: i32,
+    pub mysql_user: String,
+    pub mysql_password: String,
+    pub mysql_database: String,
+    pub etcd_endpoint: String,
+}
+
+impl Default for ConfigTemplateParams {
+    fn default() -> Self {
+        Self {
+            prometheus_addr: "127.0.0.1:9090".to_string(),
+            http_addr: "0.0.0.0:8090".to_string(),
+            mysql_host: "127.0.0.1".to_string(),
+            mysql_port: 3306,
+            mysql_user: "root".to_string(),
+            mysql_password: "123456".to_string(),
+            mysql_database: "prometheus".to_string(),
+            etcd_endpoint: "127.0.0.1:2379".to_string(),
+        }
