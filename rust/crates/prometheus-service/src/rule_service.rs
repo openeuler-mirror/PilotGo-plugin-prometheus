@@ -30,3 +30,19 @@ pub fn add_rule(alert_item: &Rule) -> Result<()> {
     save.alert_label = alert_label;
     if let Err(err) = save_rule_list(&save) {
         if err.is_duplicate_key() {
+            return Err(AppError::biz("请勿重复添加告警规则"));
+        }
+        return Err(err);
+    }
+    Ok(())
+}
+
+/// 删除规则（原 `service.DeleteRuleList`）。
+pub fn delete_rule_list(record_id: &str) -> Result<()> {
+    let yaml_content = delete_rule_data_join_to_yaml(record_id)?;
+    ruleyaml::update_alert_yml(&yaml_content)?;
+    rule_mutate::delete_rule(record_id)?;
+    Ok(())
+}
+
+/// 更新规则（原 `service.UpdateRule`）。
