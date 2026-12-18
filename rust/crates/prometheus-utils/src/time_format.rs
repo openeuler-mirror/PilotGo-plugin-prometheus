@@ -17,3 +17,21 @@ pub fn unix_seconds_to_parts(unix_seconds: i64) -> TimeParts {
                 month: local.month(),
                 day: local.day(),
                 hour: local.hour(),
+                minute: local.minute(),
+                second: local.second(),
+                weekday: local.weekday().num_days_from_sunday(),
+            }
+        }
+        None => TimeParts::default(),
+    }
+}
+
+/// 时间字段。
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TimeParts {
+    pub year: i32,
+    pub month: u32,
+    pub day: u32,
+    pub hour: u32,
+    pub minute: u32,
+    pub second: u32,
