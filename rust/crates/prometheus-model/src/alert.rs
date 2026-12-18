@@ -20,3 +20,24 @@ pub struct Alert {
     #[serde(rename = "ip", default)]
     pub ip: String,
     /// 告警级别（json: level）。
+    #[serde(rename = "level", default)]
+    pub alert_level: String,
+    /// 告警摘要。
+    #[serde(rename = "summary", default)]
+    pub summary: String,
+    /// 监控指标。
+    #[serde(rename = "metric", default)]
+    pub metric: String,
+    /// 告警描述。
+    #[serde(rename = "description", default)]
+    pub description: String,
+    /// 告警开始时间（上海时间字符串）。
+    #[serde(rename = "alertTime", default)]
+    pub alert_time: String,
+    /// 告警结束时间（空字符串表示活跃）。
+    #[serde(rename = "alertEndTime", default)]
+    pub alert_end_time: String,
+    /// 确认时间。
+    #[serde(rename = "confirmTime", default)]
+    pub confirm_time: String,
+    /// 完成时间。
