@@ -41,3 +41,24 @@ pub struct Alert {
     #[serde(rename = "confirmTime", default)]
     pub confirm_time: String,
     /// 完成时间。
+    #[serde(rename = "completeTime", default)]
+    pub complete_time: String,
+    /// 处理状态：待确认 / 已确认 / 已完成。
+    #[serde(rename = "handleState", default)]
+    pub handle_state: String,
+}
+
+impl Alert {
+    /// 是否仍处于活跃状态（alert_end_time 为空）。
+    pub fn is_firing(&self) -> bool {
+        self.alert_end_time.is_empty()
+    }
+
+    /// 是否已完成处理。
+    pub fn is_completed(&self) -> bool {
+        self.handle_state == "已完成"
+    }
+}
+
+/// 告警时间范围（原 `model.AlertTime`）。
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
