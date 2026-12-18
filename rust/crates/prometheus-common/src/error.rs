@@ -18,3 +18,23 @@ pub enum AppError {
     Http(#[from] reqwest::Error),
     #[error("parse int error: {0}")]
     ParseInt(#[from] std::num::ParseIntError),
+    #[error("{0}")]
+    Biz(String),
+    #[error("not found: {0}")]
+    NotFound(String),
+    #[error("time parse error: {0}")]
+    TimeParse(String),
+}
+
+impl AppError {
+    /// 构造业务错误（对应 `errors.New`）。
+    pub fn biz<S: Into<String>>(msg: S) -> Self {
+        AppError::Biz(msg.into())
+    }
+
+    /// 构造未找到错误。
+    pub fn not_found<S: Into<String>>(msg: S) -> Self {
+        AppError::NotFound(msg.into())
+    }
+
+    /// 是否为重复键（唯一约束）错误。
