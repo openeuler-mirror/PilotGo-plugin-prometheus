@@ -61,3 +61,24 @@ pub fn alert_template(metric_list: &str, threshold: &str, label_key: &str) -> Al
             summary: "磁盘分区使用率过高，请尽快处理".to_string(),
             description: format!("磁盘分区使用大于{}%，当前使用率{{{{ $value }}}}%.", threshold),
         },
+        METRIC_DELAY => AlertInfo {
+            expression: format!("up{{group='{}'}} == 0", label_key),
+            summary: "服务器宕机，请尽快处理!".to_string(),
+            description: "服务器宕机时间过长，当前状态{{ $value }}.".to_string(),
+        },
+        METRIC_DISK_IO => AlertInfo {
+            expression: format!(
+                "avg(irate(node_disk_io_time_seconds_total{{group='{}'}}[1m])) by(instance,job,group,userName,departmentName)* 100 > {}",
+                label_key, threshold
+            ),
+            summary: "流入磁盘IO使用率过高,请尽快处理!".to_string(),
+            description: format!("流入磁盘IO大于{}%,当前使用率{{{{ $value }}}}%.", threshold),
+        },
+        METRIC_TCP_NUM => AlertInfo {
+            expression: format!("node_netstat_Tcp_CurrEstab {{group='{}'}}> {}", label_key, threshold),
+            summary: "TCP连接数过高!".to_string(),
+            description: format!("TCP连接数大于{},当前连接数为{{{{ $value }}}}.", threshold),
+        },
+        _ => AlertInfo::default(),
+    }
+}
