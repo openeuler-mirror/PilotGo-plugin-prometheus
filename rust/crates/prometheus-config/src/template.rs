@@ -52,3 +52,20 @@ impl Default for ConfigTemplateParams {
             mysql_database: "prometheus".to_string(),
             etcd_endpoint: "127.0.0.1:2379".to_string(),
         }
+    }
+}
+
+/// 渲染配置模板文本。
+pub fn render_config_template(params: &ConfigTemplateParams) -> String {
+    format!(
+        "prometheus_server:\n  addr: {}\nhttp_server:\n  addr: {}\nlog:\n  level: info\n  path: ./log\nmysql:\n  host: {}\n  port: {}\n  user: {}\n  password: {}\n  database: {}\netcd:\n  endpoints:\n    - {}\n  service_name: prometheus\n  version: 0.0.1\n  dialTimeout: 5\n  menu_name: 监控\n  icon: icon-monitor\n",
+        params.prometheus_addr,
+        params.http_addr,
+        params.mysql_host,
+        params.mysql_port,
+        params.mysql_user,
+        params.mysql_password,
+        params.mysql_database,
+        params.etcd_endpoint
+    )
+}
