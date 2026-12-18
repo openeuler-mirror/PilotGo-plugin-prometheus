@@ -32,3 +32,20 @@ pub fn parse_config_bytes(raw_bytes: &[u8]) -> Result<ServerConfig> {
     }
 }
 
+/// 从 YAML 字符串解析配置。
+pub fn parse_config_str(text: &str) -> Result<ServerConfig> {
+    parse_config_bytes(text.as_bytes())
+}
+
+/// 读取配置并做缺省值填充与校验。
+pub fn load_with_defaults(file_path: &str) -> Result<ServerConfig> {
+    let mut cfg = read_config(file_path)?;
+    cfg.apply_defaults();
+    cfg.validate()?;
+    Ok(cfg)
+}
+
+/// 判断配置文件是否存在。
+pub fn config_file_exists(file_path: &str) -> bool {
+    Path::new(file_path).exists()
+}
