@@ -45,3 +45,18 @@ impl ApiClient for StubApiClient {
         Ok(serde_json::json!({"code": 200, "msg": "ok", "data": null}))
     }
 
+    fn post(&self, url: &str, _data: Option<&serde_json::Value>) -> Result<serde_json::Value> {
+        if !url.starts_with('/') {
+            return Err(AppError::biz(format!("invalid url: {}", url)));
+        }
+        Ok(serde_json::json!({"code": 200, "msg": "ok", "data": null}))
+    }
+}
+
+/// 依据 Endpoint 发送请求。
+pub fn dispatch(client: &dyn ApiClient, endpoint: &Endpoint, payload: Option<&serde_json::Value>) -> Result<serde_json::Value> {
+    match endpoint.method {
+        HttpMethod::Get => client.get(endpoint.url, payload),
+        HttpMethod::Post => client.post(endpoint.url, payload),
+    }
+}
