@@ -14,3 +14,19 @@ use prometheus_utils::file::{file_save_string, remove_file};
 
 use crate::prometheus::ruleyaml_tools::{
     backup_prom_alert_rule_yaml, reload_prometheus, roll_back_prom_alert_rule_yaml,
+    validity_alert_rule_yaml,
+};
+
+/// 延迟 ticker 标记（原 `var SetDelayTicker bool`）。
+pub static SET_DELAY_TICKER: AtomicBool = AtomicBool::new(false);
+
+/// 生成测试文件并校验规则合规性（原 `TestingUpdateRule`）。
+pub fn testing_update_rule(rule_yaml: &AlertRuleYaml) -> Result<()> {
+    update_alert_rule_yaml(PROMETHEUS_YML_TEST, rule_yaml)?;
+    remove_file(PROMETHEUS_YML_TEST)
+        .map_err(|e| AppError::biz(format!("删除测试文件出错：{}", e)))?;
+    Ok(())
+}
+
+/// 更新正式 rules.yaml 并重载 Prometheus（原 `UpdateAlertYml`）。
+pub fn update_alert_yml(rule_yaml: &AlertRuleYaml) -> Result<()> {
