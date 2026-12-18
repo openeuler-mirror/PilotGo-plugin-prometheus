@@ -20,3 +20,24 @@ impl ServerConfig {
         }
         if self.mysql.host_name.is_empty() {
             self.mysql.host_name = "127.0.0.1".to_string();
+        }
+        if self.mysql.port == 0 {
+            self.mysql.port = 3306;
+        }
+        if self.mysql.user_name.is_empty() {
+            self.mysql.user_name = "root".to_string();
+        }
+        if self.mysql.data_base.is_empty() {
+            self.mysql.data_base = "prometheus".to_string();
+        }
+        if self.etcd.servive_name.is_empty() {
+            self.etcd.servive_name = "prometheus".to_string();
+        }
+        if self.etcd.version.is_empty() {
+            self.etcd.version = "0.0.1".to_string();
+        }
+        if self.etcd.menu_name.is_empty() {
+            self.etcd.menu_name = "监控".to_string();
+        }
+    }
+}
