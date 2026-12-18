@@ -40,3 +40,24 @@ pub fn alert_template(metric_list: &str, threshold: &str, label_key: &str) -> Al
         METRIC_NETWORK_RECEIVE => AlertInfo {
             expression: format!(
                 "((sum(rate (node_network_receive_bytes_total{{device!~'tap.*|veth.*|br.*|docker.*|virbr*|lo*',group='{}'}}[5m])) by (instance,group,userName,departmentName)) / 100) > {}",
+                label_key, threshold
+            ),
+            summary: "流入网络带宽过高，请尽快处理!".to_string(),
+            description: format!("流入网络带宽持续高于{}KB. RX带宽使用量{{{{$value}}}} KB.", threshold),
+        },
+        METRIC_NETWORK_TRANSMIT => AlertInfo {
+            expression: format!(
+                "((sum(rate (node_network_transmit_bytes_total{{device!~'tap.*|veth.*|br.*|docker.*|virbr*|lo*',group='{}'}}[5m])) by (instance,group,userName,departmentName)) / 100) > {}",
+                label_key, threshold
+            ),
+            summary: "流出网络带宽过高，请尽快处理!".to_string(),
+            description: format!("流出网络带宽持续高于{}KB. RX带宽使用量{{{{$value}}}} KB.", threshold),
+        },
+        METRIC_FILESYSTEM_STORAGE => AlertInfo {
+            expression: format!(
+                "100-(node_filesystem_avail_bytes{{mountpoint='/',group='{}'}}/node_filesystem_size_bytes{{mountpoint='/',group='{}'}})*100 > {}",
+                label_key, label_key, threshold
+            ),
+            summary: "磁盘分区使用率过高，请尽快处理".to_string(),
+            description: format!("磁盘分区使用大于{}%，当前使用率{{{{ $value }}}}%.", threshold),
+        },
