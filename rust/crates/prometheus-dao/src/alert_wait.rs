@@ -35,3 +35,21 @@ pub fn matches_part_b(a: &Alert, filter: &AlertFilter) -> Result<bool> {
     filter.matches(a, false)
 }
 
+/// 判断一条告警是否命中任一分值。
+pub fn matches_wait_process(a: &Alert, filter: &AlertFilter) -> Result<bool> {
+    Ok(matches_part_a(a, filter)? || matches_part_b(a, filter)?)
+}
+
+/// 搜索待处理告警（原 `dao.SearchAlertsWaitProcess`）。
+pub fn search_alerts_wait_process(filter: &AlertFilter) -> Result<(Vec<Alert>, i64)> {
+    let db = store();
+    let list = db.alerts.read().unwrap();
+    let mut result = Vec::new();
+    for a in list.iter() {
+        if matches_wait_process(a, filter)? {
+            result.push(a.clone());
+        }
+    }
+    let total = result.len() as i64;
+    Ok((sorted_desc(result), total))
+}
