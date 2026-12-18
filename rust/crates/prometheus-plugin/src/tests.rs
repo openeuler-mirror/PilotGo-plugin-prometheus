@@ -36,3 +36,22 @@ fn test_client_handlers_and_tags() {
 #[test]
 fn test_registrar() {
     let options = ServiceRegistryOptions {
+        endpoints: vec!["127.0.0.1:2379".to_string()],
+        service_addr: "0.0.0.0:8090".to_string(),
+        service_name: "prometheus".to_string(),
+        version: "0.0.1".to_string(),
+        menu_name: "监控".to_string(),
+        icon: "icon".to_string(),
+        dial_timeout: 5,
+        extentions: Vec::new(),
+        permissions: Vec::new(),
+    };
+    let registrar = ServiceRegistrar::new(options);
+    assert_eq!(registrar.register().unwrap(), "127.0.0.1:2379");
+}
+
+#[test]
+fn test_routes() {
+    assert_eq!(all_routes().len(), 14);
+    assert_eq!(route_signatures().len(), 14);
+}
