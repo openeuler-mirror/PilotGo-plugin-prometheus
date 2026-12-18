@@ -14,3 +14,19 @@ pub fn change_host(form: &mut WebConfigRule, hosts: &[WebHost], selected_ips: &[
             checked_hosts.push(serde_json::json!({
                 "hostId": host.host_id,
                 "ip": host.target_ip
+            }));
+        }
+    }
+    form.alert_targets = checked_hosts;
+}
+
+/// 选择告警级别方式变化（原 `changeLevel`）：清空 severity 与 input_severity。
+pub fn change_level(form: &mut WebConfigRule) {
+    form.severity.clear();
+    form.input_severity = Some(String::new());
+}
+
+/// 主机选择方式切换（原 `changeHostType`）：清空 batches 与 ips。
+pub fn change_host_type(form: &mut WebConfigRule) {
+    form.batches.clear();
+    form.ips = Some(Vec::new());
