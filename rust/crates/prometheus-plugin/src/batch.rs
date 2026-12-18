@@ -21,3 +21,25 @@ pub fn validate_batch(batch: &Batch) -> std::result::Result<(), String> {
         return Err("machine uuid contains empty value".to_string());
     }
     Ok(())
+}
+
+/// 生成模拟执行结果（无真实 Agent 时的桩实现）。
+pub fn stub_results(batch: &Batch, command: &str) -> BatchCommandResult {
+    let stdout = if command.contains("install") {
+        "安装成功"
+    } else {
+        "卸载成功"
+    };
+    batch
+        .machine_uuids
+        .iter()
+        .enumerate()
+        .map(|(idx, uuid)| CmdResult {
+            machine_uuid: uuid.clone(),
+            machine_ip: format!("10.0.0.{}", idx + 1),
+            stdout: stdout.to_string(),
+            stderr: String::new(),
+            exit_code: 0,
+        })
+        .collect()
+}
