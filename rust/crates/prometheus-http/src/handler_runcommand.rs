@@ -32,3 +32,20 @@ pub fn handle_command_results(results: Vec<CmdResult>, command_kind: &str) {
     }
 }
 
+/// 运行远程命令安装、卸载 exporter（原 `RunCommand`）。
+pub async fn run_command(
+    Query(q): Query<RunCommandQuery>,
+    Json(body): Json<RunCommandBody>,
+) -> Json<ApiResponse> {
+    let command_kind = q.command_kind.clone();
+    let command_str = match resolve_command(&command_kind) {
+        Ok(cmd) => cmd,
+        Err(msg) => return Json(ApiResponse::fail(&msg)),
+    };
+
+    let batch = build_batch(body.machine_uuids.clone());
+    let kind_for_cb = command_kind.clone();
+    let callback = Box::new(move |result: Vec<CmdResult>| {
+        handle_command_results(result, &kind_for_cb);
+    });
+
