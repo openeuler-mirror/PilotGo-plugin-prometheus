@@ -15,3 +15,20 @@ use crate::prometheus::ruleyaml::SET_DELAY_TICKER;
 /// 校验 prometheus 配置与规则文件（原 `validityAlertRuleYaml`）。
 pub fn validity_alert_rule_yaml(rule_yaml_text: &str) -> Result<()> {
     let out = run_command(PROMTOOL_CHECK_CONFIG)?;
+    if !out.stderr.is_empty() {
+        return Err(AppError::biz(format!(
+            "prometheus配置文件有误:{}",
+            out.stderr
+        )));
+    }
+    let cmd_rule = format!("promtool check rules {}", rule_yaml_text);
+    let out_rule = run_command(&cmd_rule)?;
+    if !out_rule.stderr.is_empty() {
+        return Err(AppError::biz(format!(
+            "告警规则配置文件有误:{}",
+            out_rule.stderr
+        )));
+    }
+    Ok(())
+}
+
