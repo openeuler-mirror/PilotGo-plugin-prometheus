@@ -30,3 +30,19 @@ pub async fn pull_alert() -> Result<()> {
                 SET_DELAY_TICKER.store(false, Ordering::SeqCst);
                 continue;
             }
+            match pull_alert_once().await {
+                Ok(alert_list) => {
+                    if let Err(e) = process_alerts_remote(&prev, &alert_list) {
+                        tracing::error!("process alerts failed: {}", e);
+                    }
+                    prev = alert_list;
+                }
+                Err(e) => {
+                    tracing::error!("Error pull alerts from prometheus: {}", e);
+                }
+            }
+        }
+    });
+    Ok(())
+}
+
