@@ -16,3 +16,20 @@ pub fn file_read_string(abs_path: &str) -> std::io::Result<String> {
     let mut file = File::open(abs_path)?;
     let mut buf = Vec::new();
     let mut chunk = [0u8; 4096];
+    loop {
+        let n = file.read(&mut chunk)?;
+        if n == 0 {
+            break;
+        }
+        buf.extend_from_slice(&chunk[..n]);
+    }
+    String::from_utf8(buf)
+        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
+}
+
+/// 将字符串写入文件（覆盖/创建）（原 `utils.FileSaveString`）。
+pub fn file_save_string(abs_path: &str, resp_data: &str) -> std::io::Result<()> {
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
