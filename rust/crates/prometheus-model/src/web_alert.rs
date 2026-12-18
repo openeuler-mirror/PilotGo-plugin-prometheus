@@ -29,3 +29,18 @@ pub struct WebAlert {
 
 impl WebAlert {
     /// 是否活跃（alertEndTime 为空，对应 `alertList.vue` 的 success tag）。
+    pub fn is_firing(&self) -> bool {
+        self.alert_end_time.is_empty()
+    }
+
+    /// 是否已处理（handleState === "已完成"）。
+    pub fn is_completed(&self) -> bool {
+        self.handle_state == "已完成"
+    }
+
+    /// 告警状态文案：活跃 / 待处理 / 已处理。
+    pub fn alert_state_label(&self) -> &'static str {
+        if self.is_firing() {
+            "活跃"
+        } else if self.is_completed() {
+            "已处理"
